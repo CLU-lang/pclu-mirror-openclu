@@ -278,7 +278,7 @@ stringOPac2s(CLUREF a, CLUREF *ans)
     stringOPOPalloc(a.array->ext_size, &s);
 
     long src = a.array->int_low;
-    for (long dst = 0; src < a.array->ext_size; ++src, ++dst) {
+    for (long dst = 0; dst < a.array->ext_size; ++src, ++dst) {
 	CLUREF c = { .num = a.array->store->data[src] };
 	s.str->data[dst] = c.ch;
     }
