@@ -36,9 +36,9 @@
 #define _environ _OPenviron
 #define UNINIT 0xdeadffff
 #define MAX_SIG_VALS 	10
-#define intOPleastint	(-0x7fffffff-1)
-#define intOPmaxint	0X7FFFFFFF
-#define intOPsqrtmax	46341
+#define intOPleastint	(-0x7fffffffffffffffL-1)
+#define intOPmaxint	0x7fffffffffffffffL
+#define intOPsqrtmax	3037000499L
 #define intOPmaxdigits   20
 
 #define UNIT (sizeof(long))
