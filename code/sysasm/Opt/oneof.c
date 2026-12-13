@@ -249,6 +249,9 @@ oneofOPprint(CLUREF one, CLUREF pst)
     err = pstreamOPstart(pst, temp_str, &ans);
     if (err != ERR_ok) resignal(err);
     if (ans.tf == false) {
+	/* close with ">" */
+	err = stringOPcons(">", CLU_1, CLU_1, &temp_str);
+	if (err != ERR_ok) resignal(err);
 	err = pstreamOPstop(pst, temp_str, &ans);
 	if (err != ERR_ok) resignal(err);
 	signal(ERR_ok);

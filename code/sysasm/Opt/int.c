@@ -424,14 +424,15 @@ intOPprint(CLUREF i, CLUREF pst)
     errcode err;
 
     bool positive;
-    long temp, j, k;
+    unsigned long temp; /* the magnitude, also of the least int */
+    long j, k;
     char digits[20];
     CLUREF ch, ans;
 
     temp = i.num;
     if (i.num < 0 ) {
 	positive = false;
-	temp = -i.num;
+	temp = -(unsigned long)i.num;
     }
     else
 	positive = true;
