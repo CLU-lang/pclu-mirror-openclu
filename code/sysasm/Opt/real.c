@@ -174,7 +174,8 @@ realOPexponent(CLUREF r, CLUREF *ans)
     CLUREF exp;
     float mant;
 
-    if (r.real == 0.0)
+    /* 0.0, infinities and NaN have no exponent */
+    if (r.real == 0.0 || r.real != r.real || r.real - r.real != 0.0)
 	signal(ERR_undefined);
 
     if (r.real < 0.0)
@@ -202,8 +203,11 @@ realOPmantissa(CLUREF r, CLUREF *ans)
     float mant;
     bool minus;
 
-    if (r.real == 0.0) {
-	ans->real = 0.0;
+    /* the mantissa of 0.0, an infinity or NaN is the value itself (the loops below
+       would not end) */
+    if (r.real == 0.0 || r.real != r.real || r.real - r.real != 0.0) {
+	ans->real = r.real;
+	signal(ERR_ok);
     }
 
     if (r.real < 0.0) {
