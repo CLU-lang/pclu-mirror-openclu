@@ -157,7 +157,8 @@ find_selector_ops(const char *selname, long nfields, struct OPS **table)
 
 	/* op's own storage */
 	OWNPTR op_owns;
-	size_t owns_size = UNIT + nfields * sizeof(CLUPROC);
+	/* one more entry, left null, ends the table of field operations */
+	size_t owns_size = UNIT + (nfields + 1) * sizeof(CLUPROC);
 	if (i == 3 || i == 7)	/* assume: print and debug_print */
 	    owns_size += nfields * sizeof(const char *);
 	clu_alloc(owns_size, &op_owns);

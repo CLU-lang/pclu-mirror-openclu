@@ -304,6 +304,20 @@ recordOPencode(CLUREF r, CLUREF ist)
 }
 
 
+/*
+ * The number of fields of the selector type whose operation this is: the
+ * table of field operations ends with a null entry (see new_selector.c).
+ */
+static long
+field_count(const CLUPROC *table)
+{
+    long n = 0;
+    while (table[n] != NULL)
+	++n;
+    return n;
+}
+
+
 errcode
 recordOPdecode(CLUREF ist, CLUREF *ans)
 {
@@ -318,6 +332,10 @@ recordOPdecode(CLUREF ist, CLUREF *ans)
 	signal(err);
     if (err != ERR_ok)
 	goto ex_0;
+    if (size.num != field_count(field_decode)) {
+	elist[0] = bad_format_STRING;
+	signal(ERR_not_possible);
+    }
 
     CLUREF r;
     err = recordOPnew(size, &r);

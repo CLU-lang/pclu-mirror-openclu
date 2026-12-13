@@ -190,6 +190,20 @@ variantOPprint(CLUREF vnt, CLUREF pst)
 }
 
 
+/*
+ * The number of fields of the selector type whose operation this is: the
+ * table of field operations ends with a null entry (see new_selector.c).
+ */
+static long
+field_count(const CLUPROC *table)
+{
+    long n = 0;
+    while (table[n] != NULL)
+	++n;
+    return n;
+}
+
+
 errcode
 variantOPencode(CLUREF vnt, CLUREF ist)
 {
@@ -198,7 +212,8 @@ variantOPencode(CLUREF vnt, CLUREF ist)
     /* encode the tag */
     CLUREF tag = { .num = vnt.cell->tag };
     err = istreamOPputi(ist, tag);
-    if (err != ERR_ok) resignal(ERR_ok);
+    if (err == ERR_not_possible) signal(err);
+    if (err != ERR_ok) resignal(err);
 
     /* call tag's encode function to encode the value */
     const OWN_ptr *owns = CUR_PROC_VAR.proc->op_owns;
@@ -222,11 +237,17 @@ variantOPdecode(CLUREF ist, CLUREF *ans)
     /* decode the tag */
     CLUREF tag;
     err = istreamOPgeti(ist, &tag);
-    if (err != ERR_ok) resignal(ERR_ok);
+    if (err == ERR_not_possible || err == ERR_end_of_file) signal(err);
+    if (err != ERR_ok) resignal(err);
 
     /* call tag's decode function to decode the value */
     const OWN_ptr *owns = CUR_PROC_VAR.proc->op_owns;
     const CLUPROC *decode = (CLUPROC *)owns->info;
+    if (tag.num < 1 || tag.num > field_count(decode)) {
+	elist[0] = bad_format_STRING;
+	signal(ERR_not_possible);
+    }
+
 
     CLUREF value;
     CUR_PROC_VAR.proc = decode[tag.num - 1];

@@ -8,6 +8,8 @@
 
 /* Include this early b/c of "log" */
 #include <math.h>
+#include <stdint.h>
+#include <string.h>
 
 #include "pclu_err.h"
 #include "pclu_sys.h"
@@ -369,7 +371,11 @@ realOPencode(CLUREF r, CLUREF ist)
 {
     errcode err;
 
-    err = istreamOPputi(ist, r);
+    /* the bits of the real as a signed 32-bit int, the same on every int width */
+    int32_t bits;
+    memcpy(&bits, &r.real, sizeof bits);
+    CLUREF w = { .num = bits };
+    err = istreamOPputi(ist, w);
     if (err == ERR_not_possible)
 	signal(err);
     if (err != ERR_ok)
@@ -384,13 +390,22 @@ realOPdecode(CLUREF ist, CLUREF *ans)
 {
     errcode err;
 
-    err = istreamOPgeti(ist, ans);
+    CLUREF w;
+    err = istreamOPgeti(ist, &w);
     if (err == ERR_not_possible || err == ERR_end_of_file)
 	signal(err);
     if (err != ERR_ok)
 	resignal(err);
 
-    /* add a sanity check here??? */
+    if (w.num != (long)(int32_t)w.num) {
+	elist[0] = bad_format_STRING;
+	signal(ERR_not_possible);
+    }
+
+    int32_t bits = (int32_t)w.num;
+    CLUREF r = { .num = 0 };
+    memcpy(&r.real, &bits, sizeof bits);
+    *ans = r;
     signal(ERR_ok);
 }
 

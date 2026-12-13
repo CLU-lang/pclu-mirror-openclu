@@ -226,7 +226,7 @@ charOPdecode(CLUREF ist, CLUREF *ans)
     if (err != ERR_ok)
 	resignal(err);
 
-    if (temp.num < 256) {
+    if (temp.num >= 0 && temp.num < 256) {
 	ans->num = temp.num;
 	signal(ERR_ok);
     }

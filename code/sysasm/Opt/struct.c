@@ -350,6 +350,20 @@ structOPencode(CLUREF s, CLUREF ist)
 }
 
 
+/*
+ * The number of fields of the selector type whose operation this is: the
+ * table of field operations ends with a null entry (see new_selector.c).
+ */
+static long
+field_count(const CLUPROC *table)
+{
+    long n = 0;
+    while (table[n] != NULL)
+	++n;
+    return n;
+}
+
+
 errcode
 structOPdecode(CLUREF ist, CLUREF *ans)
 {
@@ -360,8 +374,14 @@ structOPdecode(CLUREF ist, CLUREF *ans)
     err = istreamOPgeti(ist, &size);
     if (err == ERR_not_possible)
 	signal(err);
+    if (err == ERR_end_of_file)
+	signal(err);
     if (err != ERR_ok)
 	goto ex_0;
+    if (size.num != field_count(field_decode)) {
+	elist[0] = bad_format_STRING;
+	signal(ERR_not_possible);
+    }
 
     CLUREF s;
     err = structOPnew(size, &s);

@@ -752,6 +752,11 @@ sequenceOPdecode(CLUREF ist, CLUREF *ans)
     if (err != ERR_ok)
 	resignal(err);
 
+    if (size.num < 0) {
+	elist[0] = bad_format_STRING;
+	signal(ERR_not_possible);
+    }
+
     if (size.num == 0) {
 	sequenceOPnew(ans);
 	signal(ERR_ok);
@@ -766,6 +771,8 @@ sequenceOPdecode(CLUREF ist, CLUREF *ans)
 	CUR_PROC_VAR = tOPdecode;
 	err = (*tOPdecode.proc->proc)(ist, &elt);
 	if (err == ERR_not_possible)
+	    signal(err);
+	if (err == ERR_end_of_file)
 	    signal(err);
 	if (err != ERR_ok)
 	    resignal(err);
