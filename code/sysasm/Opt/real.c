@@ -241,7 +241,7 @@ realOPparse(CLUREF s, CLUREF *ans)
     int cnt;
 
     cnt = sscanf(s.str->data, "%f", &temp);
-    if (cnt == 0)
+    if (cnt != 1 /* 0, or EOF for an empty or blank string */)
 	signal(ERR_bad_format);
 
     ans->real = temp;
