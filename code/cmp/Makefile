@@ -9,7 +9,7 @@ CC = gcc
 
 FLUFF = *~ *.old *.bak .*~ .*.old .*.bak
 
-CFLAGS	 = -I../include -Wall -Wextra -Wno-unused-but-set-variable -Wno-unused-parameter
+CFLAGS	 = -I../include -Wall -Wextra -Wno-unused-but-set-variable -Wno-unused-parameter -fwrapv
 #CFLAGS	+= -g
 CFLAGS	+= $(OPT_FLAGS)
 

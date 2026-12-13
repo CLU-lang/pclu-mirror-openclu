@@ -2,7 +2,7 @@
 
 # Compilation flags for subdirectories of this directory
 
-CFLAGS         = -I../../include
+CFLAGS         = -I../../include -fwrapv
 
 OPT_FLAGS      = -O2
 DEBUG_FLAGS    = -g

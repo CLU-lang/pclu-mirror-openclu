@@ -5,15 +5,15 @@
 # Options for compiling the driver
 
 CC     = gcc
-CFLAGS = -g
+CFLAGS = -g -fwrapv
 
 # Options to compile into the driver
 
 PCLU_CLUHOME         = $(CLUHOME)
 PCLU_CC              = $(CC)
-PCLU_CFLAGS          = -w
-PCLU_CFLAGS_DEBUG    = -w
-PCLU_CFLAGS_OPTIMIZE = -w -O2
+PCLU_CFLAGS          = -fwrapv -w
+PCLU_CFLAGS_DEBUG    = -fwrapv -w
+PCLU_CFLAGS_OPTIMIZE = -fwrapv -w -O2
 
 # Pass options for compiling driver.o
 

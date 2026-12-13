@@ -3,7 +3,7 @@
 # Generates .o files for debugging.
 
 OPT_FLAGS ?= -O2
-CFLAGS = -I${CLUHOME}/code/include ${OPT_FLAGS}
+CFLAGS = -I${CLUHOME}/code/include ${OPT_FLAGS} -fwrapv
 
 RM    = /bin/rm -f
 FLUFF = *~ *.old *.bak .*~ .*.old .*.bak

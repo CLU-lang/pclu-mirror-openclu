@@ -7,7 +7,7 @@ DEBUG_FLAGS = -g
 
 RM    = /bin/rm -f
 
-CFLAGS	 = -I../include
+CFLAGS	 = -I../include -fwrapv
 CFLAGS	+= $(OPT_FLAGS)
 
 FILES = _bin_id _save_state _restore_state version

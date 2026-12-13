@@ -1,1 +1,1 @@
-${CLUCC-${CC-cc}} -DCLU_DEBUG=1 -I~CLU/include ${CLUCFLAGS--g -O0} -c
+${CLUCC-${CC-cc}} -DCLU_DEBUG=1 -I~CLU/include -fwrapv ${CLUCFLAGS--g -O0} -c

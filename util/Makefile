@@ -6,7 +6,7 @@ CLU     = ../exe/pclu
 LIBS    = ~CLU/lib/lowlev ~CLU/lib/useful ~CLU/lib/misc
 PJCL    = ~CLU/cmpclu/pjcl
 
-CFLAGS  = -I${CLUHOME}/code/include -w -O
+CFLAGS  = -I${CLUHOME}/code/include -w -O -fwrapv
 L1FLAGS = -L$(CLUHOME)/code -O
 L2FLAGS = -lpclu -lgc -lc -lm
 

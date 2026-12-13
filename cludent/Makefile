@@ -3,7 +3,7 @@
 INCLUDEDIR = $(CLUHOME)/include
 LIBDIR	   = $(CLUHOME)/code
 LIBS       = $(CLUHOME)/lib/lowlev.lib $(CLUHOME)/lib/useful.lib $(CLUHOME)/lib/misc.lib
-CFLAGS     = -I$(INCLUDEDIR)
+CFLAGS     = -I$(INCLUDEDIR) -fwrapv
 CFLAGS    += ${OPT_FLAGS}
 
 CLU	   = ${CLUHOME}/exe/pclu
