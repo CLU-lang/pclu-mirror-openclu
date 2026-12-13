@@ -1771,9 +1771,7 @@ type_parm_count(CLUREF el, CLUREF *ret_1)
   LINE(265);
             {
             CLUREF T_3_1;
-            T_3_1.num = ans.num + 1;
-            if ((T_3_1.num > 0 && ans.num < 0 && 1 < 0) ||
-                (T_3_1.num < 0 && ans.num > 0 && 1 > 0)) {
+            if (__builtin_add_overflow(ans.num, 1, &T_3_1.num)) {
                 err = ERR_overflow;
                 goto ex_0;
             }
@@ -3485,7 +3483,7 @@ g_parm_table(CLUREF e, CLUREF each_pb, CLUREF pass)
             CLUREF T_3_1;
             CLUREF T_3_2;
             T_3_2.num = pcount.num;
-            for (T_3_1.num = 1; T_3_1.num <= T_3_2.num; T_3_1.num++
+            for (T_3_1.num = 1; T_3_1.num <= T_3_2.num; (T_3_1.num == T_3_2.num) ? (T_3_1.num = 1, T_3_2.num = 0) : T_3_1.num++
             ) {
                 index2.num = T_3_1.num;
 
@@ -4263,9 +4261,7 @@ g_parm_extern(CLUREF e, CLUREF each_pb)
   LINE(620);
                 {
                 CLUREF T_4_1;
-                T_4_1.num = index.num + 1;
-                if ((T_4_1.num > 0 && index.num < 0 && 1 < 0) ||
-                    (T_4_1.num < 0 && index.num > 0 && 1 > 0)) {
+                if (__builtin_add_overflow(index.num, 1, &T_4_1.num)) {
                     err = ERR_overflow;
                     goto ex_0;
                 }
@@ -6207,7 +6203,7 @@ g_parm_build_one(CLUREF e, CLUREF each_pb)
                 CLUREF T_4_1;
                 CLUREF T_4_2;
                 T_4_2.num = parm_count.num;
-                for (T_4_1.num = 1; T_4_1.num <= T_4_2.num; T_4_1.num++
+                for (T_4_1.num = 1; T_4_1.num <= T_4_2.num; (T_4_1.num == T_4_2.num) ? (T_4_1.num = 1, T_4_2.num = 0) : T_4_1.num++
                 ) {
                     index2.num = T_4_1.num;
 
@@ -9214,9 +9210,7 @@ reqsOPoutput(CLUREF e)
   LINE(1408);
         {
         CLUREF T_2_1;
-        T_2_1.num = rl_count.num + 1;
-        if ((T_2_1.num > 0 && rl_count.num < 0 && 1 < 0) ||
-            (T_2_1.num < 0 && rl_count.num > 0 && 1 > 0)) {
+        if (__builtin_add_overflow(rl_count.num, 1, &T_2_1.num)) {
             err = ERR_overflow;
             goto ex_0;
         }

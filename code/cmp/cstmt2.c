@@ -2372,14 +2372,12 @@ c_whenarms(CLUREF e, CLUREF arms)
             CLUREF T_3_1;
             CLUREF T_3_2;
             CLUREF T_3_3;
-            T_3_1.num = j.num + 1;
-            if ((T_3_1.num > 0 && j.num < 0 && 1 < 0) ||
-                (T_3_1.num < 0 && j.num > 0 && 1 > 0)) {
+            if (__builtin_add_overflow(j.num, 1, &T_3_1.num)) {
                 err = ERR_overflow;
                 goto ex_0;
             }
             T_3_3.num = nh.num;
-            for (T_3_2.num = T_3_1.num; T_3_2.num <= T_3_3.num; T_3_2.num++
+            for (T_3_2.num = T_3_1.num; T_3_2.num <= T_3_3.num; (T_3_2.num == T_3_3.num) ? (T_3_2.num = 1, T_3_3.num = 0) : T_3_2.num++
             ) {
                 k.num = T_3_2.num;
 
@@ -2419,14 +2417,12 @@ c_whenarms(CLUREF e, CLUREF arms)
             CLUREF T_3_1;
             CLUREF T_3_2;
             CLUREF T_3_3;
-            T_3_1.num = i.num + 1;
-            if ((T_3_1.num > 0 && i.num < 0 && 1 < 0) ||
-                (T_3_1.num < 0 && i.num > 0 && 1 > 0)) {
+            if (__builtin_add_overflow(i.num, 1, &T_3_1.num)) {
                 err = ERR_overflow;
                 goto ex_0;
             }
             T_3_3.num = ah.num;
-            for (T_3_2.num = T_3_1.num; T_3_2.num <= T_3_3.num; T_3_2.num++
+            for (T_3_2.num = T_3_1.num; T_3_2.num <= T_3_3.num; (T_3_2.num == T_3_3.num) ? (T_3_2.num = 1, T_3_3.num = 0) : T_3_2.num++
             ) {
                 k.num = T_3_2.num;
 
@@ -2827,9 +2823,7 @@ c_when_assn(CLUREF e, CLUREF vars, CLUREF cond, CLUREF is_exit)
   LINE(356);
             {
             CLUREF T_3_1;
-            T_3_1.num = j.num + 1;
-            if ((T_3_1.num > 0 && j.num < 0 && 1 < 0) ||
-                (T_3_1.num < 0 && j.num > 0 && 1 > 0)) {
+            if (__builtin_add_overflow(j.num, 1, &T_3_1.num)) {
                 err = ERR_overflow;
                 goto ex_0;
             }
@@ -2977,9 +2971,7 @@ c_resignal(CLUREF e, CLUREF rs)
   LINE(374);
                 {
                 CLUREF T_4_1;
-                T_4_1.num = cnt.num + 1;
-                if ((T_4_1.num > 0 && cnt.num < 0 && 1 < 0) ||
-                    (T_4_1.num < 0 && cnt.num > 0 && 1 > 0)) {
+                if (__builtin_add_overflow(cnt.num, 1, &T_4_1.num)) {
                     err = ERR_overflow;
                     goto ex_0;
                 }

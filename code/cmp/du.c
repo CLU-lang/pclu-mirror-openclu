@@ -762,9 +762,7 @@ duOPkeep(void)
   LINE(103);
         {
         CLUREF T_2_1;
-        T_2_1.num = duOPkeepmax.num - 1;
-        if ((T_2_1.num >= 0 && duOPkeepmax.num < 0 && (-1) < 0) ||
-            (T_2_1.num <= 0 && duOPkeepmax.num > 0 && (-1) > 0)) {
+        if (__builtin_sub_overflow(duOPkeepmax.num, 1, &T_2_1.num)) {
             err = ERR_overflow;
             goto ex_0;
         }
@@ -808,15 +806,13 @@ duOPreset(void)
     CLUREF T_1_2;
     CLUREF T_1_3;
     CLUREF T_1_4;
-    T_1_1.num = duOPkeepmax.num + 1;
-    if ((T_1_1.num > 0 && duOPkeepmax.num < 0 && 1 < 0) ||
-        (T_1_1.num < 0 && duOPkeepmax.num > 0 && 1 > 0)) {
+    if (__builtin_add_overflow(duOPkeepmax.num, 1, &T_1_1.num)) {
         err = ERR_overflow;
         goto ex_0;
     }
     T_1_2.num = duOPstore.array->ext_high;
     T_1_4.num = T_1_2.num;
-    for (T_1_3.num = T_1_1.num; T_1_3.num <= T_1_4.num; T_1_3.num++
+    for (T_1_3.num = T_1_1.num; T_1_3.num <= T_1_4.num; (T_1_3.num == T_1_4.num) ? (T_1_3.num = 1, T_1_4.num = 0) : T_1_3.num++
     ) {
         i.num = T_1_3.num;
 

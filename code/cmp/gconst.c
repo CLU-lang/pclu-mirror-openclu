@@ -1434,14 +1434,12 @@ g_constOPconst_uniq(CLUREF const_UNIQ, CLUREF *ret_1)
     CLUREF T_1_1;
     CLUREF T_1_2;
     CLUREF T_1_3;
-    T_1_1.num = low.num + 1;
-    if ((T_1_1.num > 0 && low.num < 0 && 1 < 0) ||
-        (T_1_1.num < 0 && low.num > 0 && 1 > 0)) {
+    if (__builtin_add_overflow(low.num, 1, &T_1_1.num)) {
         err = ERR_overflow;
         goto ex_0;
     }
     T_1_3.num = size.num;
-    for (T_1_2.num = T_1_1.num; T_1_2.num <= T_1_3.num; T_1_2.num++
+    for (T_1_2.num = T_1_1.num; T_1_2.num <= T_1_3.num; (T_1_2.num == T_1_3.num) ? (T_1_2.num = 1, T_1_3.num = 0) : T_1_2.num++
     ) {
         index.num = T_1_2.num;
 

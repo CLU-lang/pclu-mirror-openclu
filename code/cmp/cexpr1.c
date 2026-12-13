@@ -2712,9 +2712,7 @@ c_scons_sugar(CLUREF e, CLUREF x, CLUREF cons, CLUREF *ret_1)
                         {
                         CLUREF T_6_1;
                         CLUREF T_6_2;
-                        T_6_1.num = z.num - 1;
-                        if ((T_6_1.num >= 0 && z.num < 0 && (-1) < 0) ||
-                            (T_6_1.num <= 0 && z.num > 0 && (-1) > 0)) {
+                        if (__builtin_sub_overflow(z.num, 1, &T_6_1.num)) {
                             err = ERR_overflow;
                             goto ex_0;
                         }
@@ -2735,9 +2733,7 @@ c_scons_sugar(CLUREF e, CLUREF x, CLUREF cons, CLUREF *ret_1)
   LINE(311);
                         {
                         CLUREF T_6_1;
-                        T_6_1.num = z.num - 1;
-                        if ((T_6_1.num >= 0 && z.num < 0 && (-1) < 0) ||
-                            (T_6_1.num <= 0 && z.num > 0 && (-1) > 0)) {
+                        if (__builtin_sub_overflow(z.num, 1, &T_6_1.num)) {
                             err = ERR_overflow;
                             goto ex_0;
                         }

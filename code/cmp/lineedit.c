@@ -359,7 +359,7 @@ lineeditOPfill(CLUREF substring, CLUREF times, CLUREF *ret_1)
     CLUREF T_1_1;
     CLUREF T_1_2;
     T_1_2.num = times.num;
-    for (T_1_1.num = 1; T_1_1.num <= T_1_2.num; T_1_1.num++
+    for (T_1_1.num = 1; T_1_1.num <= T_1_2.num; (T_1_1.num == T_1_2.num) ? (T_1_1.num = 1, T_1_2.num = 0) : T_1_1.num++
     ) {
         i.num = T_1_1.num;
 
@@ -466,9 +466,7 @@ lineeditOPinsert_text(CLUREF str, CLUREF text_to_insert, CLUREF current_text, CL
         CLUREF T_2_2;
         CLUREF T_2_3;
         CLUREF T_2_4;
-        T_2_1.num = current_pos.num - 1;
-        if ((T_2_1.num >= 0 && current_pos.num < 0 && (-1) < 0) ||
-            (T_2_1.num <= 0 && current_pos.num > 0 && (-1) > 0)) {
+        if (__builtin_sub_overflow(current_pos.num, 1, &T_2_1.num)) {
             err = ERR_overflow;
             goto ex_0;
         }
@@ -495,9 +493,7 @@ lineeditOPinsert_text(CLUREF str, CLUREF text_to_insert, CLUREF current_text, CL
         err = stringOPsize(text_to_insert, &T_2_1);
         if (err != ERR_ok)
             goto ex_0;
-        T_2_2.num = current_pos.num + T_2_1.num;
-        if ((T_2_2.num > 0 && current_pos.num < 0 && T_2_1.num < 0) ||
-            (T_2_2.num < 0 && current_pos.num > 0 && T_2_1.num > 0)) {
+        if (__builtin_add_overflow(current_pos.num, T_2_1.num, &T_2_2.num)) {
             err = ERR_overflow;
             goto ex_0;
         }
@@ -530,9 +526,7 @@ lineeditOPinsert_text(CLUREF str, CLUREF text_to_insert, CLUREF current_text, CL
         err = stringOPsize(text_to_insert, &T_2_2);
         if (err != ERR_ok)
             goto ex_0;
-        T_2_3.num = current_pos.num + T_2_2.num;
-        if ((T_2_3.num > 0 && current_pos.num < 0 && T_2_2.num < 0) ||
-            (T_2_3.num < 0 && current_pos.num > 0 && T_2_2.num > 0)) {
+        if (__builtin_add_overflow(current_pos.num, T_2_2.num, &T_2_3.num)) {
             err = ERR_overflow;
             goto ex_0;
         }
@@ -589,9 +583,7 @@ lineeditOPdelete_text(CLUREF str, CLUREF current_text, CLUREF current_pos, CLURE
         CLUREF T_3_1;
         CLUREF T_3_2;
         CLUREF T_3_3;
-        T_3_1.num = del_end.num + 1;
-        if ((T_3_1.num > 0 && del_end.num < 0 && 1 < 0) ||
-            (T_3_1.num < 0 && del_end.num > 0 && 1 > 0)) {
+        if (__builtin_add_overflow(del_end.num, 1, &T_3_1.num)) {
             err = ERR_overflow;
             goto ex_1;
         }
@@ -633,9 +625,7 @@ lineeditOPdelete_text(CLUREF str, CLUREF current_text, CLUREF current_pos, CLURE
             {
             CLUREF T_3_1;
             CLUREF T_3_2;
-            T_3_1.num = current_pos.num - del_start.num;
-            if ((T_3_1.num >= 0 && current_pos.num < 0 && (-del_start.num) < 0) ||
-                (T_3_1.num <= 0 && current_pos.num > 0 && (-del_start.num) > 0)) {
+            if (__builtin_sub_overflow(current_pos.num, del_start.num, &T_3_1.num)) {
                 err = ERR_overflow;
                 goto ex_0;
             }
@@ -651,9 +641,7 @@ lineeditOPdelete_text(CLUREF str, CLUREF current_text, CLUREF current_pos, CLURE
             {
             CLUREF T_3_1;
             CLUREF T_3_2;
-            T_3_1.num = del_start.num - current_pos.num;
-            if ((T_3_1.num >= 0 && del_start.num < 0 && (-current_pos.num) < 0) ||
-                (T_3_1.num <= 0 && del_start.num > 0 && (-current_pos.num) > 0)) {
+            if (__builtin_sub_overflow(del_start.num, current_pos.num, &T_3_1.num)) {
                 err = ERR_overflow;
                 goto ex_0;
             }
@@ -687,21 +675,15 @@ lineeditOPdelete_text(CLUREF str, CLUREF current_text, CLUREF current_pos, CLURE
             CLUREF T_3_1;
             CLUREF T_3_2;
             CLUREF T_3_3;
-            T_3_1.num = current_pos.num - del_end.num;
-            if ((T_3_1.num >= 0 && current_pos.num < 0 && (-del_end.num) < 0) ||
-                (T_3_1.num <= 0 && current_pos.num > 0 && (-del_end.num) > 0)) {
+            if (__builtin_sub_overflow(current_pos.num, del_end.num, &T_3_1.num)) {
                 err = ERR_overflow;
                 goto ex_0;
             }
-            T_3_2.num = T_3_1.num + del_start.num;
-            if ((T_3_2.num > 0 && T_3_1.num < 0 && del_start.num < 0) ||
-                (T_3_2.num < 0 && T_3_1.num > 0 && del_start.num > 0)) {
+            if (__builtin_add_overflow(T_3_1.num, del_start.num, &T_3_2.num)) {
                 err = ERR_overflow;
                 goto ex_0;
             }
-            T_3_3.num = T_3_2.num - 1;
-            if ((T_3_3.num >= 0 && T_3_2.num < 0 && (-1) < 0) ||
-                (T_3_3.num <= 0 && T_3_2.num > 0 && (-1) > 0)) {
+            if (__builtin_sub_overflow(T_3_2.num, 1, &T_3_3.num)) {
                 err = ERR_overflow;
                 goto ex_0;
             }
@@ -741,15 +723,11 @@ lineeditOPdelete_text(CLUREF str, CLUREF current_text, CLUREF current_pos, CLURE
             err = stringOPconcat(get_to_start, rest_of_line, &T_3_1);
             if (err != ERR_ok)
                 goto ex_0;
-            T_3_2.num = del_end.num - del_start.num;
-            if ((T_3_2.num >= 0 && del_end.num < 0 && (-del_start.num) < 0) ||
-                (T_3_2.num <= 0 && del_end.num > 0 && (-del_start.num) > 0)) {
+            if (__builtin_sub_overflow(del_end.num, del_start.num, &T_3_2.num)) {
                 err = ERR_overflow;
                 goto ex_0;
             }
-            T_3_3.num = T_3_2.num + 1;
-            if ((T_3_3.num > 0 && T_3_2.num < 0 && 1 < 0) ||
-                (T_3_3.num < 0 && T_3_2.num > 0 && 1 > 0)) {
+            if (__builtin_add_overflow(T_3_2.num, 1, &T_3_3.num)) {
                 err = ERR_overflow;
                 goto ex_0;
             }
@@ -762,15 +740,11 @@ lineeditOPdelete_text(CLUREF str, CLUREF current_text, CLUREF current_pos, CLURE
             err = stringOPsize(current_text, &T_3_6);
             if (err != ERR_ok)
                 goto ex_0;
-            T_3_7.num = T_3_6.num - new_pos.num;
-            if ((T_3_7.num >= 0 && T_3_6.num < 0 && (-new_pos.num) < 0) ||
-                (T_3_7.num <= 0 && T_3_6.num > 0 && (-new_pos.num) > 0)) {
+            if (__builtin_sub_overflow(T_3_6.num, new_pos.num, &T_3_7.num)) {
                 err = ERR_overflow;
                 goto ex_0;
             }
-            T_3_8.num = T_3_7.num + 1;
-            if ((T_3_8.num > 0 && T_3_7.num < 0 && 1 < 0) ||
-                (T_3_8.num < 0 && T_3_7.num > 0 && 1 > 0)) {
+            if (__builtin_add_overflow(T_3_7.num, 1, &T_3_8.num)) {
                 err = ERR_overflow;
                 goto ex_0;
             }
@@ -792,9 +766,7 @@ lineeditOPdelete_text(CLUREF str, CLUREF current_text, CLUREF current_pos, CLURE
         CLUREF T_2_1;
         CLUREF T_2_2;
         CLUREF T_2_3;
-        T_2_1.num = del_start.num - 1;
-        if ((T_2_1.num >= 0 && del_start.num < 0 && (-1) < 0) ||
-            (T_2_1.num <= 0 && del_start.num > 0 && (-1) > 0)) {
+        if (__builtin_sub_overflow(del_start.num, 1, &T_2_1.num)) {
             err = ERR_overflow;
             goto ex_0;
         }
@@ -896,7 +868,7 @@ lineeditOPfind_word(CLUREF current_text, CLUREF current_pos, CLUREF delim, CLURE
     CLUREF T_2_3;
     T_2_2.num = 1;
     T_2_3.num = -1;
-    for (T_2_1.num = current_pos.num; ((T_2_3.num == 0) || ((T_2_3.num > 0)? (T_2_1.num <= T_2_2.num) : (T_2_1.num >= T_2_2.num))); T_2_1.num += T_2_3.num) {
+    for (T_2_1.num = current_pos.num; ((T_2_3.num == 0) || ((T_2_3.num > 0)? (T_2_1.num <= T_2_2.num) : (T_2_1.num >= T_2_2.num))); __builtin_add_overflow(T_2_1.num, T_2_3.num, &T_2_1.num) ? (T_2_3.num = 1, T_2_1.num = 1, T_2_2.num = 0) : 0) {
         i.num = T_2_1.num;
 
   LINE(211);
@@ -962,7 +934,7 @@ lineeditOPfind_word(CLUREF current_text, CLUREF current_pos, CLUREF delim, CLURE
     if (err != ERR_ok)
         goto ex_0;
     T_1_3.num = T_1_1.num;
-    for (T_1_2.num = current_pos.num; T_1_2.num <= T_1_3.num; T_1_2.num++
+    for (T_1_2.num = current_pos.num; T_1_2.num <= T_1_3.num; (T_1_2.num == T_1_3.num) ? (T_1_2.num = 1, T_1_3.num = 0) : T_1_2.num++
     ) {
         i.num = T_1_2.num;
 
@@ -2092,9 +2064,7 @@ lineeditOPoverload_keytable_file(CLUREF tbl, CLUREF fn)
         {
         CLUREF T_3_1;
         CLUREF T_3_2;
-        T_3_1.num = pos.num - 1;
-        if ((T_3_1.num >= 0 && pos.num < 0 && (-1) < 0) ||
-            (T_3_1.num <= 0 && pos.num > 0 && (-1) > 0)) {
+        if (__builtin_sub_overflow(pos.num, 1, &T_3_1.num)) {
             err = ERR_overflow;
             goto ex_2;
         }
@@ -2109,9 +2079,7 @@ lineeditOPoverload_keytable_file(CLUREF tbl, CLUREF fn)
         CLUREF T_3_1;
         CLUREF T_3_2;
         CLUREF T_3_3;
-        T_3_1.num = pos.num + 1;
-        if ((T_3_1.num > 0 && pos.num < 0 && 1 < 0) ||
-            (T_3_1.num < 0 && pos.num > 0 && 1 > 0)) {
+        if (__builtin_add_overflow(pos.num, 1, &T_3_1.num)) {
             err = ERR_overflow;
             goto ex_2;
         }
@@ -2379,9 +2347,7 @@ lineeditOPoverload_keytable_file(CLUREF tbl, CLUREF fn)
             err = upper_case(key, &T_5_1);
             if (err != ERR_ok)
                 goto ex_3;
-            T_5_2.num = first_ctrl.num + 2;
-            if ((T_5_2.num > 0 && first_ctrl.num < 0 && 2 < 0) ||
-                (T_5_2.num < 0 && first_ctrl.num > 0 && 2 > 0)) {
+            if (__builtin_add_overflow(first_ctrl.num, 2, &T_5_2.num)) {
                 err = ERR_overflow;
                 goto ex_3;
             }
@@ -2425,9 +2391,7 @@ lineeditOPoverload_keytable_file(CLUREF tbl, CLUREF fn)
                 CLUREF T_6_9;
                 CLUREF T_6_10;
                 CLUREF T_6_11;
-                T_6_1.num = first_ctrl.num - 1;
-                if ((T_6_1.num >= 0 && first_ctrl.num < 0 && (-1) < 0) ||
-                    (T_6_1.num <= 0 && first_ctrl.num > 0 && (-1) > 0)) {
+                if (__builtin_sub_overflow(first_ctrl.num, 1, &T_6_1.num)) {
                     err = ERR_overflow;
                     goto ex_3;
                 }
@@ -2436,9 +2400,7 @@ lineeditOPoverload_keytable_file(CLUREF tbl, CLUREF fn)
                     goto ex_3;
                 T_6_3.num = (long)(ctrl_what.ch & 0xff);
                 T_6_4.num = 64;
-                T_6_5.num = T_6_3.num - T_6_4.num;
-                if ((T_6_5.num >= 0 && T_6_3.num < 0 && (-T_6_4.num) < 0) ||
-                    (T_6_5.num <= 0 && T_6_3.num > 0 && (-T_6_4.num) > 0)) {
+                if (__builtin_sub_overflow(T_6_3.num, T_6_4.num, &T_6_5.num)) {
                     err = ERR_overflow;
                     goto ex_3;
                 }
@@ -2451,9 +2413,7 @@ lineeditOPoverload_keytable_file(CLUREF tbl, CLUREF fn)
                 err = stringOPconcat(T_6_2, T_6_7, &T_6_8);
                 if (err != ERR_ok)
                     goto ex_3;
-                T_6_9.num = first_ctrl.num + 3;
-                if ((T_6_9.num > 0 && first_ctrl.num < 0 && 3 < 0) ||
-                    (T_6_9.num < 0 && first_ctrl.num > 0 && 3 > 0)) {
+                if (__builtin_add_overflow(first_ctrl.num, 3, &T_6_9.num)) {
                     err = ERR_overflow;
                     goto ex_3;
                 }
@@ -2958,9 +2918,7 @@ lineeditOPreplace(CLUREF look_for, CLUREF new, CLUREF from, CLUREF *ret_1)
         CLUREF T_2_6;
         CLUREF T_2_7;
         CLUREF T_2_8;
-        T_2_1.num = match_beg.num - 1;
-        if ((T_2_1.num >= 0 && match_beg.num < 0 && (-1) < 0) ||
-            (T_2_1.num <= 0 && match_beg.num > 0 && (-1) > 0)) {
+        if (__builtin_sub_overflow(match_beg.num, 1, &T_2_1.num)) {
             err = ERR_overflow;
             goto ex_0;
         }
@@ -2973,9 +2931,7 @@ lineeditOPreplace(CLUREF look_for, CLUREF new, CLUREF from, CLUREF *ret_1)
         err = stringOPsize(look_for, &T_2_4);
         if (err != ERR_ok)
             goto ex_0;
-        T_2_5.num = match_beg.num + T_2_4.num;
-        if ((T_2_5.num > 0 && match_beg.num < 0 && T_2_4.num < 0) ||
-            (T_2_5.num < 0 && match_beg.num > 0 && T_2_4.num > 0)) {
+        if (__builtin_add_overflow(match_beg.num, T_2_4.num, &T_2_5.num)) {
             err = ERR_overflow;
             goto ex_0;
         }
@@ -3092,9 +3048,7 @@ lineeditOPgetline(CLUREF li, CLUREF prompt, CLUREF *ret_1)
     CLUREF T_1_1;
     CLUREF T_1_2;
     T_1_1.num = locals.history.array->ext_high;
-    T_1_2.num = T_1_1.num + 1;
-    if ((T_1_2.num > 0 && T_1_1.num < 0 && 1 < 0) ||
-        (T_1_2.num < 0 && T_1_1.num > 0 && 1 > 0)) {
+    if (__builtin_add_overflow(T_1_1.num, 1, &T_1_2.num)) {
         locals.err = ERR_overflow;
         goto ex_0;
     }
@@ -3337,9 +3291,7 @@ lineeditOPgetline(CLUREF li, CLUREF prompt, CLUREF *ret_1)
             {
             CLUREF T_3_1;
             CLUREF T_3_2;
-            T_3_1.num = locals.current_pos.num - 1;
-            if ((T_3_1.num >= 0 && locals.current_pos.num < 0 && (-1) < 0) ||
-                (T_3_1.num <= 0 && locals.current_pos.num > 0 && (-1) > 0)) {
+            if (__builtin_sub_overflow(locals.current_pos.num, 1, &T_3_1.num)) {
                 locals.err = ERR_overflow;
                 goto ex_0;
             }
@@ -3372,9 +3324,7 @@ lineeditOPgetline(CLUREF li, CLUREF prompt, CLUREF *ret_1)
   LINE(603);
                 {
                 CLUREF T_4_1;
-                T_4_1.num = locals.current_pos.num - 1;
-                if ((T_4_1.num >= 0 && locals.current_pos.num < 0 && (-1) < 0) ||
-                    (T_4_1.num <= 0 && locals.current_pos.num > 0 && (-1) > 0)) {
+                if (__builtin_sub_overflow(locals.current_pos.num, 1, &T_4_1.num)) {
                     locals.err = ERR_overflow;
                     goto ex_0;
                 }
@@ -3429,9 +3379,7 @@ lineeditOPgetline(CLUREF li, CLUREF prompt, CLUREF *ret_1)
   LINE(614);
             {
             CLUREF T_3_1;
-            T_3_1.num = locals.line_length.num + 1;
-            if ((T_3_1.num > 0 && locals.line_length.num < 0 && 1 < 0) ||
-                (T_3_1.num < 0 && locals.line_length.num > 0 && 1 > 0)) {
+            if (__builtin_add_overflow(locals.line_length.num, 1, &T_3_1.num)) {
                 locals.err = ERR_overflow;
                 goto ex_0;
             }
@@ -3465,9 +3413,7 @@ lineeditOPgetline(CLUREF li, CLUREF prompt, CLUREF *ret_1)
   LINE(620);
                 {
                 CLUREF T_4_1;
-                T_4_1.num = locals.current_pos.num + 1;
-                if ((T_4_1.num > 0 && locals.current_pos.num < 0 && 1 < 0) ||
-                    (T_4_1.num < 0 && locals.current_pos.num > 0 && 1 > 0)) {
+                if (__builtin_add_overflow(locals.current_pos.num, 1, &T_4_1.num)) {
                     locals.err = ERR_overflow;
                     goto ex_0;
                 }
@@ -3488,15 +3434,11 @@ lineeditOPgetline(CLUREF li, CLUREF prompt, CLUREF *ret_1)
             CLUREF T_3_1;
             CLUREF T_3_2;
             CLUREF T_3_3;
-            T_3_1.num = locals.line_length.num - locals.current_pos.num;
-            if ((T_3_1.num >= 0 && locals.line_length.num < 0 && (-locals.current_pos.num) < 0) ||
-                (T_3_1.num <= 0 && locals.line_length.num > 0 && (-locals.current_pos.num) > 0)) {
+            if (__builtin_sub_overflow(locals.line_length.num, locals.current_pos.num, &T_3_1.num)) {
                 locals.err = ERR_overflow;
                 goto ex_0;
             }
-            T_3_2.num = T_3_1.num + 1;
-            if ((T_3_2.num > 0 && T_3_1.num < 0 && 1 < 0) ||
-                (T_3_2.num < 0 && T_3_1.num > 0 && 1 > 0)) {
+            if (__builtin_add_overflow(T_3_1.num, 1, &T_3_2.num)) {
                 locals.err = ERR_overflow;
                 goto ex_0;
             }
@@ -3554,15 +3496,11 @@ lineeditOPgetline(CLUREF li, CLUREF prompt, CLUREF *ret_1)
                 CLUREF T_4_2;
                 CLUREF T_4_3;
                 CLUREF T_4_4;
-                T_4_1.num = locals.current_pos.num - 1;
-                if ((T_4_1.num >= 0 && locals.current_pos.num < 0 && (-1) < 0) ||
-                    (T_4_1.num <= 0 && locals.current_pos.num > 0 && (-1) > 0)) {
+                if (__builtin_sub_overflow(locals.current_pos.num, 1, &T_4_1.num)) {
                     locals.err = ERR_overflow;
                     goto ex_0;
                 }
-                T_4_2.num = locals.current_pos.num - 1;
-                if ((T_4_2.num >= 0 && locals.current_pos.num < 0 && (-1) < 0) ||
-                    (T_4_2.num <= 0 && locals.current_pos.num > 0 && (-1) > 0)) {
+                if (__builtin_sub_overflow(locals.current_pos.num, 1, &T_4_2.num)) {
                     locals.err = ERR_overflow;
                     goto ex_0;
                 }
@@ -3604,9 +3542,7 @@ lineeditOPgetline(CLUREF li, CLUREF prompt, CLUREF *ret_1)
   LINE(644);
                 {
                 CLUREF T_4_1;
-                T_4_1.num = locals.curr_hist.num + 1;
-                if ((T_4_1.num > 0 && locals.curr_hist.num < 0 && 1 < 0) ||
-                    (T_4_1.num < 0 && locals.curr_hist.num > 0 && 1 > 0)) {
+                if (__builtin_add_overflow(locals.curr_hist.num, 1, &T_4_1.num)) {
                     locals.err = ERR_overflow;
                     goto ex_0;
                 }
@@ -3625,9 +3561,7 @@ lineeditOPgetline(CLUREF li, CLUREF prompt, CLUREF *ret_1)
   LINE(646);
                 {
                 CLUREF T_4_1;
-                T_4_1.num = locals.curr_hist.num + 1;
-                if ((T_4_1.num > 0 && locals.curr_hist.num < 0 && 1 < 0) ||
-                    (T_4_1.num < 0 && locals.curr_hist.num > 0 && 1 > 0)) {
+                if (__builtin_add_overflow(locals.curr_hist.num, 1, &T_4_1.num)) {
                     locals.err = ERR_overflow;
                     goto ex_0;
                 }
@@ -3671,9 +3605,7 @@ lineeditOPgetline(CLUREF li, CLUREF prompt, CLUREF *ret_1)
   LINE(653);
                 {
                 CLUREF T_4_1;
-                T_4_1.num = locals.curr_hist.num - 1;
-                if ((T_4_1.num >= 0 && locals.curr_hist.num < 0 && (-1) < 0) ||
-                    (T_4_1.num <= 0 && locals.curr_hist.num > 0 && (-1) > 0)) {
+                if (__builtin_sub_overflow(locals.curr_hist.num, 1, &T_4_1.num)) {
                     locals.err = ERR_overflow;
                     goto ex_0;
                 }
@@ -3733,15 +3665,11 @@ lineeditOPgetline(CLUREF li, CLUREF prompt, CLUREF *ret_1)
             CLUREF T_3_1;
             CLUREF T_3_2;
             CLUREF T_3_3;
-            T_3_1.num = locals.right.num - locals.current_pos.num;
-            if ((T_3_1.num >= 0 && locals.right.num < 0 && (-locals.current_pos.num) < 0) ||
-                (T_3_1.num <= 0 && locals.right.num > 0 && (-locals.current_pos.num) > 0)) {
+            if (__builtin_sub_overflow(locals.right.num, locals.current_pos.num, &T_3_1.num)) {
                 locals.err = ERR_overflow;
                 goto ex_0;
             }
-            T_3_2.num = T_3_1.num + 1;
-            if ((T_3_2.num > 0 && T_3_1.num < 0 && 1 < 0) ||
-                (T_3_2.num < 0 && T_3_1.num > 0 && 1 > 0)) {
+            if (__builtin_add_overflow(T_3_1.num, 1, &T_3_2.num)) {
                 locals.err = ERR_overflow;
                 goto ex_0;
             }
@@ -3756,9 +3684,7 @@ lineeditOPgetline(CLUREF li, CLUREF prompt, CLUREF *ret_1)
   LINE(665);
             {
             CLUREF T_3_1;
-            T_3_1.num = locals.right.num + 1;
-            if ((T_3_1.num > 0 && locals.right.num < 0 && 1 < 0) ||
-                (T_3_1.num < 0 && locals.right.num > 0 && 1 > 0)) {
+            if (__builtin_add_overflow(locals.right.num, 1, &T_3_1.num)) {
                 locals.err = ERR_overflow;
                 goto ex_0;
             }
@@ -3792,9 +3718,7 @@ lineeditOPgetline(CLUREF li, CLUREF prompt, CLUREF *ret_1)
   LINE(671);
                 {
                 CLUREF T_4_1;
-                T_4_1.num = locals.left.num - 1;
-                if ((T_4_1.num >= 0 && locals.left.num < 0 && (-1) < 0) ||
-                    (T_4_1.num <= 0 && locals.left.num > 0 && (-1) > 0)) {
+                if (__builtin_sub_overflow(locals.left.num, 1, &T_4_1.num)) {
                     locals.err = ERR_overflow;
                     goto ex_0;
                 }
@@ -3813,9 +3737,7 @@ lineeditOPgetline(CLUREF li, CLUREF prompt, CLUREF *ret_1)
             {
             CLUREF T_3_1;
             CLUREF T_3_2;
-            T_3_1.num = locals.current_pos.num - locals.new_pos.num;
-            if ((T_3_1.num >= 0 && locals.current_pos.num < 0 && (-locals.new_pos.num) < 0) ||
-                (T_3_1.num <= 0 && locals.current_pos.num > 0 && (-locals.new_pos.num) > 0)) {
+            if (__builtin_sub_overflow(locals.current_pos.num, locals.new_pos.num, &T_3_1.num)) {
                 locals.err = ERR_overflow;
                 goto ex_0;
             }
@@ -3855,15 +3777,11 @@ lineeditOPgetline(CLUREF li, CLUREF prompt, CLUREF *ret_1)
             CLUREF T_3_1;
             CLUREF T_3_2;
             CLUREF T_3_3;
-            T_3_1.num = locals.right.num - locals.left.num;
-            if ((T_3_1.num >= 0 && locals.right.num < 0 && (-locals.left.num) < 0) ||
-                (T_3_1.num <= 0 && locals.right.num > 0 && (-locals.left.num) > 0)) {
+            if (__builtin_sub_overflow(locals.right.num, locals.left.num, &T_3_1.num)) {
                 locals.err = ERR_overflow;
                 goto ex_0;
             }
-            T_3_2.num = T_3_1.num + 1;
-            if ((T_3_2.num > 0 && T_3_1.num < 0 && 1 < 0) ||
-                (T_3_2.num < 0 && T_3_1.num > 0 && 1 > 0)) {
+            if (__builtin_add_overflow(T_3_1.num, 1, &T_3_2.num)) {
                 locals.err = ERR_overflow;
                 goto ex_0;
             }

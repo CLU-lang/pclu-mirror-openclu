@@ -738,9 +738,7 @@ p_is_seltype(CLUREF e, CLUREF *ret_1)
         { /* qtagcase */
         CLUREF T_2_1;
         CLUREF T_2_2;
-        T_2_1.num = i.num + 1;
-        if ((T_2_1.num > 0 && i.num < 0 && 1 < 0) ||
-            (T_2_1.num < 0 && i.num > 0 && 1 > 0)) {
+        if (__builtin_add_overflow(i.num, 1, &T_2_1.num)) {
             err = ERR_overflow;
             goto ex_0;
         }
@@ -764,9 +762,7 @@ p_is_seltype(CLUREF e, CLUREF *ret_1)
   LINE(100);
             {
             CLUREF T_3_1;
-            T_3_1.num = i.num + 2;
-            if ((T_3_1.num > 0 && i.num < 0 && 2 < 0) ||
-                (T_3_1.num < 0 && i.num > 0 && 2 > 0)) {
+            if (__builtin_add_overflow(i.num, 2, &T_3_1.num)) {
                 err = ERR_overflow;
                 goto ex_0;
             }
@@ -1925,9 +1921,7 @@ p_order_IB_1(CLUREF iv_1, p_order_LOCALS_t *locals, errcode *iecode)
   FB_LINE(232);
         {
         CLUREF T_2_1;
-        T_2_1.num = locals->i.num + 1;
-        if ((T_2_1.num > 0 && locals->i.num < 0 && 1 < 0) ||
-            (T_2_1.num < 0 && locals->i.num > 0 && 1 > 0)) {
+        if (__builtin_add_overflow(locals->i.num, 1, &T_2_1.num)) {
             locals->err = ERR_overflow;
             goto ex_0;
         }
@@ -1994,7 +1988,7 @@ p_order_IB_1(CLUREF iv_1, p_order_LOCALS_t *locals, errcode *iecode)
         CLUREF T_2_1;
         CLUREF T_2_2;
         T_2_2.num = locals->high.num;
-        for (T_2_1.num = locals->i.num; T_2_1.num <= T_2_2.num; T_2_1.num++
+        for (T_2_1.num = locals->i.num; T_2_1.num <= T_2_2.num; (T_2_1.num == T_2_2.num) ? (T_2_1.num = 1, T_2_2.num = 0) : T_2_1.num++
         ) {
             locals->j.num = T_2_1.num;
 
@@ -2050,9 +2044,7 @@ p_order_IB_1(CLUREF iv_1, p_order_LOCALS_t *locals, errcode *iecode)
   FB_LINE(247);
     {
     CLUREF T_1_1;
-    T_1_1.num = locals->high.num + 1;
-    if ((T_1_1.num > 0 && locals->high.num < 0 && 1 < 0) ||
-        (T_1_1.num < 0 && locals->high.num > 0 && 1 > 0)) {
+    if (__builtin_add_overflow(locals->high.num, 1, &T_1_1.num)) {
         locals->err = ERR_overflow;
         goto ex_0;
     }

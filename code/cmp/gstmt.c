@@ -648,9 +648,7 @@ g_declinit(CLUREF e, CLUREF stmnt)
   LINE(98);
             {
             CLUREF T_3_1;
-            T_3_1.num = i.num + 1;
-            if ((T_3_1.num > 0 && i.num < 0 && 1 < 0) ||
-                (T_3_1.num < 0 && i.num > 0 && 1 > 0)) {
+            if (__builtin_add_overflow(i.num, 1, &T_3_1.num)) {
                 err = ERR_overflow;
                 goto ex_0;
             }
@@ -811,7 +809,7 @@ g_assn(CLUREF e, CLUREF stmnt)
         CLUREF T_2_1;
         CLUREF T_2_2;
         T_2_2.num = rsize.num;
-        for (T_2_1.num = ind.num; T_2_1.num <= T_2_2.num; T_2_1.num++
+        for (T_2_1.num = ind.num; T_2_1.num <= T_2_2.num; (T_2_1.num == T_2_2.num) ? (T_2_1.num = 1, T_2_2.num = 0) : T_2_1.num++
         ) {
             ind2.num = T_2_1.num;
 
@@ -1164,9 +1162,7 @@ g_assn(CLUREF e, CLUREF stmnt)
   LINE(182);
         {
         CLUREF T_3_1;
-        T_3_1.num = i.num + 1;
-        if ((T_3_1.num > 0 && i.num < 0 && 1 < 0) ||
-            (T_3_1.num < 0 && i.num > 0 && 1 > 0)) {
+        if (__builtin_add_overflow(i.num, 1, &T_3_1.num)) {
             err = ERR_overflow;
             goto ex_1;
         }
@@ -3050,7 +3046,7 @@ g_for(CLUREF e, CLUREF stmnt)
             CLUREF T_3_1;
             CLUREF T_3_2;
             T_3_2.num = count.num;
-            for (T_3_1.num = 1; T_3_1.num <= T_3_2.num; T_3_1.num++
+            for (T_3_1.num = 1; T_3_1.num <= T_3_2.num; (T_3_1.num == T_3_2.num) ? (T_3_1.num = 1, T_3_2.num = 0) : T_3_1.num++
             ) {
                 i.num = T_3_1.num;
 
@@ -3079,9 +3075,7 @@ g_for(CLUREF e, CLUREF stmnt)
                 CLUREF T_4_2;
                 CLUREF T_4_3;
                 CLUREF T_4_4;
-                T_4_1.num = i.num - 1;
-                if ((T_4_1.num >= 0 && i.num < 0 && (-1) < 0) ||
-                    (T_4_1.num <= 0 && i.num > 0 && (-1) > 0)) {
+                if (__builtin_sub_overflow(i.num, 1, &T_4_1.num)) {
                     err = ERR_overflow;
                     goto ex_0;
                 }
@@ -3462,7 +3456,7 @@ g_if(CLUREF e, CLUREF stmnt)
     T_1_1.num = stmnt.vec->data[0];
     T_1_2.num = T_1_1.vec->size;
     T_1_4.num = T_1_2.num;
-    for (T_1_3.num = 2; T_1_3.num <= T_1_4.num; T_1_3.num++
+    for (T_1_3.num = 2; T_1_3.num <= T_1_4.num; (T_1_3.num == T_1_4.num) ? (T_1_3.num = 1, T_1_4.num = 0) : T_1_3.num++
     ) {
         i.num = T_1_3.num;
 
@@ -3662,7 +3656,7 @@ g_if(CLUREF e, CLUREF stmnt)
     T_1_1.num = stmnt.vec->data[0];
     T_1_2.num = T_1_1.vec->size;
     T_1_4.num = T_1_2.num;
-    for (T_1_3.num = 2; T_1_3.num <= T_1_4.num; T_1_3.num++
+    for (T_1_3.num = 2; T_1_3.num <= T_1_4.num; (T_1_3.num == T_1_4.num) ? (T_1_3.num = 1, T_1_4.num = 0) : T_1_3.num++
     ) {
         i.num = T_1_3.num;
 
@@ -4436,7 +4430,7 @@ g_tagcase(CLUREF e, CLUREF stmnt)
             T_4_1.num = each_arm.vec->data[2];
             T_4_2.num = T_4_1.vec->size;
             T_4_4.num = T_4_2.num;
-            for (T_4_3.num = 2; T_4_3.num <= T_4_4.num; T_4_3.num++
+            for (T_4_3.num = 2; T_4_3.num <= T_4_4.num; (T_4_3.num == T_4_4.num) ? (T_4_3.num = 1, T_4_4.num = 0) : T_4_3.num++
             ) {
                 i.num = T_4_3.num;
 
@@ -4796,9 +4790,7 @@ g_return(CLUREF e, CLUREF exp)
   LINE(798);
                 {
                 CLUREF T_5_1;
-                T_5_1.num = i.num + 1;
-                if ((T_5_1.num > 0 && i.num < 0 && 1 < 0) ||
-                    (T_5_1.num < 0 && i.num > 0 && 1 > 0)) {
+                if (__builtin_add_overflow(i.num, 1, &T_5_1.num)) {
                     err = ERR_overflow;
                     goto ex_1;
                 }
@@ -4915,9 +4907,7 @@ g_return(CLUREF e, CLUREF exp)
   LINE(817);
             {
             CLUREF T_4_1;
-            T_4_1.num = i.num + 1;
-            if ((T_4_1.num > 0 && i.num < 0 && 1 < 0) ||
-                (T_4_1.num < 0 && i.num > 0 && 1 > 0)) {
+            if (__builtin_add_overflow(i.num, 1, &T_4_1.num)) {
                 err = ERR_overflow;
                 goto ex_1;
             }
@@ -5511,9 +5501,7 @@ g_signal(CLUREF e, CLUREF cond)
   LINE(938);
         {
         CLUREF T_2_1;
-        T_2_1.num = i.num + 1;
-        if ((T_2_1.num > 0 && i.num < 0 && 1 < 0) ||
-            (T_2_1.num < 0 && i.num > 0 && 1 > 0)) {
+        if (__builtin_add_overflow(i.num, 1, &T_2_1.num)) {
             err = ERR_overflow;
             goto ex_0;
         }
@@ -5810,9 +5798,7 @@ g_exit(CLUREF e, CLUREF cond)
   LINE(988);
         {
         CLUREF T_2_1;
-        T_2_1.num = i.num + 1;
-        if ((T_2_1.num > 0 && i.num < 0 && 1 < 0) ||
-            (T_2_1.num < 0 && i.num > 0 && 1 > 0)) {
+        if (__builtin_add_overflow(i.num, 1, &T_2_1.num)) {
             err = ERR_overflow;
             goto ex_0;
         }
@@ -6572,9 +6558,7 @@ g_except(CLUREF e, CLUREF stmnt)
   LINE(1118);
                     {
                     CLUREF T_5_1;
-                    T_5_1.num = i.num + 1;
-                    if ((T_5_1.num > 0 && i.num < 0 && 1 < 0) ||
-                        (T_5_1.num < 0 && i.num > 0 && 1 > 0)) {
+                    if (__builtin_add_overflow(i.num, 1, &T_5_1.num)) {
                         err = ERR_overflow;
                         goto ex_0;
                     }

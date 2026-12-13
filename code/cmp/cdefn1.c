@@ -1189,9 +1189,7 @@ c_push_parms(CLUREF e, CLUREF decls, CLUREF nparms)
   LINE(149);
             {
             CLUREF T_3_1;
-            T_3_1.num = n.num + 1;
-            if ((T_3_1.num > 0 && n.num < 0 && 1 < 0) ||
-                (T_3_1.num < 0 && n.num > 0 && 1 > 0)) {
+            if (__builtin_add_overflow(n.num, 1, &T_3_1.num)) {
                 err = ERR_overflow;
                 goto ex_0;
             }

@@ -476,9 +476,7 @@ save_compiler(void)
         {
         CLUREF T_2_1;
         CLUREF T_2_2;
-        T_2_1.num = z.num - 1;
-        if ((T_2_1.num >= 0 && z.num < 0 && (-1) < 0) ||
-            (T_2_1.num <= 0 && z.num > 0 && (-1) > 0)) {
+        if (__builtin_sub_overflow(z.num, 1, &T_2_1.num)) {
             err = ERR_overflow;
             goto ex_0;
         }

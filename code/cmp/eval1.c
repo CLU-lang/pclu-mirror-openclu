@@ -2718,9 +2718,7 @@ e_intop(CLUREF e, CLUREF op, CLUREF args, CLUREF *ret_1)
   LINE(277);
                 {
                 CLUREF T_5_1;
-                T_5_1.num = i1.num + i2.num;
-                if ((T_5_1.num > 0 && i1.num < 0 && i2.num < 0) ||
-                    (T_5_1.num < 0 && i1.num > 0 && i2.num > 0)) {
+                if (__builtin_add_overflow(i1.num, i2.num, &T_5_1.num)) {
                     err = ERR_overflow;
                     goto ex_1;
                 }
@@ -2738,9 +2736,7 @@ e_intop(CLUREF e, CLUREF op, CLUREF args, CLUREF *ret_1)
   LINE(279);
                 {
                 CLUREF T_5_1;
-                T_5_1.num = i1.num - i2.num;
-                if ((T_5_1.num >= 0 && i1.num < 0 && (-i2.num) < 0) ||
-                    (T_5_1.num <= 0 && i1.num > 0 && (-i2.num) > 0)) {
+                if (__builtin_sub_overflow(i1.num, i2.num, &T_5_1.num)) {
                     err = ERR_overflow;
                     goto ex_1;
                 }

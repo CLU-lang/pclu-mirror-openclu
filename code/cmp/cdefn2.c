@@ -2134,9 +2134,7 @@ c_rem_requires(CLUREF e, CLUREF reqs)
             T_3_1.num = k.vec->size;
             T_3_2.num = req.vec->data[0];
             T_3_3.num = T_3_2.vec->size;
-            T_3_4.num = T_3_1.num - T_3_3.num;
-            if ((T_3_4.num >= 0 && T_3_1.num < 0 && (-T_3_3.num) < 0) ||
-                (T_3_4.num <= 0 && T_3_1.num > 0 && (-T_3_3.num) > 0)) {
+            if (__builtin_sub_overflow(T_3_1.num, T_3_3.num, &T_3_4.num)) {
                 err = ERR_overflow;
                 goto ex_0;
             }

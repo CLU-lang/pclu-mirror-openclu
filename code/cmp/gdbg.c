@@ -2679,9 +2679,7 @@ dbg_infoOPemit_sub_typedefs(CLUREF e)
     if (err != ERR_ok)
         goto ex_0;
     T_1_2.num = dbg_infoOPinternal_locals.array->ext_size;
-    T_1_3.num = T_1_1.num + T_1_2.num;
-    if ((T_1_3.num > 0 && T_1_1.num < 0 && T_1_2.num < 0) ||
-        (T_1_3.num < 0 && T_1_1.num > 0 && T_1_2.num > 0)) {
+    if (__builtin_add_overflow(T_1_1.num, T_1_2.num, &T_1_3.num)) {
         err = ERR_overflow;
         goto ex_0;
     }
@@ -2723,9 +2721,7 @@ dbg_infoOPemit_sub_typedefs(CLUREF e)
                 if (err != ERR_ok)
                     goto ex_0;
                 T_4_3.num = dbg_infoOPpopowns.array->ext_size;
-                T_4_4.num = T_4_2.num + T_4_3.num;
-                if ((T_4_4.num > 0 && T_4_2.num < 0 && T_4_3.num < 0) ||
-                    (T_4_4.num < 0 && T_4_2.num > 0 && T_4_3.num > 0)) {
+                if (__builtin_add_overflow(T_4_2.num, T_4_3.num, &T_4_4.num)) {
                     err = ERR_overflow;
                     goto ex_0;
                 }
@@ -2750,9 +2746,7 @@ dbg_infoOPemit_sub_typedefs(CLUREF e)
   LINE(332);
                     {
                     CLUREF T_5_1;
-                    T_5_1.num = dbg_infoOPnpopowns.num + 1;
-                    if ((T_5_1.num > 0 && dbg_infoOPnpopowns.num < 0 && 1 < 0) ||
-                        (T_5_1.num < 0 && dbg_infoOPnpopowns.num > 0 && 1 > 0)) {
+                    if (__builtin_add_overflow(dbg_infoOPnpopowns.num, 1, &T_5_1.num)) {
                         err = ERR_overflow;
                         goto ex_0;
                     }
@@ -2790,9 +2784,7 @@ dbg_infoOPemit_sub_typedefs(CLUREF e)
                 if (err != ERR_ok)
                     goto ex_0;
                 T_4_3.num = dbg_infoOPpopowns.array->ext_size;
-                T_4_4.num = T_4_2.num + T_4_3.num;
-                if ((T_4_4.num > 0 && T_4_2.num < 0 && T_4_3.num < 0) ||
-                    (T_4_4.num < 0 && T_4_2.num > 0 && T_4_3.num > 0)) {
+                if (__builtin_add_overflow(T_4_2.num, T_4_3.num, &T_4_4.num)) {
                     err = ERR_overflow;
                     goto ex_0;
                 }
@@ -2817,9 +2809,7 @@ dbg_infoOPemit_sub_typedefs(CLUREF e)
   LINE(344);
                     {
                     CLUREF T_5_1;
-                    T_5_1.num = dbg_infoOPnpopowns.num + 1;
-                    if ((T_5_1.num > 0 && dbg_infoOPnpopowns.num < 0 && 1 < 0) ||
-                        (T_5_1.num < 0 && dbg_infoOPnpopowns.num > 0 && 1 > 0)) {
+                    if (__builtin_add_overflow(dbg_infoOPnpopowns.num, 1, &T_5_1.num)) {
                         err = ERR_overflow;
                         goto ex_0;
                     }
@@ -2858,9 +2848,7 @@ dbg_infoOPemit_sub_typedefs(CLUREF e)
             if (err != ERR_ok)
                 goto ex_0;
             T_3_3.num = dbg_infoOPpopowns.array->ext_size;
-            T_3_4.num = T_3_2.num + T_3_3.num;
-            if ((T_3_4.num > 0 && T_3_2.num < 0 && T_3_3.num < 0) ||
-                (T_3_4.num < 0 && T_3_2.num > 0 && T_3_3.num > 0)) {
+            if (__builtin_add_overflow(T_3_2.num, T_3_3.num, &T_3_4.num)) {
                 err = ERR_overflow;
                 goto ex_0;
             }
@@ -2885,9 +2873,7 @@ dbg_infoOPemit_sub_typedefs(CLUREF e)
   LINE(358);
                 {
                 CLUREF T_4_1;
-                T_4_1.num = dbg_infoOPnpopowns.num + 1;
-                if ((T_4_1.num > 0 && dbg_infoOPnpopowns.num < 0 && 1 < 0) ||
-                    (T_4_1.num < 0 && dbg_infoOPnpopowns.num > 0 && 1 > 0)) {
+                if (__builtin_add_overflow(dbg_infoOPnpopowns.num, 1, &T_4_1.num)) {
                     err = ERR_overflow;
                     goto ex_0;
                 }
@@ -3826,9 +3812,7 @@ dbg_infoOPemit_sub_decls(CLUREF e)
         CLUREF T_2_10;
         CLUREF T_2_11;
         CLUREF T_2_12;
-        T_2_1.num = 3 + tsz.num;
-        if ((T_2_1.num > 0 && 3 < 0 && tsz.num < 0) ||
-            (T_2_1.num < 0 && 3 > 0 && tsz.num > 0)) {
+        if (__builtin_add_overflow(3, tsz.num, &T_2_1.num)) {
             err = ERR_overflow;
             goto ex_0;
         }
@@ -6227,9 +6211,7 @@ dbg_infoOPemit_decl(CLUREF e)
   LINE(859);
         {
         CLUREF T_2_1;
-        T_2_1.num = is_parmd.num + 1;
-        if ((T_2_1.num > 0 && is_parmd.num < 0 && 1 < 0) ||
-            (T_2_1.num < 0 && is_parmd.num > 0 && 1 > 0)) {
+        if (__builtin_add_overflow(is_parmd.num, 1, &T_2_1.num)) {
             err = ERR_overflow;
             goto ex_0;
         }
@@ -6752,9 +6734,7 @@ dbg_infoOPidns_in_decls(CLUREF a, CLUREF *ret_1)
         CLUREF T_2_3;
         T_2_1.num = each_d.vec->data[0];
         T_2_2.num = T_2_1.vec->size;
-        T_2_3.num = count.num + T_2_2.num;
-        if ((T_2_3.num > 0 && count.num < 0 && T_2_2.num < 0) ||
-            (T_2_3.num < 0 && count.num > 0 && T_2_2.num > 0)) {
+        if (__builtin_add_overflow(count.num, T_2_2.num, &T_2_3.num)) {
             err = ERR_overflow;
             goto ex_0;
         }
@@ -6833,9 +6813,7 @@ dbg_infoOPowns_in_mixedlist(CLUREF it, CLUREF *ret_1)
   LINE(981);
             {
             CLUREF T_3_1;
-            T_3_1.num = count.num + 1;
-            if ((T_3_1.num > 0 && count.num < 0 && 1 < 0) ||
-                (T_3_1.num < 0 && count.num > 0 && 1 > 0)) {
+            if (__builtin_add_overflow(count.num, 1, &T_3_1.num)) {
                 err = ERR_overflow;
                 goto ex_0;
             }
@@ -6866,9 +6844,7 @@ dbg_infoOPowns_in_mixedlist(CLUREF it, CLUREF *ret_1)
   LINE(986);
                 {
                 CLUREF T_4_1;
-                T_4_1.num = count.num + 1;
-                if ((T_4_1.num > 0 && count.num < 0 && 1 < 0) ||
-                    (T_4_1.num < 0 && count.num > 0 && 1 > 0)) {
+                if (__builtin_add_overflow(count.num, 1, &T_4_1.num)) {
                     err = ERR_overflow;
                     goto ex_0;
                 }
@@ -6880,9 +6856,7 @@ dbg_infoOPowns_in_mixedlist(CLUREF it, CLUREF *ret_1)
   LINE(987);
                 {
                 CLUREF T_4_1;
-                T_4_1.num = count.num + delta.num;
-                if ((T_4_1.num > 0 && count.num < 0 && delta.num < 0) ||
-                    (T_4_1.num < 0 && count.num > 0 && delta.num > 0)) {
+                if (__builtin_add_overflow(count.num, delta.num, &T_4_1.num)) {
                     err = ERR_overflow;
                     goto ex_0;
                 }
@@ -6981,9 +6955,7 @@ dbg_infoOPvars_in_mixedlist(CLUREF it, CLUREF *ret_1)
   LINE(1001);
             {
             CLUREF T_3_1;
-            T_3_1.num = count.num + 1;
-            if ((T_3_1.num > 0 && count.num < 0 && 1 < 0) ||
-                (T_3_1.num < 0 && count.num > 0 && 1 > 0)) {
+            if (__builtin_add_overflow(count.num, 1, &T_3_1.num)) {
                 err = ERR_overflow;
                 goto ex_0;
             }
@@ -7003,9 +6975,7 @@ dbg_infoOPvars_in_mixedlist(CLUREF it, CLUREF *ret_1)
             err = dbg_infoOPvars_in_initlist(il, &T_3_1);
             if (err != ERR_ok)
                 goto ex_0;
-            T_3_2.num = count.num + T_3_1.num;
-            if ((T_3_2.num > 0 && count.num < 0 && T_3_1.num < 0) ||
-                (T_3_2.num < 0 && count.num > 0 && T_3_1.num > 0)) {
+            if (__builtin_add_overflow(count.num, T_3_1.num, &T_3_2.num)) {
                 err = ERR_overflow;
                 goto ex_0;
             }
@@ -7115,9 +7085,7 @@ dbg_infoOPvars_in_initlist(CLUREF it, CLUREF *ret_1)
             CLUREF T_3_3;
             T_3_1.num = d.vec->data[0];
             T_3_2.num = T_3_1.vec->size;
-            T_3_3.num = count.num + T_3_2.num;
-            if ((T_3_3.num > 0 && count.num < 0 && T_3_2.num < 0) ||
-                (T_3_3.num < 0 && count.num > 0 && T_3_2.num > 0)) {
+            if (__builtin_add_overflow(count.num, T_3_2.num, &T_3_3.num)) {
                 err = ERR_overflow;
                 goto ex_0;
             }
@@ -7149,9 +7117,7 @@ dbg_infoOPvars_in_initlist(CLUREF it, CLUREF *ret_1)
                 CLUREF T_4_3;
                 T_4_1.num = each_d.vec->data[0];
                 T_4_2.num = T_4_1.vec->size;
-                T_4_3.num = count.num + T_4_2.num;
-                if ((T_4_3.num > 0 && count.num < 0 && T_4_2.num < 0) ||
-                    (T_4_3.num < 0 && count.num > 0 && T_4_2.num > 0)) {
+                if (__builtin_add_overflow(count.num, T_4_2.num, &T_4_3.num)) {
                     err = ERR_overflow;
                     goto ex_0;
                 }
@@ -7174,9 +7140,7 @@ dbg_infoOPvars_in_initlist(CLUREF it, CLUREF *ret_1)
     { /* return */
     {
     CLUREF T_1_1;
-    T_1_1.num = count.num + 1;
-    if ((T_1_1.num > 0 && count.num < 0 && 1 < 0) ||
-        (T_1_1.num < 0 && count.num > 0 && 1 > 0)) {
+    if (__builtin_add_overflow(count.num, 1, &T_1_1.num)) {
         err = ERR_overflow;
         goto ex_0;
     }
@@ -7237,9 +7201,7 @@ dbg_infoOPvars_in_decllist(CLUREF dl, CLUREF *ret_1)
         CLUREF T_2_3;
         T_2_1.num = each_d.vec->data[0];
         T_2_2.num = T_2_1.vec->size;
-        T_2_3.num = count.num + T_2_2.num;
-        if ((T_2_3.num > 0 && count.num < 0 && T_2_2.num < 0) ||
-            (T_2_3.num < 0 && count.num > 0 && T_2_2.num > 0)) {
+        if (__builtin_add_overflow(count.num, T_2_2.num, &T_2_3.num)) {
             err = ERR_overflow;
             goto ex_0;
         }

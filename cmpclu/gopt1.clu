@@ -236,14 +236,37 @@ g_inline_iter = proc (e: g_env, fstmt: forstmt) returns (bool)
 	       g_env$puts(e, "))); ")
 	  end
 
+       % The increment must not step past the limit, which may be the
+       % largest (or, with a negative step, the smallest) int. When the
+       % loop value has reached the limit (from_to), or the next value
+       % would overflow (from_to_by), make the loop condition false.
        if op = "from_to"
 	  then
+	       g_env$puts(e, "(")
+	       g_expr2(e, iter_var)
+	       g_env$puts(e, " == ")
+	       g_expr2(e, limit_var)
+	       g_env$puts(e, ") ? (")
+	       g_expr2(e, iter_var)
+	       g_env$puts(e, " = 1, ")
+	       g_expr2(e, limit_var)
+	       g_env$puts(e, " = 0) : ")
 	       g_expr2(e, iter_var)
 	       g_env$putl(e, "++")
 	  else
+	       g_env$puts(e, "__builtin_add_overflow(")
 	       g_expr2(e, iter_var)
-	       g_env$puts(e, " += ")
+	       g_env$puts(e, ", ")
 	       g_expr2(e, step_var)
+	       g_env$puts(e, ", &")
+	       g_expr2(e, iter_var)
+	       g_env$puts(e, ") ? (")
+	       g_expr2(e, step_var)
+	       g_env$puts(e, " = 1, ")
+	       g_expr2(e, iter_var)
+	       g_env$puts(e, " = 1, ")
+	       g_expr2(e, limit_var)
+	       g_env$puts(e, " = 0) : 0")
 	  end
 	  g_env$putl(e, ") {")
 
@@ -740,28 +763,17 @@ g_qop = proc(e: g_env, exp: expr, args: exprlist, results: exprlist)
      elseif type_name = "int" cand op_name = "add"
        then % new 8/22/90
 	    %logit(99, "int add")
+	    % Check overflow with a compiler builtin. The former check on the
+	    % wrapped sum relied on undefined behavior and missed
+	    % leastint + leastint.
 	    residn: idn := exprabs$value_idn(exprlist$bottom(results).abs)
-	    g_idn_plain(e, residn)
-	    g_env$puts(e, ".num = ")
+	    g_env$puts(e, "if (__builtin_add_overflow(")
 	    g_expr2(e, args[1])
-	    g_env$puts(e, " + ")
+	    g_env$puts(e, ", ")
 	    g_expr2(e, args[2])
-	    g_env$putl(e, ";")
-
-	    g_env$puts(e, "if ((")
+	    g_env$puts(e, ", &")
 	    g_idn_plain(e, residn)
-	    g_env$puts(e, ".num > 0 && ")
-	    g_expr2(e, args[1])
-	    g_env$puts(e, " < 0 && ")
-	    g_expr2(e, args[2])
-	    g_env$putl(e, " < 0) ||")
-	    g_env$puts(e, "    (")
-	    g_idn_plain(e, residn)
-	    g_env$puts(e, ".num < 0 && ")
-	    g_expr2(e, args[1])
-	    g_env$puts(e, " > 0 && ")
-	    g_expr2(e, args[2])
-	    g_env$puts(e, " > 0)) ")
+	    g_env$puts(e, ".num)) ")
 	    g_then_raise(e, "ERR_overflow") %  1/16/91 formerly bounds
 
 	    return (true)
@@ -769,28 +781,16 @@ g_qop = proc(e: g_env, exp: expr, args: exprlist, results: exprlist)
      elseif type_name = "int" cand op_name = "sub"
        then % new 8/22/90
 	    %logit(99, "int sub")
+	    % Check overflow with a compiler builtin. The former check negated
+	    % the subtrahend, which is wrong for leastint.
 	    residn: idn := exprabs$value_idn(exprlist$bottom(results).abs)
-	    g_idn_plain(e, residn)
-	    g_env$puts(e, ".num = ")
+	    g_env$puts(e, "if (__builtin_sub_overflow(")
 	    g_expr2(e, args[1])
-	    g_env$puts(e, " - ")
+	    g_env$puts(e, ", ")
 	    g_expr2(e, args[2])
-	    g_env$putl(e, ";")
-
-	    g_env$puts(e, "if ((")
+	    g_env$puts(e, ", &")
 	    g_idn_plain(e, residn)
-	    g_env$puts(e, ".num >= 0 && ")
-	    g_expr2(e, args[1])
-	    g_env$puts(e, " < 0 && (-")
-	    g_expr2(e, args[2])
-	    g_env$putl(e, ") < 0) ||")
-	    g_env$puts(e, "    (")
-	    g_idn_plain(e, residn)
-	    g_env$puts(e, ".num <= 0 && ")
-	    g_expr2(e, args[1])
-	    g_env$puts(e, " > 0 && (-")
-	    g_expr2(e, args[2])
-	    g_env$puts(e, ") > 0)) ")
+	    g_env$puts(e, ".num)) ")
 	    g_then_raise(e, "ERR_overflow") %  1/16/91 formerly bounds
 	    return (true)
 

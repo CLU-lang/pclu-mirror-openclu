@@ -1789,9 +1789,7 @@ c_invoke(CLUREF e, CLUREF inv, CLUREF done_first, CLUREF *ret_1)
     if (done_first.num == true) { /* if */
         {
         CLUREF T_2_1;
-        T_2_1.num = beg.num + 1;
-        if ((T_2_1.num > 0 && beg.num < 0 && 1 < 0) ||
-            (T_2_1.num < 0 && beg.num > 0 && 1 > 0)) {
+        if (__builtin_add_overflow(beg.num, 1, &T_2_1.num)) {
             err = ERR_overflow;
             goto ex_0;
         }
@@ -1809,7 +1807,7 @@ c_invoke(CLUREF e, CLUREF inv, CLUREF done_first, CLUREF *ret_1)
     T_1_1.num = args.vec->size;
     T_1_3.num = T_1_1.num;
     T_1_4.num = 1;
-    for (T_1_2.num = beg.num; ((T_1_4.num == 0) || ((T_1_4.num > 0)? (T_1_2.num <= T_1_3.num) : (T_1_2.num >= T_1_3.num))); T_1_2.num += T_1_4.num) {
+    for (T_1_2.num = beg.num; ((T_1_4.num == 0) || ((T_1_4.num > 0)? (T_1_2.num <= T_1_3.num) : (T_1_2.num >= T_1_3.num))); __builtin_add_overflow(T_1_2.num, T_1_4.num, &T_1_2.num) ? (T_1_4.num = 1, T_1_2.num = 1, T_1_3.num = 0) : 0) {
         i.num = T_1_2.num;
 
   LINE(210);

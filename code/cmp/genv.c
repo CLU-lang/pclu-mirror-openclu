@@ -1370,9 +1370,7 @@ g_envOPindent(CLUREF e)
     CLUREF T_1_1;
     CLUREF T_1_2;
     T_1_1.num = e.vec->data[9];
-    T_1_2.num = T_1_1.num + 4;
-    if ((T_1_2.num > 0 && T_1_1.num < 0 && 4 < 0) ||
-        (T_1_2.num < 0 && T_1_1.num > 0 && 4 > 0)) {
+    if (__builtin_add_overflow(T_1_1.num, 4, &T_1_2.num)) {
         err = ERR_overflow;
         goto ex_0;
     }
@@ -1436,9 +1434,7 @@ g_envOPoutdent(CLUREF e)
     CLUREF T_1_1;
     CLUREF T_1_2;
     T_1_1.num = e.vec->data[9];
-    T_1_2.num = T_1_1.num - 4;
-    if ((T_1_2.num >= 0 && T_1_1.num < 0 && (-4) < 0) ||
-        (T_1_2.num <= 0 && T_1_1.num > 0 && (-4) > 0)) {
+    if (__builtin_sub_overflow(T_1_1.num, 4, &T_1_2.num)) {
         err = ERR_overflow;
         goto ex_0;
     }

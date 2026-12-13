@@ -2006,9 +2006,7 @@ g_lvs_uniq(CLUREF old, CLUREF *ret_1)
   LINE(317);
                         {
                         CLUREF T_6_1;
-                        T_6_1.num = dupe_count.num + 1;
-                        if ((T_6_1.num > 0 && dupe_count.num < 0 && 1 < 0) ||
-                            (T_6_1.num < 0 && dupe_count.num > 0 && 1 > 0)) {
+                        if (__builtin_add_overflow(dupe_count.num, 1, &T_6_1.num)) {
                             err = ERR_overflow;
                             goto ex_0;
                         }
@@ -2331,9 +2329,7 @@ fidOPg_fid(CLUREF ret, CLUREF *ret_1)
   LINE(363);
     {
     CLUREF T_1_1;
-    T_1_1.num = fidOPcur_fid.num + 1;
-    if ((T_1_1.num > 0 && fidOPcur_fid.num < 0 && 1 < 0) ||
-        (T_1_1.num < 0 && fidOPcur_fid.num > 0 && 1 > 0)) {
+    if (__builtin_add_overflow(fidOPcur_fid.num, 1, &T_1_1.num)) {
         err = ERR_overflow;
         goto ex_0;
     }
@@ -2516,9 +2512,7 @@ exOPenter(void)
   LINE(389);
     {
     CLUREF T_1_1;
-    T_1_1.num = exOPnext.num + 1;
-    if ((T_1_1.num > 0 && exOPnext.num < 0 && 1 < 0) ||
-        (T_1_1.num < 0 && exOPnext.num > 0 && 1 > 0)) {
+    if (__builtin_add_overflow(exOPnext.num, 1, &T_1_1.num)) {
         err = ERR_overflow;
         goto ex_0;
     }
@@ -2834,9 +2828,7 @@ tvOPenter(void)
   LINE(428);
     {
     CLUREF T_1_1;
-    T_1_1.num = tvOPenviron.num + 1;
-    if ((T_1_1.num > 0 && tvOPenviron.num < 0 && 1 < 0) ||
-        (T_1_1.num < 0 && tvOPenviron.num > 0 && 1 > 0)) {
+    if (__builtin_add_overflow(tvOPenviron.num, 1, &T_1_1.num)) {
         err = ERR_overflow;
         goto ex_0;
     }
@@ -3016,9 +3008,7 @@ tvOPdecl_next(CLUREF e, CLUREF t)
   LINE(457);
     {
     CLUREF T_1_1;
-    T_1_1.num = tvOPdcounter.num + 1;
-    if ((T_1_1.num > 0 && tvOPdcounter.num < 0 && 1 < 0) ||
-        (T_1_1.num < 0 && tvOPdcounter.num > 0 && 1 > 0)) {
+    if (__builtin_add_overflow(tvOPdcounter.num, 1, &T_1_1.num)) {
         err = ERR_overflow;
         goto ex_0;
     }
@@ -3105,9 +3095,7 @@ tvOPblind_decl_next(CLUREF e)
   LINE(471);
     {
     CLUREF T_1_1;
-    T_1_1.num = tvOPdcounter.num + 1;
-    if ((T_1_1.num > 0 && tvOPdcounter.num < 0 && 1 < 0) ||
-        (T_1_1.num < 0 && tvOPdcounter.num > 0 && 1 > 0)) {
+    if (__builtin_add_overflow(tvOPdcounter.num, 1, &T_1_1.num)) {
         err = ERR_overflow;
         goto ex_0;
     }
@@ -3180,9 +3168,7 @@ tvOPidn_next(CLUREF ty, CLUREF *ret_1)
   LINE(481);
     {
     CLUREF T_1_1;
-    T_1_1.num = tvOPicounter.num + 1;
-    if ((T_1_1.num > 0 && tvOPicounter.num < 0 && 1 < 0) ||
-        (T_1_1.num < 0 && tvOPicounter.num > 0 && 1 > 0)) {
+    if (__builtin_add_overflow(tvOPicounter.num, 1, &T_1_1.num)) {
         err = ERR_overflow;
         goto ex_0;
     }

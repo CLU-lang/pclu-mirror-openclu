@@ -1344,9 +1344,7 @@ pt_charseq_IB_1(CLUREF iv_1, pt_charseq_LOCALS_t *locals, errcode *iecode)
         CLUREF T_2_4;
         T_2_1.num = (long)(locals->c.ch & 0xff);
         T_2_2.num = 64;
-        T_2_3.num = T_2_1.num + T_2_2.num;
-        if ((T_2_3.num > 0 && T_2_1.num < 0 && T_2_2.num < 0) ||
-            (T_2_3.num < 0 && T_2_1.num > 0 && T_2_2.num > 0)) {
+        if (__builtin_add_overflow(T_2_1.num, T_2_2.num, &T_2_3.num)) {
             locals->err = ERR_overflow;
             goto ex_0;
         }
@@ -1505,9 +1503,7 @@ pt_charseq_IB_1(CLUREF iv_1, pt_charseq_LOCALS_t *locals, errcode *iecode)
             CLUREF T_3_3;
             CLUREF T_3_4;
             T_3_1.num = 64;
-            T_3_2.num = locals->i.num - T_3_1.num;
-            if ((T_3_2.num >= 0 && locals->i.num < 0 && (-T_3_1.num) < 0) ||
-                (T_3_2.num <= 0 && locals->i.num > 0 && (-T_3_1.num) > 0)) {
+            if (__builtin_sub_overflow(locals->i.num, T_3_1.num, &T_3_2.num)) {
                 locals->err = ERR_overflow;
                 goto ex_0;
             }
@@ -1532,9 +1528,7 @@ pt_charseq_IB_1(CLUREF iv_1, pt_charseq_LOCALS_t *locals, errcode *iecode)
             CLUREF T_3_1;
             CLUREF T_3_2;
             T_3_1.num = 128;
-            T_3_2.num = locals->i.num - T_3_1.num;
-            if ((T_3_2.num >= 0 && locals->i.num < 0 && (-T_3_1.num) < 0) ||
-                (T_3_2.num <= 0 && locals->i.num > 0 && (-T_3_1.num) > 0)) {
+            if (__builtin_sub_overflow(locals->i.num, T_3_1.num, &T_3_2.num)) {
                 locals->err = ERR_overflow;
                 goto ex_0;
             }

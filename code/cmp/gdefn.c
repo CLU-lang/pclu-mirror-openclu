@@ -2255,9 +2255,7 @@ g_ptypeownvars(CLUREF e, CLUREF ti, CLUREF aps)
     err = own_counter(ti, &T_1_1);
     if (err != ERR_ok)
         goto ex_0;
-    T_1_2.num = own_count.num + T_1_1.num;
-    if ((T_1_2.num > 0 && own_count.num < 0 && T_1_1.num < 0) ||
-        (T_1_2.num < 0 && own_count.num > 0 && T_1_1.num > 0)) {
+    if (__builtin_add_overflow(own_count.num, T_1_1.num, &T_1_2.num)) {
         err = ERR_overflow;
         goto ex_0;
     }
@@ -2367,9 +2365,7 @@ g_ptypeownvars(CLUREF e, CLUREF ti, CLUREF aps)
         err = own_counter(T_2_1, &T_2_2);
         if (err != ERR_ok)
             goto ex_0;
-        T_2_3.num = own_count.num + T_2_2.num;
-        if ((T_2_3.num > 0 && own_count.num < 0 && T_2_2.num < 0) ||
-            (T_2_3.num < 0 && own_count.num > 0 && T_2_2.num > 0)) {
+        if (__builtin_add_overflow(own_count.num, T_2_2.num, &T_2_3.num)) {
             err = ERR_overflow;
             goto ex_0;
         }
@@ -4965,9 +4961,7 @@ own_counter(CLUREF i, CLUREF *ret_1)
             CLUREF T_3_3;
             T_3_1.num = d.vec->data[0];
             T_3_2.num = T_3_1.vec->size;
-            T_3_3.num = own_count.num + T_3_2.num;
-            if ((T_3_3.num > 0 && own_count.num < 0 && T_3_2.num < 0) ||
-                (T_3_3.num < 0 && own_count.num > 0 && T_3_2.num > 0)) {
+            if (__builtin_add_overflow(own_count.num, T_3_2.num, &T_3_3.num)) {
                 err = ERR_overflow;
                 goto ex_0;
             }
@@ -4999,9 +4993,7 @@ own_counter(CLUREF i, CLUREF *ret_1)
                 CLUREF T_4_3;
                 T_4_1.num = each_d.vec->data[0];
                 T_4_2.num = T_4_1.vec->size;
-                T_4_3.num = own_count.num + T_4_2.num;
-                if ((T_4_3.num > 0 && own_count.num < 0 && T_4_2.num < 0) ||
-                    (T_4_3.num < 0 && own_count.num > 0 && T_4_2.num > 0)) {
+                if (__builtin_add_overflow(own_count.num, T_4_2.num, &T_4_3.num)) {
                     err = ERR_overflow;
                     goto ex_0;
                 }
@@ -7809,9 +7801,7 @@ g_opstruct(CLUREF e, CLUREF id, CLUREF ops)
     if (T_1_1.num == true) { /* if */
         {
         CLUREF T_2_1;
-        T_2_1.num = num.num + 1;
-        if ((T_2_1.num > 0 && num.num < 0 && 1 < 0) ||
-            (T_2_1.num < 0 && num.num > 0 && 1 > 0)) {
+        if (__builtin_add_overflow(num.num, 1, &T_2_1.num)) {
             err = ERR_overflow;
             goto ex_0;
         }

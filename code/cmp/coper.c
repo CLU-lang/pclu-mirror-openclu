@@ -568,9 +568,7 @@ c_select_op(CLUREF e, CLUREF dut, CLUREF cop, CLUREF *ret_1)
                 err = stringOPsize(opn, &T_4_1);
                 if (err != ERR_ok)
                     goto ex_0;
-                T_4_2.num = T_4_1.num + 1;
-                if ((T_4_2.num > 0 && T_4_1.num < 0 && 1 < 0) ||
-                    (T_4_2.num < 0 && T_4_1.num > 0 && 1 > 0)) {
+                if (__builtin_add_overflow(T_4_1.num, 1, &T_4_2.num)) {
                     err = ERR_overflow;
                     goto ex_0;
                 }

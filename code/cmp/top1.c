@@ -460,9 +460,7 @@ addl_chars(CLUREF line, CLUREF chars)
   LINE(56);
         {
         CLUREF T_2_1;
-        T_2_1.num = i.num - 1;
-        if ((T_2_1.num >= 0 && i.num < 0 && (-1) < 0) ||
-            (T_2_1.num <= 0 && i.num > 0 && (-1) > 0)) {
+        if (__builtin_sub_overflow(i.num, 1, &T_2_1.num)) {
             err = ERR_overflow;
             goto ex_0;
         }
@@ -1475,9 +1473,7 @@ check_file_name(CLUREF fn, CLUREF *ret_1)
         err = _dir_ent_size(&T_3_1);
         if (err != ERR_ok)
             goto ex_1;
-        T_3_2.num = T_3_1.num - 1;
-        if ((T_3_2.num >= 0 && T_3_1.num < 0 && (-1) < 0) ||
-            (T_3_2.num <= 0 && T_3_1.num > 0 && (-1) > 0)) {
+        if (__builtin_sub_overflow(T_3_1.num, 1, &T_3_2.num)) {
             err = ERR_overflow;
             goto ex_1;
         }
@@ -1508,9 +1504,7 @@ check_file_name(CLUREF fn, CLUREF *ret_1)
         err = stringOPsize(T_3_4, &T_3_5);
         if (err != ERR_ok)
             goto ex_1;
-        T_3_6.num = dez1.num - T_3_5.num;
-        if ((T_3_6.num >= 0 && dez1.num < 0 && (-T_3_5.num) < 0) ||
-            (T_3_6.num <= 0 && dez1.num > 0 && (-T_3_5.num) > 0)) {
+        if (__builtin_sub_overflow(dez1.num, T_3_5.num, &T_3_6.num)) {
             err = ERR_overflow;
             goto ex_1;
         }
@@ -1550,9 +1544,7 @@ check_file_name(CLUREF fn, CLUREF *ret_1)
             err = stringOPsize(T_4_3, &T_4_4);
             if (err != ERR_ok)
                 goto ex_1;
-            T_4_5.num = dez1.num - T_4_4.num;
-            if ((T_4_5.num >= 0 && dez1.num < 0 && (-T_4_4.num) < 0) ||
-                (T_4_5.num <= 0 && dez1.num > 0 && (-T_4_4.num) > 0)) {
+            if (__builtin_sub_overflow(dez1.num, T_4_4.num, &T_4_5.num)) {
                 err = ERR_overflow;
                 goto ex_1;
             }
@@ -3347,9 +3339,7 @@ execute_command(CLUREF cmnd, CLUREF args, CLUREF tyo, CLUREF comp)
                         CLUREF T_8_3;
                         CLUREF T_8_4;
                         CLUREF T_8_5;
-                        T_8_1.num = locals.z.num - 2;
-                        if ((T_8_1.num >= 0 && locals.z.num < 0 && (-2) < 0) ||
-                            (T_8_1.num <= 0 && locals.z.num > 0 && (-2) > 0)) {
+                        if (__builtin_sub_overflow(locals.z.num, 2, &T_8_1.num)) {
                             locals.err = ERR_overflow;
                             goto ex_3;
                         }

@@ -853,9 +853,7 @@ compile1(CLUREF e, CLUREF fn, CLUREF *ret_1)
         err = file_nameOPget_name(fn, &T_3_1);
         if (err != ERR_ok)
             goto ex_4;
-        T_3_2.num = dez.num - 4;
-        if ((T_3_2.num >= 0 && dez.num < 0 && (-4) < 0) ||
-            (T_3_2.num <= 0 && dez.num > 0 && (-4) > 0)) {
+        if (__builtin_sub_overflow(dez.num, 4, &T_3_2.num)) {
             err = ERR_overflow;
             goto ex_4;
         }
@@ -1225,9 +1223,7 @@ reset_stuff(CLUREF e, CLUREF infn)
         err = _dir_ent_size(&T_2_2);
         if (err != ERR_ok)
             goto ex_0;
-        T_2_3.num = T_2_2.num - 4;
-        if ((T_2_3.num >= 0 && T_2_2.num < 0 && (-4) < 0) ||
-            (T_2_3.num <= 0 && T_2_2.num > 0 && (-4) > 0)) {
+        if (__builtin_sub_overflow(T_2_2.num, 4, &T_2_3.num)) {
             err = ERR_overflow;
             goto ex_0;
         }
@@ -4120,9 +4116,7 @@ cc_one(CLUREF e)
     err = _dir_ent_size(&T_1_2);
     if (err != ERR_ok)
         goto ex_0;
-    T_1_3.num = T_1_2.num - 4;
-    if ((T_1_3.num >= 0 && T_1_2.num < 0 && (-4) < 0) ||
-        (T_1_3.num <= 0 && T_1_2.num > 0 && (-4) > 0)) {
+    if (__builtin_sub_overflow(T_1_2.num, 4, &T_1_3.num)) {
         err = ERR_overflow;
         goto ex_0;
     }
@@ -4386,18 +4380,14 @@ new_suffix(CLUREF fn, CLUREF suf, CLUREF *ret_1)
         err = file_nameOPget_name(fn, &T_3_1);
         if (err != ERR_ok)
             goto ex_1;
-        T_3_2.num = dez.num - 1;
-        if ((T_3_2.num >= 0 && dez.num < 0 && (-1) < 0) ||
-            (T_3_2.num <= 0 && dez.num > 0 && (-1) > 0)) {
+        if (__builtin_sub_overflow(dez.num, 1, &T_3_2.num)) {
             err = ERR_overflow;
             goto ex_1;
         }
         err = stringOPsize(suf, &T_3_3);
         if (err != ERR_ok)
             goto ex_1;
-        T_3_4.num = T_3_2.num - T_3_3.num;
-        if ((T_3_4.num >= 0 && T_3_2.num < 0 && (-T_3_3.num) < 0) ||
-            (T_3_4.num <= 0 && T_3_2.num > 0 && (-T_3_3.num) > 0)) {
+        if (__builtin_sub_overflow(T_3_2.num, T_3_3.num, &T_3_4.num)) {
             err = ERR_overflow;
             goto ex_1;
         }
