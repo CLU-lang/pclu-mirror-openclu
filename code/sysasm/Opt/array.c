@@ -194,6 +194,15 @@ arrayOPOPnewstore(CLUREF desc, long size)
 }
 
 
+/* The reference manual (II.7): Low, High and Size of an array must be legal integers;
+   an attempt to create or modify an array in violation of this rule is a failure.
+   Whether a non-empty array with this low bound and size would violate it. */
+static int array_bounds_bad(long low, long size)
+{
+	long high;
+	return __builtin_add_overflow(low, size - 1, &high);
+}
+
 errcode
 arrayOPcreate(CLUREF low, CLUREF *ans)
 {
@@ -332,6 +341,7 @@ errcode
 arrayOPcons2(CLUREF low, CLUREF q, CLUREF *ans)
 {
     CLUREF temp;
+    if (array_bounds_bad(low.num, q.vec->size)) { elist[0] = array_bounds_overflow_STRING; signal(ERR_failure); }
     arrayOPOPnewdesc(&temp);
     arrayOPOPnewstore(temp, q.vec->size);
 
@@ -405,6 +415,7 @@ arrayOPset_low(CLUREF a, CLUREF low)
 	signal(ERR_failure);
     }
 #endif
+    if (array_bounds_bad(low.num, a.array->ext_size)) { elist[0] = array_bounds_overflow_STRING; signal(ERR_failure); }
     a.array->ext_low = low.num;
     a.array->ext_high = low.num + a.array->ext_size - 1;
 
@@ -459,7 +470,7 @@ arrayOPfill(CLUREF low, CLUREF size, CLUREF elt, CLUREF *ans)
 	signal(ERR_failure);
     }
 #endif
-    if (low.num + size.num > (long)MAX_ARR_SIZE) {
+    if (size.num > (long)MAX_ARR_SIZE || array_bounds_bad(low.num, size.num)) {
 	elist[0] = array_bounds_overflow_STRING;
 	signal(ERR_failure);
     }
@@ -502,7 +513,7 @@ arrayOPfill_copy(CLUREF low, CLUREF size, CLUREF elt, CLUREF *ans)
 	signal(ERR_failure);
     }
 #endif
-    if (low.num + size.num > (long)MAX_ARR_SIZE) {
+    if (size.num > (long)MAX_ARR_SIZE || array_bounds_bad(low.num, size.num)) {
 	elist[0] = array_bounds_overflow_STRING;
 	signal(ERR_failure);
     }
@@ -597,7 +608,7 @@ arrayOPaddh(CLUREF a, CLUREF elt)
     ext_size = a.array->ext_size;
     int_low = a.array->int_low;
 
-    if (ext_size >= (long)MAX_ARR_SIZE) {
+    if (ext_size >= (long)MAX_ARR_SIZE || array_bounds_bad(a.array->ext_low, ext_size + 1)) {
 	elist[0] = array_bounds_overflow_STRING;
 	signal(ERR_failure);
     }
@@ -656,7 +667,7 @@ arrayOPaddl(CLUREF a, CLUREF elt)
     check_RI(a);
 #endif
     new_size = a.array->ext_size + 1;
-    if (new_size > (long)MAX_ARR_SIZE) {
+    if (new_size > (long)MAX_ARR_SIZE || a.array->ext_low == (long)MIN_ARR_INDEX) {
 	elist[0] = array_bounds_overflow_STRING;
 	signal(ERR_failure);
     }

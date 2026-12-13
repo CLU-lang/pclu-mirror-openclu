@@ -230,6 +230,7 @@ intOPparse(CLUREF s, CLUREF *ans)
     CLUREF firstchar, thischar;
     int i;
     long total = 0;
+int overflowed = 0;	/* bad_format wins: report overflow after the whole string is checked */
     errcode err;
 
     err = stringOPsize(s, &count);
@@ -260,13 +261,14 @@ intOPparse(CLUREF s, CLUREF *ans)
 	if (thischar.ch >= '0' && thischar.ch <= '9') {
 	    if (__builtin_mul_overflow(total, 10L, &total)
 		|| __builtin_sub_overflow(total, (long) (thischar.ch - '0'), &total))
-		signal(ERR_overflow);
+		overflowed = 1;
 	    index.num += 1;
 	}
 	else
 	    signal(ERR_bad_format);
     }
 
+    if (overflowed) signal(ERR_overflow);
     if (firstchar.ch == '+') {
 	if (total == intOPleastint)
 	    signal(ERR_overflow);
