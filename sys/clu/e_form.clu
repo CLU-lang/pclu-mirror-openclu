@@ -6,6 +6,10 @@ e_form = proc (x: real, i, f: int) returns (string)
 	m1 = -1
 	if i < 0  cor  f < 0  cor  (i = 0  cand  f = 0)
 	   then signal illegal_field_width end
+	% An infinity or NaN has no digits (the loops of _unparse_real would not end):
+	% give the text of real$unparse.
+	if x - x ~= 0.0
+	   then return(real$unparse(x)) end
 	minus: bool, digits: _bytevec, expon: int := _unparse_real(x)
 	ndigs: int := 0
 	n: int

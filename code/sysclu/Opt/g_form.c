@@ -9,8 +9,11 @@
 
 extern errcode intOPlt();
 extern errcode intOPequal();
-extern errcode realOPexponent();
+extern errcode boolOPnot();
 extern errcode realOPequal();
+extern errcode realOPsub();
+extern errcode realOPunparse();
+extern errcode realOPexponent();
 extern errcode intOPge();
 extern errcode f_form();
 extern errcode intOPsub();
@@ -58,7 +61,37 @@ g_form(CLUREF x, CLUREF i, CLUREF f, CLUREF *ret_1)
     }
     } /* end if */
 
-  LINE(8);
+  LINE(10);
+    { /* if */
+    CLUREF T_1_1;
+    CLUREF T_1_2;
+    CLUREF T_1_3;
+    CLUREF T_1_4;
+    err = realOPsub(x, x, &T_1_1);
+    if (err != ERR_ok)
+        goto ex_0;
+    T_1_2.real = 0.000000e+00;
+    err = realOPequal(T_1_1, T_1_2, &T_1_3);
+    if (err != ERR_ok)
+        goto ex_0;
+    T_1_4.num = !T_1_3.num;
+    if (T_1_4.num == true) { /* if */
+
+  LINE(11);
+        { /* return */
+        {
+        CLUREF T_2_1;
+        err = realOPunparse(x, &T_2_1);
+        if (err != ERR_ok)
+            goto ex_0;
+        ret_1->num = T_2_1.num;
+        }
+        signal (ERR_ok);
+        }
+    }
+    } /* end if */
+
+  LINE(12);
     {
     CLUREF T_2_1;
     err = realOPexponent(x, &T_2_1);
@@ -76,7 +109,7 @@ g_form(CLUREF x, CLUREF i, CLUREF f, CLUREF *ret_1)
     }
   end_1:;
 
-  LINE(10);
+  LINE(14);
     { /* if */
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -102,7 +135,7 @@ g_form(CLUREF x, CLUREF i, CLUREF f, CLUREF *ret_1)
     }
     if (T_1_1.num == true) { /* if */
 
-  LINE(11);
+  LINE(15);
         { /* return */
         {
         CLUREF T_3_1;
@@ -125,32 +158,28 @@ g_form(CLUREF x, CLUREF i, CLUREF f, CLUREF *ret_1)
     }
     } /* end if */
 
-  LINE(14);
+  LINE(18);
     {
     CLUREF T_1_1;
     CLUREF T_1_2;
-    T_1_1.num = i.num + f.num;
-    if ((T_1_1.num > 0 && i.num < 0 && f.num < 0) ||
-        (T_1_1.num < 0 && i.num > 0 && f.num > 0)) {
+    if (__builtin_add_overflow(i.num, f.num, &T_1_1.num)) {
         err = ERR_overflow;
         goto ex_0;
     }
-    T_1_2.num = T_1_1.num - 5;
-    if ((T_1_2.num >= 0 && T_1_1.num < 0 && (-5) < 0) ||
-        (T_1_2.num <= 0 && T_1_1.num > 0 && (-5) > 0)) {
+    if (__builtin_sub_overflow(T_1_1.num, 5, &T_1_2.num)) {
         err = ERR_overflow;
         goto ex_0;
     }
     i.num = T_1_2.num;
     }
 
-  LINE(15);
+  LINE(19);
     { /* if */
     CLUREF T_1_1;
     T_1_1.num = (i.num >= 0);
     if (T_1_1.num == true) { /* if */
 
-  LINE(16);
+  LINE(20);
         { /* return */
         {
         CLUREF T_2_1;
@@ -164,7 +193,7 @@ g_form(CLUREF x, CLUREF i, CLUREF f, CLUREF *ret_1)
     }
     } /* end if */
 
-  LINE(17);
+  LINE(21);
     { /* signal */
         signal(ERR_insufficient_field_width);
     }

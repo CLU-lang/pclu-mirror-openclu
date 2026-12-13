@@ -9,9 +9,11 @@
 
 extern errcode intOPlt();
 extern errcode intOPequal();
-extern errcode _unparse_real();
 extern errcode boolOPnot();
 extern errcode realOPequal();
+extern errcode realOPsub();
+extern errcode realOPunparse();
+extern errcode _unparse_real();
 extern errcode _round_real();
 extern errcode intOPadd();
 extern errcode intOPgt();
@@ -71,7 +73,37 @@ f_form(CLUREF x, CLUREF i, CLUREF f, CLUREF *ret_1)
     }
     } /* end if */
 
-  LINE(8);
+  LINE(10);
+    { /* if */
+    CLUREF T_1_1;
+    CLUREF T_1_2;
+    CLUREF T_1_3;
+    CLUREF T_1_4;
+    err = realOPsub(x, x, &T_1_1);
+    if (err != ERR_ok)
+        goto ex_0;
+    T_1_2.real = 0.000000e+00;
+    err = realOPequal(T_1_1, T_1_2, &T_1_3);
+    if (err != ERR_ok)
+        goto ex_0;
+    T_1_4.num = !T_1_3.num;
+    if (T_1_4.num == true) { /* if */
+
+  LINE(11);
+        { /* return */
+        {
+        CLUREF T_2_1;
+        err = realOPunparse(x, &T_2_1);
+        if (err != ERR_ok)
+            goto ex_0;
+        ret_1->num = T_2_1.num;
+        }
+        signal (ERR_ok);
+        }
+    }
+    } /* end if */
+
+  LINE(12);
     {
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -84,12 +116,12 @@ f_form(CLUREF x, CLUREF i, CLUREF f, CLUREF *ret_1)
     expon.num = T_1_3.num;
     }
 
-  LINE(9);
+  LINE(13);
     {
     ndigs.num = 0;
     }
 
-  LINE(11);
+  LINE(15);
     { /* if */
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -101,14 +133,12 @@ f_form(CLUREF x, CLUREF i, CLUREF f, CLUREF *ret_1)
     T_1_3.num = !T_1_2.num;
     if (T_1_3.num == true) { /* if */
 
-  LINE(12);
+  LINE(16);
         {
         CLUREF T_2_1;
         CLUREF T_2_2;
         CLUREF T_2_3;
-        T_2_1.num = expon.num + f.num;
-        if ((T_2_1.num > 0 && expon.num < 0 && f.num < 0) ||
-            (T_2_1.num < 0 && expon.num > 0 && f.num > 0)) {
+        if (__builtin_add_overflow(expon.num, f.num, &T_2_1.num)) {
             err = ERR_overflow;
             goto ex_0;
         }
@@ -119,25 +149,23 @@ f_form(CLUREF x, CLUREF i, CLUREF f, CLUREF *ret_1)
         ndigs.num = T_2_3.num;
         }
 
-  LINE(13);
+  LINE(17);
         {
         CLUREF T_2_1;
-        T_2_1.num = expon.num + n.num;
-        if ((T_2_1.num > 0 && expon.num < 0 && n.num < 0) ||
-            (T_2_1.num < 0 && expon.num > 0 && n.num > 0)) {
+        if (__builtin_add_overflow(expon.num, n.num, &T_2_1.num)) {
             err = ERR_overflow;
             goto ex_0;
         }
         expon.num = T_2_1.num;
         }
 
-  LINE(14);
+  LINE(18);
         { /* if */
         CLUREF T_2_1;
         T_2_1.num = (expon.num > i.num);
         if (T_2_1.num == true) { /* if */
 
-  LINE(15);
+  LINE(19);
             { /* signal */
                 signal(ERR_insufficient_field_width);
             }
@@ -146,49 +174,45 @@ f_form(CLUREF x, CLUREF i, CLUREF f, CLUREF *ret_1)
     }
     } /* end if */
 
-  LINE(17);
+  LINE(21);
     {
     CLUREF T_1_1;
-    T_1_1.num = f.num + 1;
-    if ((T_1_1.num > 0 && f.num < 0 && 1 < 0) ||
-        (T_1_1.num < 0 && f.num > 0 && 1 > 0)) {
+    if (__builtin_add_overflow(f.num, 1, &T_1_1.num)) {
         err = ERR_overflow;
         goto ex_0;
     }
     n.num = T_1_1.num;
     }
 
-  LINE(18);
+  LINE(22);
     { /* if */
     CLUREF T_1_1;
     T_1_1.num = (i.num > 0);
     if (T_1_1.num == true) { /* if */
 
-  LINE(19);
+  LINE(23);
         { /* if */
         CLUREF T_2_1;
         T_2_1.num = (expon.num > 0);
         if (T_2_1.num == true) { /* if */
 
-  LINE(20);
+  LINE(24);
             {
             CLUREF T_3_1;
-            T_3_1.num = n.num + expon.num;
-            if ((T_3_1.num > 0 && n.num < 0 && expon.num < 0) ||
-                (T_3_1.num < 0 && n.num > 0 && expon.num > 0)) {
+            if (__builtin_add_overflow(n.num, expon.num, &T_3_1.num)) {
                 err = ERR_overflow;
                 goto ex_0;
             }
             n.num = T_3_1.num;
             }
 
-  LINE(21);
+  LINE(25);
             { /* if */
             CLUREF T_3_1;
             T_3_1.num = (i.num > expon.num);
             if (T_3_1.num == true) { /* if */
 
-  LINE(22);
+  LINE(26);
                 {
                 i.num = expon.num;
                 }
@@ -197,25 +221,23 @@ f_form(CLUREF x, CLUREF i, CLUREF f, CLUREF *ret_1)
         }
         else { /* else */
 
-  LINE(23);
+  LINE(27);
             {
             CLUREF T_3_1;
-            T_3_1.num = n.num + 1;
-            if ((T_3_1.num > 0 && n.num < 0 && 1 < 0) ||
-                (T_3_1.num < 0 && n.num > 0 && 1 > 0)) {
+            if (__builtin_add_overflow(n.num, 1, &T_3_1.num)) {
                 err = ERR_overflow;
                 goto ex_0;
             }
             n.num = T_3_1.num;
             }
 
-  LINE(24);
+  LINE(28);
             { /* if */
             CLUREF T_3_1;
             T_3_1.num = (i.num > 1);
             if (T_3_1.num == true) { /* if */
 
-  LINE(25);
+  LINE(29);
                 {
                 i.num = 1;
                 }
@@ -225,16 +247,14 @@ f_form(CLUREF x, CLUREF i, CLUREF f, CLUREF *ret_1)
     }
     } /* end if */
 
-  LINE(28);
+  LINE(32);
     { /* if */
     if (minus.num == true) { /* if */
 
-  LINE(29);
+  LINE(33);
         {
         CLUREF T_2_1;
-        T_2_1.num = n.num + 1;
-        if ((T_2_1.num > 0 && n.num < 0 && 1 < 0) ||
-            (T_2_1.num < 0 && n.num > 0 && 1 > 0)) {
+        if (__builtin_add_overflow(n.num, 1, &T_2_1.num)) {
             err = ERR_overflow;
             goto ex_0;
         }
@@ -243,7 +263,7 @@ f_form(CLUREF x, CLUREF i, CLUREF f, CLUREF *ret_1)
     }
     } /* end if */
 
-  LINE(30);
+  LINE(34);
     {
     CLUREF T_1_1;
     err = _bytevecOPcreate(n, &T_1_1);
@@ -252,16 +272,16 @@ f_form(CLUREF x, CLUREF i, CLUREF f, CLUREF *ret_1)
     res.num = T_1_1.num;
     }
 
-  LINE(31);
+  LINE(35);
     {
     n.num = 1;
     }
 
-  LINE(32);
+  LINE(36);
     { /* if */
     if (minus.num == true) { /* if */
 
-  LINE(33);
+  LINE(37);
         {
         CLUREF T_2_1;
         T_2_1.ch = '-';
@@ -270,30 +290,30 @@ f_form(CLUREF x, CLUREF i, CLUREF f, CLUREF *ret_1)
             goto ex_0;
         }
 
-  LINE(34);
+  LINE(38);
         {
         n.num = 2;
         }
     }
     } /* end if */
 
-  LINE(36);
+  LINE(40);
     {
     j.num = 1;
     }
 
-  LINE(37);
+  LINE(41);
     for (;;) { /* while */
         if (true != true)
             break;
 
-  LINE(38);
+  LINE(42);
         { /* if */
         CLUREF T_2_1;
         T_2_1.num = (i.num == 0);
         if (T_2_1.num == true) { /* if */
 
-  LINE(39);
+  LINE(43);
             {
             CLUREF T_3_1;
             T_3_1.ch = '.';
@@ -302,39 +322,37 @@ f_form(CLUREF x, CLUREF i, CLUREF f, CLUREF *ret_1)
                 goto ex_0;
             }
 
-  LINE(40);
+  LINE(44);
             {
             CLUREF T_3_1;
-            T_3_1.num = n.num + 1;
-            if ((T_3_1.num > 0 && n.num < 0 && 1 < 0) ||
-                (T_3_1.num < 0 && n.num > 0 && 1 > 0)) {
+            if (__builtin_add_overflow(n.num, 1, &T_3_1.num)) {
                 err = ERR_overflow;
                 goto ex_0;
             }
             n.num = T_3_1.num;
             }
 
-  LINE(41);
+  LINE(45);
             { /* if */
             CLUREF T_3_1;
             T_3_1.num = (f.num == 0);
             if (T_3_1.num == true) { /* if */
 
-  LINE(42);
+  LINE(46);
                 goto end_while_1;
             }
             } /* end if */
         }
         } /* end if */
 
-  LINE(44);
+  LINE(48);
         {
         CLUREF T_2_1;
         T_2_1.ch = '0';
         c.num = T_2_1.num;
         }
 
-  LINE(45);
+  LINE(49);
         { /* if */
         CLUREF T_2_1;
         CLUREF T_2_2;
@@ -347,7 +365,7 @@ f_form(CLUREF x, CLUREF i, CLUREF f, CLUREF *ret_1)
         }
         if (T_2_1.num == true) { /* if */
 
-  LINE(46);
+  LINE(50);
             {
             CLUREF T_3_1;
             if (j.num < 1 || j.num > digits.str->size) {
@@ -358,12 +376,10 @@ f_form(CLUREF x, CLUREF i, CLUREF f, CLUREF *ret_1)
             c.num = T_3_1.num;
             }
 
-  LINE(47);
+  LINE(51);
             {
             CLUREF T_3_1;
-            T_3_1.num = j.num + 1;
-            if ((T_3_1.num > 0 && j.num < 0 && 1 < 0) ||
-                (T_3_1.num < 0 && j.num > 0 && 1 > 0)) {
+            if (__builtin_add_overflow(j.num, 1, &T_3_1.num)) {
                 err = ERR_overflow;
                 goto ex_0;
             }
@@ -372,67 +388,61 @@ f_form(CLUREF x, CLUREF i, CLUREF f, CLUREF *ret_1)
         }
         } /* end if */
 
-  LINE(49);
+  LINE(53);
         {
         err = _bytevecOPstore(res, n, c);
         if (err != ERR_ok)
             goto ex_0;
         }
 
-  LINE(50);
+  LINE(54);
         {
         CLUREF T_2_1;
-        T_2_1.num = n.num + 1;
-        if ((T_2_1.num > 0 && n.num < 0 && 1 < 0) ||
-            (T_2_1.num < 0 && n.num > 0 && 1 > 0)) {
+        if (__builtin_add_overflow(n.num, 1, &T_2_1.num)) {
             err = ERR_overflow;
             goto ex_0;
         }
         n.num = T_2_1.num;
         }
 
-  LINE(51);
+  LINE(55);
         {
         CLUREF T_2_1;
-        T_2_1.num = i.num - 1;
-        if ((T_2_1.num >= 0 && i.num < 0 && (-1) < 0) ||
-            (T_2_1.num <= 0 && i.num > 0 && (-1) > 0)) {
+        if (__builtin_sub_overflow(i.num, 1, &T_2_1.num)) {
             err = ERR_overflow;
             goto ex_0;
         }
         i.num = T_2_1.num;
         }
 
-  LINE(52);
+  LINE(56);
         { /* if */
         CLUREF T_2_1;
         T_2_1.num = (i.num >= 0);
         if (T_2_1.num == true) { /* if */
 
-  LINE(53);
+  LINE(57);
             continue;
         }
         } /* end if */
 
-  LINE(54);
+  LINE(58);
         {
         CLUREF T_2_1;
-        T_2_1.num = f.num - 1;
-        if ((T_2_1.num >= 0 && f.num < 0 && (-1) < 0) ||
-            (T_2_1.num <= 0 && f.num > 0 && (-1) > 0)) {
+        if (__builtin_sub_overflow(f.num, 1, &T_2_1.num)) {
             err = ERR_overflow;
             goto ex_0;
         }
         f.num = T_2_1.num;
         }
 
-  LINE(55);
+  LINE(59);
         { /* if */
         CLUREF T_2_1;
         T_2_1.num = (f.num <= 0);
         if (T_2_1.num == true) { /* if */
 
-  LINE(56);
+  LINE(60);
             goto end_while_1;
         }
         } /* end if */
@@ -440,7 +450,7 @@ f_form(CLUREF x, CLUREF i, CLUREF f, CLUREF *ret_1)
     end_while_1:
     __CLU_END_LABEL;
 
-  LINE(58);
+  LINE(62);
     { /* return */
     {
     CLUREF T_1_1;
