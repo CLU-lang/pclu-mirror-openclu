@@ -31,12 +31,8 @@ intOPadd(CLUREF i1, CLUREF i2, CLUREF *ans)
 {
     long temp;
 
-    temp = i1.num + i2.num;
-    if (i1.num < 0 && i2.num < 0 && temp >= 0)
+    if (__builtin_add_overflow(i1.num, i2.num, &temp))
 	signal(ERR_overflow);
-    if (i1.num > 0 && i2.num > 0 && temp <= 0)
-	signal(ERR_overflow);
-
     ans->num = temp;
     signal(ERR_ok);
 }
@@ -47,12 +43,8 @@ intOPsub(CLUREF i1, CLUREF i2, CLUREF *ans)
 {
     long temp;
 
-    temp = i1.num - i2.num;
-    if (i1.num < 0 && (-i2.num) < 0 && temp >= 0)
+    if (__builtin_sub_overflow(i1.num, i2.num, &temp))
 	signal(ERR_overflow);
-    if (i1.num > 0 && (-i2.num) > 0 && temp <= 0)
-	signal(ERR_overflow);
-
     ans->num = temp;
     signal(ERR_ok);
 }
@@ -62,74 +54,11 @@ errcode
 intOPmul(CLUREF i1, CLUREF i2, CLUREF *ans)
 {
     long temp;
-    long abs_temp;
-    long abs_i1;
-    long abs_i2;
 
-    /* be careful: leastint*0 is 0, leastint*1 is leastint,
-                   leastint*n (n != 1,0) => overflow */
-
-    /* handle zero first */
-    if (i1.num == 0 || i2.num == 0) {
-	ans->num = 0;
-	signal(ERR_ok);
-    }
-
-    /* handle one */
-    if (i1.num == 1) {
-	ans->num = i2.num;
-	signal(ERR_ok);
-    }
-    if (i2.num == 1) {
-	ans->num = i1.num;
-	signal(ERR_ok);
-    }
-
-    /* deal with cases where one of the numbers is the smallest integer */
-    if (i1.num == intOPleastint || i2.num == intOPleastint)
+    if (__builtin_mul_overflow(i1.num, i2.num, &temp))
 	signal(ERR_overflow);
-
-    /* form absolute values */
-    if (i1.num >= 0)
-	abs_i1 = i1.num;
-    else
-	abs_i1 = -i1.num;
-    if (i2.num >= 0)
-	abs_i2 = i2.num;
-    else
-	abs_i2 = -i2.num;
-
-    /* if both absolute values are less than
-       square root of max value then all is ok */
-    if (abs_i1 < intOPsqrtmax && abs_i2 < intOPsqrtmax) {
-	ans->num = i1.num * i2.num;
-	signal(ERR_ok);
-    }
-
-    /* if both integers greater than square root of max value then no good */
-    if (abs_i1 > intOPsqrtmax && abs_i2 > intOPsqrtmax)
-	signal(ERR_overflow);
-
-    /* now just multiply and check that result is greater than components */
-    temp = i1.num * i2.num;
-    if (temp != intOPleastint) {
-	if (temp >= 0)
-	    abs_temp = temp;
-	else
-	    abs_temp = -temp;
-	if (abs_temp >= abs_i1 && abs_temp >= abs_i2) {
-	    ans->num = temp;
-	    signal(ERR_ok);
-	}
-	signal(ERR_overflow);
-    }
-    else {
-	if (i1.num < 0 && i2.num > 0)
-	    signal(ERR_ok);
-	if (i1.num > 0 && i2.num < 0)
-	    signal(ERR_ok);
-	signal(ERR_overflow);
-    }
+    ans->num = temp;
+    signal(ERR_ok);
 }
 
 
@@ -323,13 +252,14 @@ intOPparse(CLUREF s, CLUREF *ans)
 	firstchar.ch = '+';
 
     index.num = start.num;
+    /* accumulate the negated value, so that leastint can be parsed */
     for (i = 0; i < count.num; ++i) {
 	err = stringOPfetch(s, index, &thischar);
 	CLU_NOREF(err);
 
 	if (thischar.ch >= '0' && thischar.ch <= '9') {
-	    total = total * 10 - (thischar.ch - '0');
-	    if (total > 0)
+	    if (__builtin_mul_overflow(total, 10L, &total)
+		|| __builtin_sub_overflow(total, (long) (thischar.ch - '0'), &total))
 		signal(ERR_overflow);
 	    index.num += 1;
 	}
