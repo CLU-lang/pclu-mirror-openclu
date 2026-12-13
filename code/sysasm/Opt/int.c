@@ -112,33 +112,34 @@ intOPdiv(CLUREF num, CLUREF den, CLUREF *ans)
 
 
 
-extern double pow(double, double);
 
 errcode
 intOPpower(CLUREF i, CLUREF exp, CLUREF *ans)
 {
-    double temp, di, dexp;
-    long temp2;
+    long result = 1;
+    long n;
 
-    /* these tests may be redundant with pow */
-    if (exp.num <= 0) {
-	if (exp.num == 0) {
-	    ans->num = 1;
-	    signal(ERR_ok);
-	}
+    /* exact integer exponentiation; Power(0, 0) = 1 */
+    if (exp.num < 0)
 	signal(ERR_negative_exponent);
-    }
-
-    errno = 0;
-    di = (double) i.num;
-    dexp = (double) exp.num;
-    temp = pow(di, dexp);
-    temp2 = temp;
-    if (errno == 0) {
-	ans->num = temp2;
+    if (i.num == 0) {
+	ans->num = (exp.num == 0) ? 1 : 0;
 	signal(ERR_ok);
     }
-    signal(ERR_overflow);
+    if (i.num == 1) {
+	ans->num = 1;
+	signal(ERR_ok);
+    }
+    if (i.num == -1) {
+	ans->num = (exp.num & 1) ? -1 : 1;
+	signal(ERR_ok);
+    }
+    /* |i| >= 2: overflow ends the loop after at most (bits in long) steps */
+    for (n = 0; n < exp.num; n++)
+	if (__builtin_mul_overflow(result, i.num, &result))
+	    signal(ERR_overflow);
+    ans->num = result;
+    signal(ERR_ok);
 }
 
 
