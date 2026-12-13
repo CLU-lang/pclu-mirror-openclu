@@ -507,15 +507,17 @@ intOPfrom_to_by(CLUREF from, CLUREF to, CLUREF by,
     while (true) {
 	err = (*iterbod)(iv_1, user_locals, ecode2);
 	if (err == ERR_ok) {
-	    iv_1.num += by.num;
-	    if (by.num >= 0 && iv_1.num <= to.num)
+	    /* by = 0: yield from forever */
+	    if (by.num == 0)
 		continue;
-	    if (by.num >= 0 && iv_1.num > to.num)
+	    /* a next value outside the int range lies beyond to */
+	    if (__builtin_add_overflow(iv_1.num, by.num, &iv_1.num))
 		signal(ERR_ok);
+	    if (by.num > 0 && iv_1.num <= to.num)
+		continue;
 	    if (by.num < 0 && iv_1.num >= to.num)
 		continue;
-	    if (by.num < 0 && iv_1.num < to.num)
-		signal(ERR_ok);
+	    signal(ERR_ok);
 	}
 
 	if (err == ERR_iterbodyreturn) signal(err);
@@ -544,11 +546,11 @@ intOPfrom_to(CLUREF from, CLUREF to,
     while (true) {
 	err = (*iterbod)(iv_1, user_locals, ecode2);
 	if (err == ERR_ok) {
-	    iv_1.num += 1;
-	    if (iv_1.num <= to.num)
-		continue;
-	    if (iv_1.num > to.num)
+	    /* stop before incrementing past to, which may be the largest int */
+	    if (iv_1.num == to.num)
 		signal(ERR_ok);
+	    iv_1.num += 1;
+	    continue;
 	}
 
 	if (err == ERR_iterbodyreturn) signal(err);
