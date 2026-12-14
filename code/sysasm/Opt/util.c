@@ -47,6 +47,8 @@ extern errcode debugOPcli(CLUREF source, CLUREF opt1, CLUREF opt2, CLUREF opt3,
 extern void expand_hp();
 extern struct obj * gc_malloc();
 extern void gc_init();
+extern void GC_set_warn_proc();
+extern void GC_ignore_warn_proc();
 #else
 #include <gc/gc.h>
 #endif
@@ -169,6 +171,9 @@ main_2(int _argc, char **_argv, char **_envp)
 
     /* garbage collector initialization (boehm variant) */
     gc_init();	      /* includes expand_hp of 16 hblks => 64Kbytes */
+    /* The collector's warnings (e.g. about large blocks) depend on timing
+       and memory, and are not output of the program. */
+    GC_set_warn_proc(GC_ignore_warn_proc);
     expand_hp(112);   /* expands up to 0.5 Megabytes */
 
 #if 0
