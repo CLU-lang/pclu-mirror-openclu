@@ -399,8 +399,16 @@ bigint = cluster is
       negB := false
     end
     Q, R := divmod(A, B) resignal zero_divide
+    % Q and R are magnitudes in base 2^14. old_base takes an odd number of
+    % digits as signed (it extends the sign of the top digit), and a top digit
+    % >= b27 in base 2^28 would read as negative: so give them an even number
+    % of digits, and a leading zero digit where the sign bit is set.
+    if aint$size(Q) // 2 = 1 then aint$addh(Q, 0) end
+    if aint$size(R) // 2 = 1 then aint$addh(R, 0) end
     Q := old_base(Q)	% you really don't need to do one of these!!
     R := old_base(R)
+    if aint$top(Q) >= b27 then aint$addh(Q, 0) end
+    if aint$top(R) >= b27 then aint$addh(R, 0) end
     if aint$size(R) = 1 cand R[1]=0 then
       mod0 := true
     else
@@ -412,6 +420,9 @@ bigint = cluster is
   divmod = proc(A, B: aint) returns (aint, aint) signals (zero_divide)
     newbA: aint := new_base(A)
     newbB: aint := new_base(B)
+    % new_base keeps a zero digit above a top digit >= b13 (the sign of the
+    % base 2^14 form); the long division below needs the divisor's top digit
+    while aint$size(newbB) > 1 cand aint$top(newbB) = 0 do aint$remh(newbB) end
     if aint$size(newbB) = 1 then
       if newbB[1] = 0 then signal zero_divide end
       forget_it: bool, remainder: int := one_digit_divide(newbA, newbB[1])
