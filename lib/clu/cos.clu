@@ -1,5 +1,7 @@
 %% Copyright Massachusetts Institute of Technology 1982, 1989
 
+%% The library code of cos is written in C: code/sysasm/Opt/math.c.
+
 %% cos(x)
 
 %% cos(x) = sin (x + pi/2)

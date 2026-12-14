@@ -1,5 +1,7 @@
 %% Copyright Massachusetts Institute of Technology 1982, 1989
 
+%% The library code of tan is written in C: code/sysasm/Opt/math.c.
+
 tan = proc (x: real) returns (real) signals (overflow, underflow);
 
     return (sin(x)/cos(x));
