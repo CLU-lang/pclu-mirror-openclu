@@ -408,7 +408,7 @@ ex = cluster is init, enter, leave, get_current_ex_label,
 %%%
 
 tv = cluster is enter, leave, reset, decl_next, idn_next, blind_decl_next,
-		save, restore
+		decl_temp, save, restore
 
     rep = null
 
@@ -474,6 +474,23 @@ tv = cluster is enter, leave, reset, decl_next, idn_next, blind_decl_next,
 		      "_"||int$unparse(dcounter)||";")
 
 	end blind_decl_next
+
+    decl_temp = proc(e: g_env, t: typespec) returns (expr)
+	% generate a declaration for the next temporary variable in the
+	%    current environment and return it; idn_next does not return it
+
+	dcounter := dcounter + 1
+
+	newidn: idn := idn$create("T_"||int$unparse(environ)||
+				  "_"||int$unparse(dcounter),
+				  idnkind$make_var(t))
+
+	g_decl(e, decl${idns: idnlist$fill(1, newidn),
+			type_: t})
+
+	return(expr$create(exprabs$make_idn(newidn), t))
+
+	end decl_temp
 
     idn_next = proc(ty: typespec) returns (expr)  % return the idn for the next
 	%    temporary in the current environment

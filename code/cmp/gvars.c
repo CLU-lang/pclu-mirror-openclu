@@ -3146,6 +3146,109 @@ tvOPblind_decl_next(CLUREF e)
 /**** END PROCEDURE blind_decl_next ****/
 
 
+/**** BEGIN PROCEDURE decl_temp ****/
+
+static int tvOPdecl_temp_own_init = 0;
+
+errcode
+tvOPdecl_temp(CLUREF e, CLUREF t, CLUREF *ret_1)
+{
+    errcode err;
+    CLUREF newidn;
+    if (tvOPdecl_temp_own_init == 0) {
+        if (tv_own_init == 0) {
+            err = tv_own_init_proc();
+            if (err != ERR_ok)
+                goto ex_0;
+        }
+        tvOPdecl_temp_own_init = 1;
+    }
+    enter_proc(478);
+
+  LINE(482);
+    {
+    CLUREF T_1_1;
+    if (__builtin_add_overflow(tvOPdcounter.num, 1, &T_1_1.num)) {
+        err = ERR_overflow;
+        goto ex_0;
+    }
+    tvOPdcounter.num = T_1_1.num;
+    }
+
+  LINE(484);
+    {
+    CLUREF T_1_1;
+    CLUREF T_1_2;
+    CLUREF T_1_3;
+    CLUREF T_1_4;
+    CLUREF T_1_5;
+    CLUREF T_1_6;
+    CLUREF T_1_7;
+    err = intOPunparse(tvOPenviron, &T_1_1);
+    if (err != ERR_ok)
+        goto ex_0;
+    err = stringOPconcat(STR_T_137, T_1_1, &T_1_2);
+    if (err != ERR_ok)
+        goto ex_0;
+    err = stringOPconcat(T_1_2, STR__137, &T_1_3);
+    if (err != ERR_ok)
+        goto ex_0;
+    err = intOPunparse(tvOPdcounter, &T_1_4);
+    if (err != ERR_ok)
+        goto ex_0;
+    err = stringOPconcat(T_1_3, T_1_4, &T_1_5);
+    if (err != ERR_ok)
+        goto ex_0;
+    CellAlloc(9, t.num, T_1_6);
+    err = idnOPcreate(T_1_5, T_1_6, &T_1_7);
+    if (err != ERR_ok)
+        goto ex_0;
+    newidn.num = T_1_7.num;
+    }
+
+  LINE(488);
+    {
+    CLUREF T_1_1;
+    CLUREF T_1_2;
+    RecordAlloc(2, T_1_1);
+    err = sequenceOPfill(CLU_1, newidn, &T_1_2);
+    if (err != ERR_ok)
+        goto ex_0;
+    T_1_1.vec->data[0] = T_1_2.num;
+    T_1_1.vec->data[1] = t.num;
+    err = g_decl(e, T_1_1);
+    if (err != ERR_ok)
+        goto ex_0;
+    }
+
+  LINE(491);
+    { /* return */
+    {
+    CLUREF T_1_1;
+    CLUREF T_1_2;
+    CellAlloc(13, newidn.num, T_1_1);
+    err = exprOPcreate(T_1_1, t, &T_1_2);
+    if (err != ERR_ok)
+        goto ex_0;
+    ret_1->num = T_1_2.num;
+    }
+    signal (ERR_ok);
+    }
+
+    goto end_0;
+  ex_0:
+    __CLU_EX_HANDLER;
+    if (err != ERR_failure)
+        elist[0] = _pclu_erstr(err);
+    signal(ERR_failure);
+  end_0:
+    elist[0] = no_return_values_STRING;
+    signal(ERR_failure);
+}
+
+/**** END PROCEDURE decl_temp ****/
+
+
 /**** BEGIN PROCEDURE idn_next ****/
 
 static int tvOPidn_next_own_init = 0;
@@ -3163,9 +3266,9 @@ tvOPidn_next(CLUREF ty, CLUREF *ret_1)
         }
         tvOPidn_next_own_init = 1;
     }
-    enter_proc(478);
+    enter_proc(495);
 
-  LINE(481);
+  LINE(498);
     {
     CLUREF T_1_1;
     if (__builtin_add_overflow(tvOPicounter.num, 1, &T_1_1.num)) {
@@ -3175,7 +3278,7 @@ tvOPidn_next(CLUREF ty, CLUREF *ret_1)
     tvOPicounter.num = T_1_1.num;
     }
 
-  LINE(483);
+  LINE(500);
     {
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -3206,7 +3309,7 @@ tvOPidn_next(CLUREF ty, CLUREF *ret_1)
     newidn.num = T_1_7.num;
     }
 
-  LINE(487);
+  LINE(504);
     { /* return */
     {
     CLUREF T_1_1;
@@ -3246,9 +3349,9 @@ tvOPsave(void)
         if (err != ERR_ok)
             goto ex_0;
     }
-    enter_proc(491);
+    enter_proc(508);
 
-  LINE(492);
+  LINE(509);
     {
     tvOPsave_icounter.num = tvOPicounter.num;
     }
@@ -3278,9 +3381,9 @@ tvOPrestore(void)
         if (err != ERR_ok)
             goto ex_0;
     }
-    enter_proc(495);
+    enter_proc(512);
 
-  LINE(496);
+  LINE(513);
     {
     tvOPicounter.num = tvOPsave_icounter.num;
     }
@@ -3301,11 +3404,12 @@ typedef struct {
     long count;
     OWNPTR type_owns;
     OWNPTR op_owns;
-    struct OP_ENTRY entry[8];
+    struct OP_ENTRY entry[9];
 } tv_OPS;
 
 static CLU_proc tv_oe_blind_decl_next = { .proc = tvOPblind_decl_next };
 static CLU_proc tv_oe_decl_next = { .proc = tvOPdecl_next };
+static CLU_proc tv_oe_decl_temp = { .proc = tvOPdecl_temp };
 static CLU_proc tv_oe_enter = { .proc = tvOPenter };
 static CLU_proc tv_oe_idn_next = { .proc = tvOPidn_next };
 static CLU_proc tv_oe_leave = { .proc = tvOPleave };
@@ -3313,9 +3417,10 @@ static CLU_proc tv_oe_reset = { .proc = tvOPreset };
 static CLU_proc tv_oe_restore = { .proc = tvOPrestore };
 static CLU_proc tv_oe_save = { .proc = tvOPsave };
 
-static tv_OPS tv_ops_actual = {8, (OWNPTR)&tv_own_init, (OWNPTR)&tv_own_init, {
+static tv_OPS tv_ops_actual = {9, (OWNPTR)&tv_own_init, (OWNPTR)&tv_own_init, {
     {&tv_oe_blind_decl_next, "blind_decl_next"},
     {&tv_oe_decl_next, "decl_next"},
+    {&tv_oe_decl_temp, "decl_temp"},
     {&tv_oe_enter, "enter"},
     {&tv_oe_idn_next, "idn_next"},
     {&tv_oe_leave, "leave"},

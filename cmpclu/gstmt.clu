@@ -108,52 +108,14 @@ g_assn = proc (e: g_env, stmnt: assn)
 
     %% stmnt.left := stmnt.right
 
+    %   All values are computed before any variable is assigned.
+
     g_env$putl(e, "{")
 
     %   iterate over elements of right hand side, generating temp defns
     for each_e: expr in exprlist$elements(stmnt.right) do
 	g_expr0(e, each_e)
 	end % for
-
-    %   iterate over lhs looking for idns that will get clobbered by
-    %		assignment statements and declare appropriate temps,
-    %		to save the values, and save a list of the temps for
-    %		later use
-    rsize: int := exprlist$size(stmnt.right)
-    altlist: mexprlist := mexprlist$new()
-    for ind: int in idnlist$indexes(stmnt.left) do
-	for ind2: int in int$from_to(ind, rsize) do
-	    tagcase stmnt.right[ind2].abs
-	       tag idn (i:idn):
-		   if idn$similar (stmnt.left[ind], i) then
-		      %logit("g_assn: SWAPPING")
-		      et: typespec := stmnt.right[ind2].typespec
-		      tv$decl_next(e, et)
-		      tvi: expr := tv$idn_next(et)
-		      altlist := mexprlist$addh(altlist, mexpr$make_one(tvi))
-		      else
-			   altlist := mexprlist$addh(altlist, mexpr$make_none(nil))
-		      end % if
-	       others:
-		   altlist := mexprlist$addh(altlist, mexpr$make_none(nil))
-	       end % tag
-	    end % for
-	end % for
-
-    for ind: int in mexprlist$indexes(altlist) do
-	if mexpr$is_one(altlist[ind]) then
-	   % g_expr2(e, mexpr$value_one(altlist[ind]))
-	   g_expr_plain(e, mexpr$value_one(altlist[ind]))
-	   g_env$puts(e, " = ")
-	   ex: expr := stmnt.right[ind]
-	   tagcase ex.abs
-	      tag idn (i:idn):
-		  g_idn_plain(e, i)
-	      others:
-	      end
-	   g_env$putl(e, ";")
-	   end
-	end
 
     %   iterate over elements of right hand side, accumulating terminal exprs
     %	(1 per result value) and producing newright, 
@@ -163,26 +125,50 @@ g_assn = proc (e: g_env, stmnt: assn)
 	newright := seq_extend[expr](newright, g_expr1(e, each_e))
 	end % for
 
+    %   A value that is a variable assigned at an earlier position would be
+    %	read after that assignment: save it in a temporary first. The
+    %	temporaries are declared in a new block.
+    saved: array[bool] := array[bool]$new()
+    any_saved: bool := false
+    for j: int in exprlist$indexes(newright) do
+	clobbered: bool := false
+	tagcase newright[j].abs
+	   tag idn (i: idn):
+	       for k: int in int$from_to(1, int$min(j - 1, idnlist$size(stmnt.left))) do
+		   if idn$similar(stmnt.left[k], i) then
+		      clobbered := true
+		      break
+		      end
+		   end % for
+	   others:
+	   end % tag
+	array[bool]$addh(saved, clobbered)
+	any_saved := any_saved cor clobbered
+	end % for
+    vals: array[expr] := array[expr]$new()
+    if any_saved then g_env$putl(e, "{") end
+    for j: int in exprlist$indexes(newright) do
+	if saved[j]
+	   then array[expr]$addh(vals, tv$decl_temp(e, newright[j].typespec))
+	   else array[expr]$addh(vals, newright[j])
+	   end
+	end % for
+    for j: int in exprlist$indexes(newright) do
+	if saved[j] then
+	   g_expr_plain(e, vals[j])
+	   g_env$puts(e, " = ")
+	   g_expr_plain(e, newright[j])
+	   g_env$putl(e, ";")
+	   end
+	end % for
+
     i: int := 1
     for each_idn: idn in idnlist$elements(stmnt.left) do
-	% g_idn(e, each_idn)
-	% g_env$puts(e, " = ")
-	tagcase altlist[i]
-	   tag none:
-	       % g_expr2(e, newright[i])
-	       g_c_assn(e, each_idn, newright[i])
-	   tag one:
-	       % g_expr2(e, mexpr$value_one(altlist[i]))
-	       g_c_assn(e, each_idn, mexpr$value_one(altlist[i]))
-	   end
-	   except when bounds:
-		       % g_expr2(e, newright[i])
-		       g_c_assn(e, each_idn, newright[i])
-		  end
+	g_c_assn(e, each_idn, vals[i])
 	i := i + 1
 	end % for
-       except when bounds: end
     g_anys(e, stmnt.anys)
+    if any_saved then g_env$putl(e, "}") end
     g_env$putl(e, "}")
     end g_assn
 

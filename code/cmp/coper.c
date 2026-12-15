@@ -1009,10 +1009,12 @@ c_select_op(CLUREF e, CLUREF dut, CLUREF cop, CLUREF *ret_1)
 
   LINE(102);
             {
+            {
             CLUREF T_3_1;
             T_3_1 = args;
             args.num = vals.num;
             vals.num = T_3_1.num;
+            }
             }
         }
         else {
