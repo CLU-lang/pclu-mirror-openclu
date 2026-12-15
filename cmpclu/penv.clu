@@ -842,6 +842,7 @@ mcharop = proc (e: rep, t: token, c: char)
 	end mcharop
 
 % comment => % <> {printing | HT} NL
+%	A carriage return or a form feed directly before the NL ends the comment too.
 
 comment = proc (e: rep)
 	st: stream := e.inst
@@ -850,6 +851,9 @@ comment = proc (e: rep)
 		   tag illegal, blank:
 			c: char := stream$getc(st)
 			if c = '\p'  cand  stream$peekc(st) = '\n'
+			   then return
+			elseif c = '\r'  cand  ~stream$empty(st)  cand
+			       stream$peekc(st) = '\n'
 			   then return
 			elseif ~(c = ' '  cor  c = '\t')
 			   then bad(e, cprint_form(c),
