@@ -140,6 +140,7 @@ ib = cluster is init, reset, add_body, gen_bodies, next_name,
 		       end
 		   end
 	   end % tag
+	g_anys(e, f.anys)
 	g_env$putl(e, "enter_iter_body_proc(" || int$unparse(f.body.stmts[1].line) || ");")
 		except when bounds:
 			g_env$putl(e, "enter_iter_body_proc(-1);")

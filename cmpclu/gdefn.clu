@@ -1391,8 +1391,38 @@ s_typespec = proc (ts: typespec) returns (string)
 
 g_anys = proc (e: g_env, anys: decllist)
 
-    if decllist$size(anys) ~= 0 then
-       logit(308, "TIME to fix ANYS")
-       end
+    % Each decl names variables of type any that were just assigned values
+    % of type d.type_ by a multiple assignment from an invocation or by a
+    % for statement: make each value an object of type any, as g_anyize
+    % does for an expression.
+
+    for d: decl in decllist$elements(anys) do
+	pref: string := s_owns_prefix_type(d.type_)
+	res: expr := expr$create(exprabs$make_idn(idn$create("T_any",
+						idnkind$make_var(d.type_))),
+				 d.type_)
+	for i: idn in idnlist$elements(d.idns) do
+	    g_env$putl(e, "{")
+	    g_env$putl(e, "CLUREF T_any;")
+	    g_env$puts(e, "generic_CLU_proc.type_owns = (OWNPTR)")
+	    g_env$puts(e, pref)
+	    g_name_typespec(e, d.type_)
+	    g_env$putl(e, "_ops->type_owns;")
+	    g_env$puts(e, "generic_CLU_proc.op_owns = (OWNPTR)")
+	    g_env$puts(e, pref)
+	    g_name_typespec(e, d.type_)
+	    g_env$putl(e, "_ops->op_owns;")
+	    g_env$putl(e, "generic_CLU_proc.proc = _anyize;")
+	    g_env$putl(e, "CUR_PROC_VAR.proc = &generic_CLU_proc;")
+	    g_err(e)
+	    g_env$puts(e, " = generic_CLU_proc.proc(")
+	    g_expr_arg(e, expr$create(exprabs$make_idn(i), d.type_))
+	    g_env$puts(e, ", &")
+	    g_expr_arg(e, res)
+	    g_env$putl(e, ");")
+	    g_c_assn(e, i, res)
+	    g_env$putl(e, "}")
+	    end
+	end
 
     end g_anys

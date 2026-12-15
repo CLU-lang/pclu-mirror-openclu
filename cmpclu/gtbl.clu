@@ -65,9 +65,10 @@ g_tbl = cluster is Find_Tables, Build_Tables, G_Field_Tables, Exist, Prune
 	    tagcase s.abs
 	       tag declinit(di: declinit):
 		   find_tbl_exprs(di.expr, pbl)
-		   find_tbl_decllist(di.anys, pbl)
+		   find_tbl_anys(di.anys, pbl)
 	       tag assn(as: assn):
 		   find_tbl_exprlist(as.right, pbl)
+		   find_tbl_anys(as.anys, pbl)
 	       tag sugarassn(as: sugarassn):
 		   find_tbl_exprs(as.left, pbl)
 		   find_tbl_exprs(as.right, pbl)
@@ -87,6 +88,7 @@ g_tbl = cluster is Find_Tables, Build_Tables, G_Field_Tables, Exist, Prune
 		      end
 		   find_tbl_exprs(f.call.apply, pbl)
 		   find_tbl_exprlist(f.call.args, pbl)
+		   find_tbl_anys(f.anys, pbl)
 		   find_tbls(f.body.stmts, pbl)
 	       tag if_ (i: ifstmt):
 		   for arm: ifarm in ifarmlist$elements (i.arms) do
@@ -141,6 +143,19 @@ g_tbl = cluster is Find_Tables, Build_Tables, G_Field_Tables, Exist, Prune
 	       end
 	    end % for
 	end find_tbls
+
+    % variables of type any assigned values of another type by a multiple
+    %	assignment from an invocation or a for statement (see g_anys): as
+    %	for an any_ expression of such a variable
+    find_tbl_anys = proc(dl: decllist, pbl: pblist)
+	for d: decl in decllist$elements(dl) do
+	    find_tbl_type_(d.type_, pbl)
+	    for i: idn in idnlist$elements(d.idns) do
+		pblist$addh(pbl, pb$make_any_(expr$create(exprabs$make_idn(i),
+							   d.type_)))
+		end
+	    end
+	end find_tbl_anys
 
     find_tbl_decllist = proc(dl: decllist, pbl: pblist)
 	for each_d: decl in decllist$elements(dl) do
@@ -588,6 +603,8 @@ g_tbl = cluster is Find_Tables, Build_Tables, G_Field_Tables, Exist, Prune
 		      return(test_pb_exprs_asst(ct.parms))
 		  tag select (s: seltype):
 		      return(test_pb_fields_asst(s.parms))
+		  tag any_:
+		      return (false)
 		  others:
 		      logit (708, "test_pb: force: others")
 		      typespec_print(ty)

@@ -9031,7 +9031,7 @@ g_ops_index(CLUREF sel, CLUREF oper, CLUREF *ret_1)
 
 /**** BEGIN PROCEDURE g_anyize ****/
 
-extern errcode s_owns_prefix_expr();
+extern errcode s_owns_prefix_type();
 static CLUREF STR_generic_137CLU_137proc_056type_137owns_040_075_040_050OWNPTR_051;
 static CLUREF STR__137ops_055_076type_137owns_073;
 static CLUREF STR_generic_137CLU_137proc_056op_137owns_040_075_040_050OWNPTR_051;
@@ -9093,10 +9093,14 @@ g_anyize(CLUREF e, CLUREF exp, CLUREF *ret_1)
   LINE(1283);
     {
     CLUREF T_1_1;
-    err = s_owns_prefix_expr(exp, &T_1_1);
+    CLUREF T_1_2;
+    err = exprOPget_typespec(exp, &T_1_1);
     if (err != ERR_ok)
         goto ex_0;
-    pref.num = T_1_1.num;
+    err = s_owns_prefix_type(T_1_1, &T_1_2);
+    if (err != ERR_ok)
+        goto ex_0;
+    pref.num = T_1_2.num;
     }
 
   LINE(1284);
@@ -11047,6 +11051,7 @@ g_apply(CLUREF e, CLUREF ct)
 
 /**** BEGIN PROCEDURE g_apply3 ****/
 
+extern errcode s_owns_prefix_expr();
 static CLUREF STR__137ops_040;
 static int g_apply3_own_init = 0;
 
@@ -11627,7 +11632,6 @@ g_clusterop3(CLUREF e, CLUREF cop)
 
 /**** BEGIN PROCEDURE g_force ****/
 
-extern errcode s_owns_prefix_type();
 static CLUREF STR__137anyize;
 static CLUREF STR_force_072_040look_040out_040below;
 static CLUREF STR_force_072_040wrong_137tag;

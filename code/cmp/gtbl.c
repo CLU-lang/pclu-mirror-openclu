@@ -28,15 +28,19 @@ extern errcode recordOPget_2();
 extern errcode stmtOPget_abs();
 extern errcode g_tblOPfind_tbl_exprs();
 extern errcode recordOPget_3();
+extern errcode g_tblOPfind_tbl_anys();
 extern errcode g_tblOPfind_tbl_exprlist();
 extern errcode recordOPget_4();
 extern errcode sequenceOPfill();
 extern errcode g_tblOPfind_tbl_decl();
 extern errcode g_tblOPfind_tbl_type_();
+extern errcode arrayOPaddh();
+extern errcode oneofOPmake_3();
+extern errcode exprOPcreate();
+extern errcode oneofOPmake_13();
 extern errcode typespecOPget_abs();
 extern errcode intOPgt();
 extern errcode sequenceOPsize();
-extern errcode arrayOPaddh();
 extern errcode oneofOPmake_4();
 extern errcode parmd_dus();
 extern errcode g_tblOPfind_tbl_fieldspeclist();
@@ -55,7 +59,6 @@ extern errcode oneofOPis_7();
 extern errcode oneofOPvalue_7();
 extern errcode oneofOPmake_1();
 extern errcode exprOPget_typespec();
-extern errcode oneofOPmake_3();
 extern errcode oneofOPmake_5();
 extern errcode expr_print();
 extern errcode arrayOPlow();
@@ -534,7 +537,7 @@ g_tblOPfind_tbls(CLUREF bod, CLUREF pbl)
             {
             CLUREF T_3_1;
             T_3_1.num = di.vec->data[0];
-            err = g_tblOPfind_tbl_decllist(T_3_1, pbl);
+            err = g_tblOPfind_tbl_anys(T_3_1, pbl);
             if (err != ERR_ok)
                 goto ex_0;
             }
@@ -553,6 +556,15 @@ g_tblOPfind_tbls(CLUREF bod, CLUREF pbl)
             if (err != ERR_ok)
                 goto ex_0;
             }
+
+  LINE(71);
+            {
+            CLUREF T_3_1;
+            T_3_1.num = as.vec->data[0];
+            err = g_tblOPfind_tbl_anys(T_3_1, pbl);
+            if (err != ERR_ok)
+                goto ex_0;
+            }
             break;
         }
         case 17: /* sugarassn */ {
@@ -560,7 +572,7 @@ g_tblOPfind_tbls(CLUREF bod, CLUREF pbl)
             T_2_4.num = T_2_1.cell->value;
             as.num = T_2_4.num;
 
-  LINE(72);
+  LINE(73);
             {
             CLUREF T_3_1;
             T_3_1.num = as.vec->data[0];
@@ -569,7 +581,7 @@ g_tblOPfind_tbls(CLUREF bod, CLUREF pbl)
                 goto ex_0;
             }
 
-  LINE(73);
+  LINE(74);
             {
             CLUREF T_3_1;
             T_3_1.num = as.vec->data[1];
@@ -584,7 +596,7 @@ g_tblOPfind_tbls(CLUREF bod, CLUREF pbl)
             T_2_5.num = T_2_1.cell->value;
             inv.num = T_2_5.num;
 
-  LINE(75);
+  LINE(76);
             {
             CLUREF T_3_1;
             T_3_1.num = inv.vec->data[0];
@@ -593,7 +605,7 @@ g_tblOPfind_tbls(CLUREF bod, CLUREF pbl)
                 goto ex_0;
             }
 
-  LINE(76);
+  LINE(77);
             {
             CLUREF T_3_1;
             T_3_1.num = inv.vec->data[1];
@@ -608,7 +620,7 @@ g_tblOPfind_tbls(CLUREF bod, CLUREF pbl)
             T_2_6.num = T_2_1.cell->value;
             w.num = T_2_6.num;
 
-  LINE(78);
+  LINE(79);
             {
             CLUREF T_3_1;
             T_3_1.num = w.vec->data[1];
@@ -617,7 +629,7 @@ g_tblOPfind_tbls(CLUREF bod, CLUREF pbl)
                 goto ex_0;
             }
 
-  LINE(79);
+  LINE(80);
             {
             CLUREF T_3_1;
             CLUREF T_3_2;
@@ -634,7 +646,7 @@ g_tblOPfind_tbls(CLUREF bod, CLUREF pbl)
             T_2_7.num = T_2_1.cell->value;
             f.num = T_2_7.num;
 
-  LINE(81);
+  LINE(82);
             { /* if */
             CLUREF T_3_1;
             err = dbg_infoOPactive(&T_3_1);
@@ -642,7 +654,7 @@ g_tblOPfind_tbls(CLUREF bod, CLUREF pbl)
                 goto ex_0;
             if (T_3_1.num == true) { /* if */
 
-  LINE(82);
+  LINE(83);
                 { /* qtagcase */
                 CLUREF T_4_1;
                 T_4_1.num = f.vec->data[3];
@@ -652,7 +664,7 @@ g_tblOPfind_tbls(CLUREF bod, CLUREF pbl)
                     T_4_2.num = T_4_1.cell->value;
                     dl.num = T_4_2.num;
 
-  LINE(84);
+  LINE(85);
                     {
                     err = g_tblOPfind_tbl_decllist(dl, pbl);
                     if (err != ERR_ok)
@@ -668,7 +680,7 @@ g_tblOPfind_tbls(CLUREF bod, CLUREF pbl)
             }
             } /* end if */
 
-  LINE(88);
+  LINE(89);
             {
             CLUREF T_3_1;
             CLUREF T_3_2;
@@ -679,7 +691,7 @@ g_tblOPfind_tbls(CLUREF bod, CLUREF pbl)
                 goto ex_0;
             }
 
-  LINE(89);
+  LINE(90);
             {
             CLUREF T_3_1;
             CLUREF T_3_2;
@@ -690,7 +702,16 @@ g_tblOPfind_tbls(CLUREF bod, CLUREF pbl)
                 goto ex_0;
             }
 
-  LINE(90);
+  LINE(91);
+            {
+            CLUREF T_3_1;
+            T_3_1.num = f.vec->data[0];
+            err = g_tblOPfind_tbl_anys(T_3_1, pbl);
+            if (err != ERR_ok)
+                goto ex_0;
+            }
+
+  LINE(92);
             {
             CLUREF T_3_1;
             CLUREF T_3_2;
@@ -707,7 +728,7 @@ g_tblOPfind_tbls(CLUREF bod, CLUREF pbl)
             T_2_8.num = T_2_1.cell->value;
             i.num = T_2_8.num;
 
-  LINE(92);
+  LINE(94);
             { /* for sequence$elements */
             CLUREF T_3_1;
             CLUREF T_3_2;
@@ -719,7 +740,7 @@ g_tblOPfind_tbls(CLUREF bod, CLUREF pbl)
             for (T_3_2.num = 1; T_3_2.num <= T_3_3.num; T_3_2.num++) {
                 arm.num = T_3_4.vec->data[T_3_2.num - 1];
 
-  LINE(93);
+  LINE(95);
                 {
                 CLUREF T_4_1;
                 T_4_1.num = arm.vec->data[2];
@@ -728,7 +749,7 @@ g_tblOPfind_tbls(CLUREF bod, CLUREF pbl)
                     goto ex_0;
                 }
 
-  LINE(94);
+  LINE(96);
                 {
                 CLUREF T_4_1;
                 CLUREF T_4_2;
@@ -743,7 +764,7 @@ g_tblOPfind_tbls(CLUREF bod, CLUREF pbl)
             end_inline_for_2:
             __CLU_END_LABEL;
 
-  LINE(96);
+  LINE(98);
             { /* qtagcase */
             CLUREF T_3_1;
             T_3_1.num = i.vec->data[1];
@@ -753,7 +774,7 @@ g_tblOPfind_tbls(CLUREF bod, CLUREF pbl)
                 T_3_2.num = T_3_1.cell->value;
                 b.num = T_3_2.num;
 
-  LINE(98);
+  LINE(100);
                 {
                 CLUREF T_4_1;
                 T_4_1.num = b.vec->data[1];
@@ -772,7 +793,7 @@ g_tblOPfind_tbls(CLUREF bod, CLUREF pbl)
             T_2_9.num = T_2_1.cell->value;
             t.num = T_2_9.num;
 
-  LINE(102);
+  LINE(104);
             {
             CLUREF T_3_1;
             T_3_1.num = t.vec->data[1];
@@ -781,7 +802,7 @@ g_tblOPfind_tbls(CLUREF bod, CLUREF pbl)
                 goto ex_0;
             }
 
-  LINE(103);
+  LINE(105);
             { /* for sequence$elements */
             CLUREF T_3_1;
             CLUREF T_3_2;
@@ -793,7 +814,7 @@ g_tblOPfind_tbls(CLUREF bod, CLUREF pbl)
             for (T_3_2.num = 1; T_3_2.num <= T_3_3.num; T_3_2.num++) {
                 arm.num = T_3_4.vec->data[T_3_2.num - 1];
 
-  LINE(104);
+  LINE(106);
                 {
                 CLUREF T_4_1;
                 CLUREF T_4_2;
@@ -808,7 +829,7 @@ g_tblOPfind_tbls(CLUREF bod, CLUREF pbl)
             end_inline_for_3:
             __CLU_END_LABEL;
 
-  LINE(106);
+  LINE(108);
             { /* qtagcase */
             CLUREF T_3_1;
             T_3_1.num = t.vec->data[2];
@@ -818,7 +839,7 @@ g_tblOPfind_tbls(CLUREF bod, CLUREF pbl)
                 T_3_2.num = T_3_1.cell->value;
                 b.num = T_3_2.num;
 
-  LINE(108);
+  LINE(110);
                 {
                 CLUREF T_4_1;
                 T_4_1.num = b.vec->data[1];
@@ -837,7 +858,7 @@ g_tblOPfind_tbls(CLUREF bod, CLUREF pbl)
             T_2_10.num = T_2_1.cell->value;
             el.num = T_2_10.num;
 
-  LINE(112);
+  LINE(114);
             {
             err = g_tblOPfind_tbl_exprlist(el, pbl);
             if (err != ERR_ok)
@@ -850,7 +871,7 @@ g_tblOPfind_tbls(CLUREF bod, CLUREF pbl)
             T_2_11.num = T_2_1.cell->value;
             el.num = T_2_11.num;
 
-  LINE(114);
+  LINE(116);
             {
             err = g_tblOPfind_tbl_exprlist(el, pbl);
             if (err != ERR_ok)
@@ -863,7 +884,7 @@ g_tblOPfind_tbls(CLUREF bod, CLUREF pbl)
             T_2_12.num = T_2_1.cell->value;
             c.num = T_2_12.num;
 
-  LINE(116);
+  LINE(118);
             {
             CLUREF T_3_1;
             T_3_1.num = c.vec->data[0];
@@ -878,7 +899,7 @@ g_tblOPfind_tbls(CLUREF bod, CLUREF pbl)
             T_2_13.num = T_2_1.cell->value;
             c.num = T_2_13.num;
 
-  LINE(118);
+  LINE(120);
             {
             CLUREF T_3_1;
             T_3_1.num = c.vec->data[0];
@@ -893,7 +914,7 @@ g_tblOPfind_tbls(CLUREF bod, CLUREF pbl)
             T_2_14.num = T_2_1.cell->value;
             b.num = T_2_14.num;
 
-  LINE(120);
+  LINE(122);
             {
             CLUREF T_3_1;
             T_3_1.num = b.vec->data[1];
@@ -908,7 +929,7 @@ g_tblOPfind_tbls(CLUREF bod, CLUREF pbl)
             T_2_15.num = T_2_1.cell->value;
             e.num = T_2_15.num;
 
-  LINE(122);
+  LINE(124);
             {
             CLUREF T_3_1;
             CLUREF T_3_2;
@@ -921,7 +942,7 @@ g_tblOPfind_tbls(CLUREF bod, CLUREF pbl)
                 goto ex_0;
             }
 
-  LINE(123);
+  LINE(125);
             { /* for sequence$elements */
             CLUREF T_3_1;
             CLUREF T_3_2;
@@ -933,7 +954,7 @@ g_tblOPfind_tbls(CLUREF bod, CLUREF pbl)
             for (T_3_2.num = 1; T_3_2.num <= T_3_3.num; T_3_2.num++) {
                 a.num = T_3_4.vec->data[T_3_2.num - 1];
 
-  LINE(124);
+  LINE(126);
                 {
                 CLUREF T_4_1;
                 CLUREF T_4_2;
@@ -948,7 +969,7 @@ g_tblOPfind_tbls(CLUREF bod, CLUREF pbl)
             end_inline_for_4:
             __CLU_END_LABEL;
 
-  LINE(127);
+  LINE(129);
             { /* qtagcase */
             CLUREF T_3_1;
             T_3_1.num = e.vec->data[1];
@@ -958,7 +979,7 @@ g_tblOPfind_tbls(CLUREF bod, CLUREF pbl)
                 T_3_2.num = T_3_1.cell->value;
                 a.num = T_3_2.num;
 
-  LINE(129);
+  LINE(131);
                 {
                 CLUREF T_4_1;
                 CLUREF T_4_2;
@@ -979,7 +1000,7 @@ g_tblOPfind_tbls(CLUREF bod, CLUREF pbl)
             T_2_16.num = T_2_1.cell->value;
             r.num = T_2_16.num;
 
-  LINE(133);
+  LINE(135);
             {
             CLUREF T_3_1;
             CLUREF T_3_2;
@@ -998,7 +1019,7 @@ g_tblOPfind_tbls(CLUREF bod, CLUREF pbl)
             T_2_17.num = T_2_1.cell->value;
             f.num = T_2_17.num;
 
-  LINE(135);
+  LINE(137);
             {
             CLUREF T_3_1;
             T_3_1.num = f.vec->data[0];
@@ -1013,7 +1034,7 @@ g_tblOPfind_tbls(CLUREF bod, CLUREF pbl)
             T_2_18.num = T_2_1.cell->value;
             d.num = T_2_18.num;
 
-  LINE(137);
+  LINE(139);
             { /* if */
             CLUREF T_3_1;
             err = dbg_infoOPactive(&T_3_1);
@@ -1021,7 +1042,7 @@ g_tblOPfind_tbls(CLUREF bod, CLUREF pbl)
                 goto ex_0;
             if (T_3_1.num == true) { /* if */
 
-  LINE(138);
+  LINE(140);
                 {
                 err = g_tblOPfind_tbl_decl(d, pbl);
                 if (err != ERR_ok)
@@ -1051,6 +1072,100 @@ g_tblOPfind_tbls(CLUREF bod, CLUREF pbl)
 /**** END PROCEDURE find_tbls ****/
 
 
+/**** BEGIN PROCEDURE find_tbl_anys ****/
+
+
+errcode
+g_tblOPfind_tbl_anys(CLUREF dl, CLUREF pbl)
+{
+    errcode err;
+    CLUREF d;
+    CLUREF i;
+    if (g_tbl_own_init == 0) {
+        err = g_tbl_own_init_proc();
+        if (err != ERR_ok)
+            goto ex_0;
+    }
+    enter_proc(150);
+
+  LINE(151);
+    { /* for sequence$elements */
+    CLUREF T_1_1;
+    CLUREF T_1_2;
+    CLUREF T_1_3;
+    T_1_2.num = dl.vec->size;
+    T_1_3 = dl;
+    for (T_1_1.num = 1; T_1_1.num <= T_1_2.num; T_1_1.num++) {
+        d.num = T_1_3.vec->data[T_1_1.num - 1];
+
+  LINE(152);
+        {
+        CLUREF T_2_1;
+        T_2_1.num = d.vec->data[1];
+        err = g_tblOPfind_tbl_type_(T_2_1, pbl);
+        if (err != ERR_ok)
+            goto ex_0;
+        }
+
+  LINE(153);
+        { /* for sequence$elements */
+        CLUREF T_2_1;
+        CLUREF T_2_2;
+        CLUREF T_2_3;
+        CLUREF T_2_4;
+        T_2_1.num = d.vec->data[0];
+        T_2_3.num = T_2_1.vec->size;
+        T_2_4 = T_2_1;
+        for (T_2_2.num = 1; T_2_2.num <= T_2_3.num; T_2_2.num++) {
+            i.num = T_2_4.vec->data[T_2_2.num - 1];
+
+  LINE(154);
+            {
+            CLUREF T_3_1;
+            CLUREF T_3_2;
+            CLUREF T_3_3;
+            CLUREF T_3_4;
+            CellAlloc(13, i.num, T_3_1);
+            T_3_2.num = d.vec->data[1];
+            err = exprOPcreate(T_3_1, T_3_2, &T_3_3);
+            if (err != ERR_ok)
+                goto ex_0;
+            CellAlloc(3, T_3_3.num, T_3_4);
+            {
+            if ((pbl.array->int_low + pbl.array->ext_size + 1) < pbl.array->int_size) {
+                pbl.array->store->data[pbl.array->int_low + pbl.array->ext_size] = T_3_4.num;
+                pbl.array->ext_size++;
+                pbl.array->ext_high++;
+            }
+            else {
+                err = arrayOPaddh(pbl, T_3_4);
+                if (err != ERR_ok)
+                    goto ex_0;
+            }
+            }
+            }
+        }
+        }
+        end_inline_for_2:
+        __CLU_END_LABEL;
+    }
+    }
+    end_inline_for_1:
+    __CLU_END_LABEL;
+
+    goto end_0;
+  ex_0:
+    __CLU_EX_HANDLER;
+    if (err != ERR_failure)
+        elist[0] = _pclu_erstr(err);
+    signal(ERR_failure);
+  end_0:
+    signal(ERR_ok);
+}
+
+/**** END PROCEDURE find_tbl_anys ****/
+
+
 /**** BEGIN PROCEDURE find_tbl_decllist ****/
 
 
@@ -1064,9 +1179,9 @@ g_tblOPfind_tbl_decllist(CLUREF dl, CLUREF pbl)
         if (err != ERR_ok)
             goto ex_0;
     }
-    enter_proc(145);
+    enter_proc(160);
 
-  LINE(146);
+  LINE(161);
     { /* for sequence$elements */
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -1076,7 +1191,7 @@ g_tblOPfind_tbl_decllist(CLUREF dl, CLUREF pbl)
     for (T_1_1.num = 1; T_1_1.num <= T_1_2.num; T_1_1.num++) {
         each_d.num = T_1_3.vec->data[T_1_1.num - 1];
 
-  LINE(147);
+  LINE(162);
         {
         err = g_tblOPfind_tbl_decl(each_d, pbl);
         if (err != ERR_ok)
@@ -1112,9 +1227,9 @@ g_tblOPfind_tbl_decl(CLUREF d, CLUREF pbl)
         if (err != ERR_ok)
             goto ex_0;
     }
-    enter_proc(151);
+    enter_proc(166);
 
-  LINE(152);
+  LINE(167);
     {
     CLUREF T_1_1;
     T_1_1.num = d.vec->data[1];
@@ -1149,9 +1264,9 @@ g_tblOPfind_tbl_typelist(CLUREF tys, CLUREF pbl)
         if (err != ERR_ok)
             goto ex_0;
     }
-    enter_proc(155);
+    enter_proc(170);
 
-  LINE(156);
+  LINE(171);
     { /* for sequence$elements */
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -1161,7 +1276,7 @@ g_tblOPfind_tbl_typelist(CLUREF tys, CLUREF pbl)
     for (T_1_1.num = 1; T_1_1.num <= T_1_2.num; T_1_1.num++) {
         ty.num = T_1_3.vec->data[T_1_1.num - 1];
 
-  LINE(157);
+  LINE(172);
         {
         err = g_tblOPfind_tbl_type_(ty, pbl);
         if (err != ERR_ok)
@@ -1205,9 +1320,9 @@ g_tblOPfind_tbl_type_(CLUREF type_, CLUREF pbl)
         }
         g_tblOPfind_tbl_type__own_init = 1;
     }
-    enter_proc(161);
+    enter_proc(176);
 
-  LINE(162);
+  LINE(177);
     { /* qtagcase */
     CLUREF T_1_1;
     err = typespecOPget_abs(type_, &T_1_1);
@@ -1219,7 +1334,7 @@ g_tblOPfind_tbl_type_(CLUREF type_, CLUREF pbl)
         T_1_2.num = T_1_1.cell->value;
         ct.num = T_1_2.num;
 
-  LINE(164);
+  LINE(179);
         {
         CLUREF T_2_1;
         T_2_1.num = ct.vec->data[1];
@@ -1228,7 +1343,7 @@ g_tblOPfind_tbl_type_(CLUREF type_, CLUREF pbl)
             goto ex_0;
         }
 
-  LINE(165);
+  LINE(180);
         { /* if */
         CLUREF T_2_1;
         CLUREF T_2_2;
@@ -1238,7 +1353,7 @@ g_tblOPfind_tbl_type_(CLUREF type_, CLUREF pbl)
         T_2_3.num = (T_2_2.num > 0);
         if (T_2_3.num == true) { /* if */
 
-  LINE(167);
+  LINE(182);
             {
             CLUREF T_3_1;
             CellAlloc(4, ct.num, T_3_1);
@@ -1258,7 +1373,7 @@ g_tblOPfind_tbl_type_(CLUREF type_, CLUREF pbl)
         }
         else { /* else */
 
-  LINE(170);
+  LINE(185);
             { /* if */
             CLUREF T_3_1;
             CLUREF T_3_2;
@@ -1268,7 +1383,7 @@ g_tblOPfind_tbl_type_(CLUREF type_, CLUREF pbl)
                 goto ex_0;
             if (T_3_2.num == true) { /* if */
 
-  LINE(173);
+  LINE(188);
                 {
                 CLUREF T_4_1;
                 CellAlloc(4, ct.num, T_4_1);
@@ -1295,7 +1410,7 @@ g_tblOPfind_tbl_type_(CLUREF type_, CLUREF pbl)
         T_1_3.num = T_1_1.cell->value;
         xt.num = T_1_3.num;
 
-  LINE(176);
+  LINE(191);
         {
         CLUREF T_2_1;
         T_2_1.num = xt.vec->data[1];
@@ -1304,7 +1419,7 @@ g_tblOPfind_tbl_type_(CLUREF type_, CLUREF pbl)
             goto ex_0;
         }
 
-  LINE(177);
+  LINE(192);
         {
         CLUREF T_2_1;
         CLUREF T_2_2;
@@ -1352,7 +1467,7 @@ g_tblOPfind_tbl_type_(CLUREF type_, CLUREF pbl)
         T_1_6.num = T_1_1.cell->value;
         ct.num = T_1_6.num;
 
-  LINE(201);
+  LINE(216);
         {
         CLUREF T_2_1;
         T_2_1.num = ct.vec->data[1];
@@ -1361,7 +1476,7 @@ g_tblOPfind_tbl_type_(CLUREF type_, CLUREF pbl)
             goto ex_0;
         }
 
-  LINE(203);
+  LINE(218);
         {
         CLUREF T_2_1;
         CellAlloc(4, ct.num, T_2_1);
@@ -1388,7 +1503,7 @@ g_tblOPfind_tbl_type_(CLUREF type_, CLUREF pbl)
     }
     default: {
 
-  LINE(217);
+  LINE(232);
         {
         CLUREF T_2_1;
         T_2_1.num = 700;
@@ -1397,7 +1512,7 @@ g_tblOPfind_tbl_type_(CLUREF type_, CLUREF pbl)
             goto ex_0;
         }
 
-  LINE(218);
+  LINE(233);
         {
         err = typespec_print(type_);
         if (err != ERR_ok)
@@ -1434,9 +1549,9 @@ g_tblOPfind_tbl_exprlist(CLUREF el, CLUREF pbl)
         if (err != ERR_ok)
             goto ex_0;
     }
-    enter_proc(224);
+    enter_proc(239);
 
-  LINE(225);
+  LINE(240);
     { /* for sequence$elements */
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -1446,7 +1561,7 @@ g_tblOPfind_tbl_exprlist(CLUREF el, CLUREF pbl)
     for (T_1_1.num = 1; T_1_1.num <= T_1_2.num; T_1_1.num++) {
         each_e.num = T_1_3.vec->data[T_1_1.num - 1];
 
-  LINE(226);
+  LINE(241);
         {
         err = g_tblOPfind_tbl_exprs(each_e, pbl);
         if (err != ERR_ok)
@@ -1483,9 +1598,9 @@ g_tblOPfind_tbl_fieldspeclist(CLUREF fl, CLUREF pbl)
         if (err != ERR_ok)
             goto ex_0;
     }
-    enter_proc(232);
+    enter_proc(247);
 
-  LINE(233);
+  LINE(248);
     { /* for sequence$elements */
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -1495,7 +1610,7 @@ g_tblOPfind_tbl_fieldspeclist(CLUREF fl, CLUREF pbl)
     for (T_1_1.num = 1; T_1_1.num <= T_1_2.num; T_1_1.num++) {
         each_f.num = T_1_3.vec->data[T_1_1.num - 1];
 
-  LINE(234);
+  LINE(249);
         {
         err = g_tblOPfind_tbl_field(each_f, pbl);
         if (err != ERR_ok)
@@ -1547,9 +1662,9 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
         }
         g_tblOPfind_tbl_exprs_own_init = 1;
     }
-    enter_proc(241);
+    enter_proc(256);
 
-  LINE(246);
+  LINE(261);
     { /* qtagcase */
     CLUREF T_1_1;
     err = exprOPget_abs(exp, &T_1_1);
@@ -1561,7 +1676,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
         T_1_2.num = T_1_1.cell->value;
         ct.num = T_1_2.num;
 
-  LINE(248);
+  LINE(263);
         { /* if */
         CLUREF T_2_1;
         CLUREF T_2_2;
@@ -1571,7 +1686,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
         T_2_2.num = !T_2_1.num;
         if (T_2_2.num == true) { /* if */
 
-  LINE(249);
+  LINE(264);
             {
             CLUREF T_3_1;
             T_3_1.num = ct.vec->data[1];
@@ -1580,7 +1695,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
                 goto ex_0;
             }
 
-  LINE(250);
+  LINE(265);
             { /* if */
             CLUREF T_3_1;
             CLUREF T_3_2;
@@ -1590,7 +1705,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
             T_3_3.num = (T_3_2.num > 0);
             if (T_3_3.num == true) { /* if */
 
-  LINE(253);
+  LINE(268);
                 {
                 CLUREF T_4_1;
                 CellAlloc(4, ct.num, T_4_1);
@@ -1610,7 +1725,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
             }
             else { /* else */
 
-  LINE(256);
+  LINE(271);
                 { /* if */
                 CLUREF T_4_1;
                 CLUREF T_4_2;
@@ -1620,7 +1735,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
                     goto ex_0;
                 if (T_4_2.num == true) { /* if */
 
-  LINE(259);
+  LINE(274);
                     {
                     CLUREF T_5_1;
                     CellAlloc(4, ct.num, T_5_1);
@@ -1649,7 +1764,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
         T_1_3.num = T_1_1.cell->value;
         cop.num = T_1_3.num;
 
-  LINE(263);
+  LINE(278);
         { /* qtagcase */
         CLUREF T_2_1;
         CLUREF T_2_2;
@@ -1663,7 +1778,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
             T_2_3.num = T_2_2.cell->value;
             sel.num = T_2_3.num;
 
-  LINE(265);
+  LINE(280);
             { /* if */
             CLUREF T_3_1;
             CLUREF T_3_2;
@@ -1684,7 +1799,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
             }
             if (T_3_1.num == true) { /* if */
 
-  LINE(266);
+  LINE(281);
                 {
                 CLUREF T_4_1;
                 T_4_1.num = sel.vec->data[1];
@@ -1693,7 +1808,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
                     goto ex_0;
                 }
 
-  LINE(268);
+  LINE(283);
                 {
                 CLUREF T_4_1;
                 CLUREF T_4_2;
@@ -1731,7 +1846,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
             T_2_4.num = T_2_2.cell->value;
             a.num = T_2_4.num;
 
-  LINE(273);
+  LINE(288);
             { /* if */
             CLUREF T_3_1;
             CLUREF T_3_2;
@@ -1741,7 +1856,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
                 goto ex_0;
             if (T_3_2.num == true) { /* if */
 
-  LINE(274);
+  LINE(289);
                 {
                 CLUREF T_4_1;
                 T_4_1.num = cop.vec->data[1];
@@ -1750,7 +1865,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
                     goto ex_0;
                 }
 
-  LINE(276);
+  LINE(291);
                 {
                 CLUREF T_4_1;
                 CellAlloc(6, cop.num, T_4_1);
@@ -1777,7 +1892,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
             T_2_5.num = T_2_2.cell->value;
             ct.num = T_2_5.num;
 
-  LINE(278);
+  LINE(293);
             { /* if */
             CLUREF T_3_1;
             CLUREF T_3_2;
@@ -1807,7 +1922,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
             }
             if (T_3_1.num == true) { /* if */
 
-  LINE(281);
+  LINE(296);
                 {
                 CLUREF T_4_1;
                 T_4_1.num = cop.vec->data[1];
@@ -1816,7 +1931,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
                     goto ex_0;
                 }
 
-  LINE(282);
+  LINE(297);
                 {
                 CLUREF T_4_1;
                 T_4_1.num = ct.vec->data[1];
@@ -1825,7 +1940,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
                     goto ex_0;
                 }
 
-  LINE(284);
+  LINE(299);
                 {
                 CLUREF T_4_1;
                 CellAlloc(4, ct.num, T_4_1);
@@ -1843,7 +1958,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
                 }
                 }
 
-  LINE(285);
+  LINE(300);
                 {
                 CLUREF T_4_1;
                 CellAlloc(6, cop.num, T_4_1);
@@ -1876,7 +1991,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
         T_1_4.num = T_1_1.cell->value;
         s.num = T_1_4.num;
 
-  LINE(293);
+  LINE(308);
         { /* if */
         CLUREF T_2_1;
         CLUREF T_2_2;
@@ -1888,7 +2003,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
         if (T_2_2.cell->tag == 7) T_2_3.num = true; else T_2_3.num = false;
         if (T_2_3.num == true) { /* if */
 
-  LINE(294);
+  LINE(309);
             { /* if */
             CLUREF T_3_1;
             err = dbg_infoOPactive(&T_3_1);
@@ -1896,7 +2011,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
                 goto ex_0;
             if (T_3_1.num == true) { /* if */
 
-  LINE(295);
+  LINE(310);
                 {
                 CLUREF T_4_1;
                 T_4_1.num = s.vec->data[1];
@@ -1907,7 +2022,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
             }
             } /* end if */
 
-  LINE(296);
+  LINE(311);
             {
             CLUREF T_3_1;
             CLUREF T_3_2;
@@ -1924,7 +2039,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
             sel.num = T_3_3.num;
             }
 
-  LINE(297);
+  LINE(312);
             { /* for sequence$elements */
             CLUREF T_3_1;
             CLUREF T_3_2;
@@ -1936,7 +2051,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
             for (T_3_2.num = 1; T_3_2.num <= T_3_3.num; T_3_2.num++) {
                 this_field.num = T_3_4.vec->data[T_3_2.num - 1];
 
-  LINE(298);
+  LINE(313);
                 {
                 CLUREF T_4_1;
                 T_4_1.num = this_field.vec->data[2];
@@ -1949,7 +2064,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
             end_inline_for_1:
             __CLU_END_LABEL;
 
-  LINE(303);
+  LINE(318);
             { /* if */
             CLUREF T_3_1;
             err = dbg_infoOPactive(&T_3_1);
@@ -1957,7 +2072,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
                 goto ex_0;
             if (T_3_1.num == true) { /* if */
 
-  LINE(304);
+  LINE(319);
                 {
                 CLUREF T_4_1;
                 CLUREF T_4_2;
@@ -2003,7 +2118,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
         }
         else { /* else */
 
-  LINE(308);
+  LINE(323);
             {
             CLUREF T_3_1;
             T_3_1.num = 701;
@@ -2012,7 +2127,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
                 goto ex_0;
             }
 
-  LINE(309);
+  LINE(324);
             {
             CLUREF T_3_1;
             T_3_1.num = s.vec->data[1];
@@ -2028,7 +2143,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
         T_1_5.num = T_1_1.cell->value;
         a.num = T_1_5.num;
 
-  LINE(312);
+  LINE(327);
         { /* if */
         CLUREF T_2_1;
         err = dbg_infoOPactive(&T_2_1);
@@ -2036,7 +2151,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
             goto ex_0;
         if (T_2_1.num == true) { /* if */
 
-  LINE(313);
+  LINE(328);
             {
             CLUREF T_3_1;
             T_3_1.num = a.vec->data[2];
@@ -2047,7 +2162,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
         }
         } /* end if */
 
-  LINE(314);
+  LINE(329);
         {
         CLUREF T_2_1;
         T_2_1.num = a.vec->data[0];
@@ -2056,7 +2171,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
             goto ex_0;
         }
 
-  LINE(315);
+  LINE(330);
         { /* if */
         CLUREF T_2_1;
         err = dbg_infoOPactive(&T_2_1);
@@ -2064,7 +2179,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
             goto ex_0;
         if (T_2_1.num == true) { /* if */
 
-  LINE(316);
+  LINE(331);
             {
             CLUREF T_3_1;
             CellAlloc(1, a.num, T_3_1);
@@ -2090,7 +2205,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
         T_1_6.num = T_1_1.cell->value;
         c.num = T_1_6.num;
 
-  LINE(318);
+  LINE(333);
         {
         CLUREF T_2_1;
         T_2_1.num = c.vec->data[0];
@@ -2099,7 +2214,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
             goto ex_0;
         }
 
-  LINE(319);
+  LINE(334);
         {
         CLUREF T_2_1;
         T_2_1.num = c.vec->data[1];
@@ -2114,7 +2229,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
         T_1_7.num = T_1_1.cell->value;
         c.num = T_1_7.num;
 
-  LINE(321);
+  LINE(336);
         {
         CLUREF T_2_1;
         T_2_1.num = c.vec->data[0];
@@ -2123,7 +2238,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
             goto ex_0;
         }
 
-  LINE(322);
+  LINE(337);
         {
         CLUREF T_2_1;
         T_2_1.num = c.vec->data[1];
@@ -2138,7 +2253,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
         T_1_8.num = T_1_1.cell->value;
         inv.num = T_1_8.num;
 
-  LINE(324);
+  LINE(339);
         {
         CLUREF T_2_1;
         T_2_1.num = inv.vec->data[0];
@@ -2147,7 +2262,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
             goto ex_0;
         }
 
-  LINE(325);
+  LINE(340);
         {
         CLUREF T_2_1;
         T_2_1.num = inv.vec->data[1];
@@ -2162,7 +2277,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
         T_1_9.num = T_1_1.cell->value;
         e.num = T_1_9.num;
 
-  LINE(327);
+  LINE(342);
         {
         err = g_tblOPfind_tbl_exprs(e, pbl);
         if (err != ERR_ok)
@@ -2175,7 +2290,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
         T_1_10.num = T_1_1.cell->value;
         e.num = T_1_10.num;
 
-  LINE(329);
+  LINE(344);
         {
         err = g_tblOPfind_tbl_exprs(e, pbl);
         if (err != ERR_ok)
@@ -2188,7 +2303,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
         T_1_11.num = T_1_1.cell->value;
         t.num = T_1_11.num;
 
-  LINE(331);
+  LINE(346);
         { /* qtagcase */
         CLUREF T_2_1;
         err = typespecOPget_abs(t, &T_2_1);
@@ -2200,7 +2315,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
             T_2_2.num = T_2_1.cell->value;
             sel.num = T_2_2.num;
 
-  LINE(333);
+  LINE(348);
             {
             CLUREF T_3_1;
             T_3_1.num = sel.vec->data[1];
@@ -2209,7 +2324,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
                 goto ex_0;
             }
 
-  LINE(335);
+  LINE(350);
             {
             CLUREF T_3_1;
             CLUREF T_3_2;
@@ -2245,7 +2360,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
             T_2_3.num = T_2_1.cell->value;
             a.num = T_2_3.num;
 
-  LINE(339);
+  LINE(354);
             { /* if */
             CLUREF T_3_1;
             CLUREF T_3_2;
@@ -2264,7 +2379,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
             T_2_4.num = T_2_1.cell->value;
             ct.num = T_2_4.num;
 
-  LINE(347);
+  LINE(362);
             { /* if */
             CLUREF T_3_1;
             CLUREF T_3_2;
@@ -2283,7 +2398,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
             }
             if (T_3_1.num == true) { /* if */
 
-  LINE(348);
+  LINE(363);
                 {
                 CLUREF T_4_1;
                 T_4_1.num = ct.vec->data[1];
@@ -2292,7 +2407,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
                     goto ex_0;
                 }
 
-  LINE(351);
+  LINE(366);
                 {
                 CLUREF T_4_1;
                 CellAlloc(4, ct.num, T_4_1);
@@ -2321,7 +2436,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
         }
         default: {
 
-  LINE(356);
+  LINE(371);
             {
             CLUREF T_3_1;
             T_3_1.num = 703;
@@ -2330,7 +2445,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
                 goto ex_0;
             }
 
-  LINE(357);
+  LINE(372);
             {
             err = typespec_print(t);
             if (err != ERR_ok)
@@ -2347,14 +2462,14 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
         T_1_12.num = T_1_1.cell->value;
         ex.num = T_1_12.num;
 
-  LINE(360);
+  LINE(375);
         {
         err = g_tblOPfind_tbl_exprs(ex, pbl);
         if (err != ERR_ok)
             goto ex_0;
         }
 
-  LINE(361);
+  LINE(376);
         {
         CLUREF T_2_1;
         err = exprOPget_typespec(ex, &T_2_1);
@@ -2365,7 +2480,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
             goto ex_0;
         }
 
-  LINE(362);
+  LINE(377);
         {
         CLUREF T_2_1;
         CellAlloc(3, ex.num, T_2_1);
@@ -2389,14 +2504,14 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
         T_1_13.num = T_1_1.cell->value;
         ty.num = T_1_13.num;
 
-  LINE(364);
+  LINE(379);
         {
         err = g_tblOPfind_tbl_type_(ty, pbl);
         if (err != ERR_ok)
             goto ex_0;
         }
 
-  LINE(367);
+  LINE(382);
         {
         CLUREF T_2_1;
         CellAlloc(5, ty.num, T_2_1);
@@ -2420,7 +2535,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
         T_1_14.num = T_1_1.cell->value;
         ex.num = T_1_14.num;
 
-  LINE(369);
+  LINE(384);
         {
         CLUREF T_2_1;
         T_2_1.num = 705;
@@ -2429,7 +2544,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
             goto ex_0;
         }
 
-  LINE(370);
+  LINE(385);
         {
         err = expr_print(exp, CLU_9);
         if (err != ERR_ok)
@@ -2439,7 +2554,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
     }
     case 13: /* idn */ {
 
-  LINE(372);
+  LINE(387);
         { /* if */
         CLUREF T_2_1;
         err = dbg_infoOPactive(&T_2_1);
@@ -2447,7 +2562,7 @@ g_tblOPfind_tbl_exprs(CLUREF exp, CLUREF pbl)
             goto ex_0;
         if (T_2_1.num == true) { /* if */
 
-  LINE(373);
+  LINE(388);
             {
             CLUREF T_3_1;
             err = exprOPget_typespec(exp, &T_3_1);
@@ -2492,9 +2607,9 @@ g_tblOPfind_tbl_field(CLUREF f, CLUREF pbl)
         if (err != ERR_ok)
             goto ex_0;
     }
-    enter_proc(382);
+    enter_proc(397);
 
-  LINE(383);
+  LINE(398);
     { /* qtagcase */
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -2509,7 +2624,7 @@ g_tblOPfind_tbl_field(CLUREF f, CLUREF pbl)
         T_1_3.num = T_1_2.cell->value;
         ct.num = T_1_3.num;
 
-  LINE(385);
+  LINE(400);
         {
         CLUREF T_2_1;
         T_2_1.num = ct.vec->data[1];
@@ -2518,7 +2633,7 @@ g_tblOPfind_tbl_field(CLUREF f, CLUREF pbl)
             goto ex_0;
         }
 
-  LINE(386);
+  LINE(401);
         { /* if */
         CLUREF T_2_1;
         CLUREF T_2_2;
@@ -2528,7 +2643,7 @@ g_tblOPfind_tbl_field(CLUREF f, CLUREF pbl)
         T_2_3.num = (T_2_2.num > 0);
         if (T_2_3.num == true) { /* if */
 
-  LINE(390);
+  LINE(405);
             {
             CLUREF T_3_1;
             CellAlloc(4, ct.num, T_3_1);
@@ -2548,7 +2663,7 @@ g_tblOPfind_tbl_field(CLUREF f, CLUREF pbl)
         }
         else { /* else */
 
-  LINE(392);
+  LINE(407);
             { /* if */
             CLUREF T_3_1;
             CLUREF T_3_2;
@@ -2567,7 +2682,7 @@ g_tblOPfind_tbl_field(CLUREF f, CLUREF pbl)
             }
             if (T_3_1.num == true) { /* if */
 
-  LINE(396);
+  LINE(411);
                 {
                 CLUREF T_4_1;
                 CellAlloc(4, ct.num, T_4_1);
@@ -2594,7 +2709,7 @@ g_tblOPfind_tbl_field(CLUREF f, CLUREF pbl)
         T_1_4.num = T_1_2.cell->value;
         sel.num = T_1_4.num;
 
-  LINE(401);
+  LINE(416);
         {
         CLUREF T_2_1;
         T_2_1.num = sel.vec->data[1];
@@ -2603,7 +2718,7 @@ g_tblOPfind_tbl_field(CLUREF f, CLUREF pbl)
             goto ex_0;
         }
 
-  LINE(403);
+  LINE(418);
         {
         CLUREF T_2_1;
         CLUREF T_2_2;
@@ -2702,23 +2817,23 @@ g_tblOPtbl_uniq(CLUREF pbl, CLUREF *ret_1)
         }
         g_tblOPtbl_uniq_own_init = 1;
     }
-    enter_proc(412);
+    enter_proc(427);
 
-  LINE(413);
+  LINE(428);
     {
     CLUREF T_1_1;
     T_1_1.num = pbl.array->ext_low;
     low.num = T_1_1.num;
     }
 
-  LINE(414);
+  LINE(429);
     {
     CLUREF T_1_1;
     T_1_1.num = pbl.array->ext_size;
     size.num = T_1_1.num;
     }
 
-  LINE(415);
+  LINE(430);
     { /* if */
     CLUREF T_1_1;
     T_1_1.num = (size.num <= 1);
@@ -2732,7 +2847,7 @@ g_tblOPtbl_uniq(CLUREF pbl, CLUREF *ret_1)
     }
     } /* end if */
 
-  LINE(416);
+  LINE(431);
     {
     CLUREF T_1_1;
     err = arrayOPnew(&T_1_1);
@@ -2741,7 +2856,7 @@ g_tblOPtbl_uniq(CLUREF pbl, CLUREF *ret_1)
     newpbl.num = T_1_1.num;
     }
 
-  LINE(417);
+  LINE(432);
     {
     CLUREF T_1_1;
     if (low.num < pbl.array->ext_low || low.num > pbl.array->ext_high) {
@@ -2763,7 +2878,7 @@ g_tblOPtbl_uniq(CLUREF pbl, CLUREF *ret_1)
     }
     }
 
-  LINE(420);
+  LINE(435);
     { /* for int$from_to */
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -2777,7 +2892,7 @@ g_tblOPtbl_uniq(CLUREF pbl, CLUREF *ret_1)
     ) {
         index.num = T_1_2.num;
 
-  LINE(422);
+  LINE(437);
         {
         CLUREF T_2_1;
         if (index.num < pbl.array->ext_low || index.num > pbl.array->ext_high) {
@@ -2788,12 +2903,12 @@ g_tblOPtbl_uniq(CLUREF pbl, CLUREF *ret_1)
         possible_pb.num = T_2_1.num;
         }
 
-  LINE(428);
+  LINE(443);
         { /* qtagcase */
         switch (possible_pb.cell->tag) {
         case 7: /* selinfo */ {
 
-  LINE(430);
+  LINE(445);
             {
             CLUREF T_3_1;
             CLUREF T_3_2;
@@ -2806,7 +2921,7 @@ g_tblOPtbl_uniq(CLUREF pbl, CLUREF *ret_1)
             possible_fl.num = T_3_2.num;
             }
 
-  LINE(431);
+  LINE(446);
             {
             CLUREF T_3_1;
             CLUREF T_3_2;
@@ -2822,7 +2937,7 @@ g_tblOPtbl_uniq(CLUREF pbl, CLUREF *ret_1)
         }
         case 3: /* any_ */ {
 
-  LINE(433);
+  LINE(448);
             {
             CLUREF T_3_1;
             CLUREF T_3_2;
@@ -2840,7 +2955,7 @@ g_tblOPtbl_uniq(CLUREF pbl, CLUREF *ret_1)
         }
         case 5: /* force_ */ {
 
-  LINE(435);
+  LINE(450);
             {
             CLUREF T_3_1;
             if (possible_pb.cell->tag != 5) {
@@ -2854,7 +2969,7 @@ g_tblOPtbl_uniq(CLUREF pbl, CLUREF *ret_1)
         }
         default: {
 
-  LINE(437);
+  LINE(452);
             {
             CLUREF T_3_1;
             err = pb_formals(possible_pb, &T_3_1);
@@ -2863,7 +2978,7 @@ g_tblOPtbl_uniq(CLUREF pbl, CLUREF *ret_1)
             possible_formals.num = T_3_1.num;
             }
 
-  LINE(438);
+  LINE(453);
             {
             CLUREF T_3_1;
             err = pb_actuals(possible_pb, &T_3_1);
@@ -2876,7 +2991,7 @@ g_tblOPtbl_uniq(CLUREF pbl, CLUREF *ret_1)
         }
         } /* end qtagcase */
 
-  LINE(440);
+  LINE(455);
         { /* for array$elements */
         CLUREF T_3_1;
         CLUREF T_3_2;
@@ -2891,7 +3006,7 @@ g_tblOPtbl_uniq(CLUREF pbl, CLUREF *ret_1)
             }
             each_pb.num = T_3_3.array->store->data[T_3_1.num - T_3_3.array->ext_low + T_3_3.array->int_low];
 
-  LINE(441);
+  LINE(456);
             { /* qtagcase */
             switch (each_pb.cell->tag) {
             case 6: /* op */ /* FALLTHROUGH */
@@ -2900,7 +3015,7 @@ g_tblOPtbl_uniq(CLUREF pbl, CLUREF *ret_1)
             case 2: /* ainfo */ /* FALLTHROUGH */
             case 8: /* tinfo */ {
 
-  LINE(443);
+  LINE(458);
                 { /* if */
                 CLUREF T_5_1;
                 if (possible_pb.cell->tag == 7) T_5_1.num = true; else T_5_1.num = false;
@@ -2909,7 +3024,7 @@ g_tblOPtbl_uniq(CLUREF pbl, CLUREF *ret_1)
                 }
                 } /* end if */
 
-  LINE(444);
+  LINE(459);
                 { /* if */
                 CLUREF T_5_1;
                 if (possible_pb.cell->tag == 3) T_5_1.num = true; else T_5_1.num = false;
@@ -2918,7 +3033,7 @@ g_tblOPtbl_uniq(CLUREF pbl, CLUREF *ret_1)
                 }
                 } /* end if */
 
-  LINE(445);
+  LINE(460);
                 { /* if */
                 CLUREF T_5_1;
                 if (possible_pb.cell->tag == 5) T_5_1.num = true; else T_5_1.num = false;
@@ -2927,7 +3042,7 @@ g_tblOPtbl_uniq(CLUREF pbl, CLUREF *ret_1)
                 }
                 } /* end if */
 
-  LINE(446);
+  LINE(461);
                 {
                 CLUREF T_5_1;
                 err = pb_formals(each_pb, &T_5_1);
@@ -2936,7 +3051,7 @@ g_tblOPtbl_uniq(CLUREF pbl, CLUREF *ret_1)
                 formals.num = T_5_1.num;
                 }
 
-  LINE(447);
+  LINE(462);
                 {
                 CLUREF T_5_1;
                 err = pb_actuals(each_pb, &T_5_1);
@@ -2945,7 +3060,7 @@ g_tblOPtbl_uniq(CLUREF pbl, CLUREF *ret_1)
                 actuals.num = T_5_1.num;
                 }
 
-  LINE(448);
+  LINE(463);
                 { /* if */
                 CLUREF T_5_1;
                 CLUREF T_5_2;
@@ -2968,7 +3083,7 @@ g_tblOPtbl_uniq(CLUREF pbl, CLUREF *ret_1)
                 }
                 if (T_5_1.num == true) { /* if */
 
-  LINE(450);
+  LINE(465);
                     { /* exit */
                         err = ERR_cont;
                         goto ex_1;
@@ -2982,7 +3097,7 @@ g_tblOPtbl_uniq(CLUREF pbl, CLUREF *ret_1)
                 T_4_1.num = each_pb.cell->value;
                 s.num = T_4_1.num;
 
-  LINE(452);
+  LINE(467);
                 { /* if */
                 CLUREF T_5_1;
                 CLUREF T_5_2;
@@ -2993,7 +3108,7 @@ g_tblOPtbl_uniq(CLUREF pbl, CLUREF *ret_1)
                 }
                 } /* end if */
 
-  LINE(453);
+  LINE(468);
                 { /* if */
                 CLUREF T_5_1;
                 CLUREF T_5_2;
@@ -3007,14 +3122,14 @@ g_tblOPtbl_uniq(CLUREF pbl, CLUREF *ret_1)
                 }
                 } /* end if */
 
-  LINE(454);
+  LINE(469);
                 {
                 CLUREF T_5_1;
                 T_5_1.num = s.vec->data[0];
                 each_fl.num = T_5_1.num;
                 }
 
-  LINE(455);
+  LINE(470);
                 { /* if */
                 CLUREF T_5_1;
                 generic_CLU_proc.type_owns = sequence_of_record_sel_type__ops->type_owns;
@@ -3025,7 +3140,7 @@ g_tblOPtbl_uniq(CLUREF pbl, CLUREF *ret_1)
                     goto ex_1;
                 if (T_5_1.num == true) { /* if */
 
-  LINE(456);
+  LINE(471);
                     { /* exit */
                         err = ERR_cont;
                         goto ex_1;
@@ -3039,7 +3154,7 @@ g_tblOPtbl_uniq(CLUREF pbl, CLUREF *ret_1)
                 T_4_2.num = each_pb.cell->value;
                 ex.num = T_4_2.num;
 
-  LINE(458);
+  LINE(473);
                 { /* if */
                 CLUREF T_5_1;
                 CLUREF T_5_2;
@@ -3050,7 +3165,7 @@ g_tblOPtbl_uniq(CLUREF pbl, CLUREF *ret_1)
                 }
                 } /* end if */
 
-  LINE(459);
+  LINE(474);
                 { /* if */
                 CLUREF T_5_1;
                 CLUREF T_5_2;
@@ -3062,7 +3177,7 @@ g_tblOPtbl_uniq(CLUREF pbl, CLUREF *ret_1)
                     goto ex_1;
                 if (T_5_2.num == true) { /* if */
 
-  LINE(460);
+  LINE(475);
                     { /* exit */
                         err = ERR_cont;
                         goto ex_1;
@@ -3076,7 +3191,7 @@ g_tblOPtbl_uniq(CLUREF pbl, CLUREF *ret_1)
                 T_4_3.num = each_pb.cell->value;
                 ty.num = T_4_3.num;
 
-  LINE(462);
+  LINE(477);
                 { /* if */
                 CLUREF T_5_1;
                 CLUREF T_5_2;
@@ -3087,7 +3202,7 @@ g_tblOPtbl_uniq(CLUREF pbl, CLUREF *ret_1)
                 }
                 } /* end if */
 
-  LINE(463);
+  LINE(478);
                 { /* if */
                 CLUREF T_5_1;
                 err = typespecOPsimilar(ty, possible_type, &T_5_1);
@@ -3095,7 +3210,7 @@ g_tblOPtbl_uniq(CLUREF pbl, CLUREF *ret_1)
                     goto ex_1;
                 if (T_5_1.num == true) { /* if */
 
-  LINE(464);
+  LINE(479);
                     { /* exit */
                         err = ERR_cont;
                         goto ex_1;
@@ -3115,7 +3230,7 @@ g_tblOPtbl_uniq(CLUREF pbl, CLUREF *ret_1)
         __CLU_EX_HANDLER;
         if (err == ERR_cont) {
 
-  LINE(467);
+  LINE(482);
             continue;
         }
         else { /* not handled */
@@ -3123,7 +3238,7 @@ g_tblOPtbl_uniq(CLUREF pbl, CLUREF *ret_1)
         }
       end_1:;
 
-  LINE(468);
+  LINE(483);
         {
         {
         if ((newpbl.array->int_low + newpbl.array->ext_size + 1) < newpbl.array->int_size) {
@@ -3143,7 +3258,7 @@ g_tblOPtbl_uniq(CLUREF pbl, CLUREF *ret_1)
     end_inline_for_1:
     __CLU_END_LABEL;
 
-  LINE(470);
+  LINE(485);
     { /* return */
     {
     ret_1->num = newpbl.num;
@@ -3180,9 +3295,9 @@ g_tblOPg_field_tables(CLUREF e, CLUREF pass)
         if (err != ERR_ok)
             goto ex_0;
     }
-    enter_proc(476);
+    enter_proc(491);
 
-  LINE(479);
+  LINE(494);
     { /* for array$elements */
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -3197,13 +3312,13 @@ g_tblOPg_field_tables(CLUREF e, CLUREF pass)
         }
         each_pb.num = T_1_3.array->store->data[T_1_1.num - T_1_3.array->ext_low + T_1_3.array->int_low];
 
-  LINE(481);
+  LINE(496);
         { /* if */
         CLUREF T_2_1;
         T_2_1.num = (pass.num == 1);
         if (T_2_1.num == true) { /* if */
 
-  LINE(483);
+  LINE(498);
             { /* qtagcase */
             switch (each_pb.cell->tag) {
             case 7: /* selinfo */ {
@@ -3211,7 +3326,7 @@ g_tblOPg_field_tables(CLUREF e, CLUREF pass)
                 T_3_1.num = each_pb.cell->value;
                 s.num = T_3_1.num;
 
-  LINE(485);
+  LINE(500);
                 {
                 CLUREF T_4_1;
                 T_4_1.num = s.vec->data[0];
@@ -3223,7 +3338,7 @@ g_tblOPg_field_tables(CLUREF e, CLUREF pass)
             }
             default: {
 
-  LINE(487);
+  LINE(502);
                 {
                 err = g_parm_extern(e, each_pb);
                 if (err != ERR_ok)
@@ -3236,7 +3351,7 @@ g_tblOPg_field_tables(CLUREF e, CLUREF pass)
         }
         } /* end if */
 
-  LINE(490);
+  LINE(505);
         {
         CLUREF T_2_1;
         err = g_tblOPtest_pb(each_pb, &T_2_1);
@@ -3245,7 +3360,7 @@ g_tblOPg_field_tables(CLUREF e, CLUREF pass)
         test.num = T_2_1.num;
         }
 
-  LINE(497);
+  LINE(512);
         { /* if */
         CLUREF T_2_1;
         CLUREF T_2_2;
@@ -3259,7 +3374,7 @@ g_tblOPg_field_tables(CLUREF e, CLUREF pass)
         }
         } /* end if */
 
-  LINE(498);
+  LINE(513);
         { /* if */
         CLUREF T_2_1;
         CLUREF T_2_2;
@@ -3275,7 +3390,7 @@ g_tblOPg_field_tables(CLUREF e, CLUREF pass)
         }
         } /* end if */
 
-  LINE(499);
+  LINE(514);
         { /* qtagcase */
         switch (each_pb.cell->tag) {
         case 7: /* selinfo */ {
@@ -3283,7 +3398,7 @@ g_tblOPg_field_tables(CLUREF e, CLUREF pass)
             T_2_1.num = each_pb.cell->value;
             s.num = T_2_1.num;
 
-  LINE(501);
+  LINE(516);
             {
             CLUREF T_3_1;
             CLUREF T_3_2;
@@ -3297,7 +3412,7 @@ g_tblOPg_field_tables(CLUREF e, CLUREF pass)
         }
         default: {
 
-  LINE(503);
+  LINE(518);
             {
             err = g_parm_table(e, each_pb, pass);
             if (err != ERR_ok)
@@ -3343,9 +3458,9 @@ g_tblOPg_sel_table(CLUREF e, CLUREF fn, CLUREF fl, CLUREF pass)
         }
         g_tblOPg_sel_table_own_init = 1;
     }
-    enter_proc(508);
+    enter_proc(523);
 
-  LINE(509);
+  LINE(524);
     {
     CLUREF T_1_1;
     err = make_sel_name(fl, &T_1_1);
@@ -3354,7 +3469,7 @@ g_tblOPg_sel_table(CLUREF e, CLUREF fn, CLUREF fl, CLUREF pass)
     sel_name.num = T_1_1.num;
     }
 
-  LINE(510);
+  LINE(525);
     {
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -3371,7 +3486,7 @@ g_tblOPg_sel_table(CLUREF e, CLUREF fn, CLUREF fl, CLUREF pass)
     nm.num = T_1_3.num;
     }
 
-  LINE(511);
+  LINE(526);
     {
     err = g_def_opsptr(e, nm, pass, STR_g_137sel_137table);
     if (err != ERR_ok)
@@ -3410,9 +3525,9 @@ g_tblOPg_sel_extern(CLUREF e, CLUREF each_fl)
         }
         g_tblOPg_sel_extern_own_init = 1;
     }
-    enter_proc(516);
+    enter_proc(531);
 
-  LINE(517);
+  LINE(532);
     { /* for sequence$elements */
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -3422,12 +3537,12 @@ g_tblOPg_sel_extern(CLUREF e, CLUREF each_fl)
     for (T_1_1.num = 1; T_1_1.num <= T_1_2.num; T_1_1.num++) {
         each_field.num = T_1_3.vec->data[T_1_1.num - 1];
 
-  LINE(518);
+  LINE(533);
         {
         doit.tf = true;
         }
 
-  LINE(519);
+  LINE(534);
         { /* if */
         CLUREF T_2_1;
         CLUREF T_2_2;
@@ -3444,11 +3559,11 @@ g_tblOPg_sel_extern(CLUREF e, CLUREF each_fl)
         }
         } /* end if */
 
-  LINE(520);
+  LINE(535);
         { /* if */
         if (doit.num == true) { /* if */
 
-  LINE(522);
+  LINE(537);
             {
             CLUREF T_3_1;
             CLUREF T_3_2;
@@ -3463,7 +3578,7 @@ g_tblOPg_sel_extern(CLUREF e, CLUREF each_fl)
             tname.num = T_3_3.num;
             }
 
-  LINE(523);
+  LINE(538);
             { /* if */
             CLUREF T_3_1;
             err = g_envOPadd_extern(tname, &T_3_1);
@@ -3471,7 +3586,7 @@ g_tblOPg_sel_extern(CLUREF e, CLUREF each_fl)
                 goto ex_0;
             if (T_3_1.num == true) { /* if */
 
-  LINE(524);
+  LINE(539);
                 {
                 CLUREF T_4_1;
                 CLUREF T_4_2;
@@ -3522,9 +3637,9 @@ g_tblOPbuild_tables(CLUREF e, CLUREF pass)
         if (err != ERR_ok)
             goto ex_0;
     }
-    enter_proc(530);
+    enter_proc(545);
 
-  LINE(533);
+  LINE(548);
     { /* for array$elements */
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -3539,7 +3654,7 @@ g_tblOPbuild_tables(CLUREF e, CLUREF pass)
         }
         each_pb.num = T_1_3.array->store->data[T_1_1.num - T_1_3.array->ext_low + T_1_3.array->int_low];
 
-  LINE(535);
+  LINE(550);
         { /* if */
         CLUREF T_2_1;
         T_2_1.num = (pass.num == 0);
@@ -3553,7 +3668,7 @@ g_tblOPbuild_tables(CLUREF e, CLUREF pass)
         }
         } /* end if */
 
-  LINE(537);
+  LINE(552);
         {
         CLUREF T_2_1;
         err = g_tblOPtest_pb(each_pb, &T_2_1);
@@ -3562,7 +3677,7 @@ g_tblOPbuild_tables(CLUREF e, CLUREF pass)
         test.num = T_2_1.num;
         }
 
-  LINE(542);
+  LINE(557);
         { /* if */
         CLUREF T_2_1;
         CLUREF T_2_2;
@@ -3576,7 +3691,7 @@ g_tblOPbuild_tables(CLUREF e, CLUREF pass)
         }
         } /* end if */
 
-  LINE(543);
+  LINE(558);
         { /* if */
         CLUREF T_2_1;
         CLUREF T_2_2;
@@ -3592,7 +3707,7 @@ g_tblOPbuild_tables(CLUREF e, CLUREF pass)
         }
         } /* end if */
 
-  LINE(544);
+  LINE(559);
         { /* qtagcase */
         switch (each_pb.cell->tag) {
         case 7: /* selinfo */ {
@@ -3600,7 +3715,7 @@ g_tblOPbuild_tables(CLUREF e, CLUREF pass)
             T_2_1.num = each_pb.cell->value;
             s.num = T_2_1.num;
 
-  LINE(546);
+  LINE(561);
             {
             CLUREF T_3_1;
             CLUREF T_3_2;
@@ -3614,14 +3729,14 @@ g_tblOPbuild_tables(CLUREF e, CLUREF pass)
         }
         default: {
 
-  LINE(549);
+  LINE(564);
             {
             err = g_own_build_one(e, each_pb);
             if (err != ERR_ok)
                 goto ex_0;
             }
 
-  LINE(550);
+  LINE(565);
             {
             err = g_parm_build_one(e, each_pb);
             if (err != ERR_ok)
@@ -3636,7 +3751,7 @@ g_tblOPbuild_tables(CLUREF e, CLUREF pass)
     end_inline_for_1:
     __CLU_END_LABEL;
 
-  LINE(553);
+  LINE(568);
     { /* if */
     CLUREF T_1_1;
     T_1_1.num = (pass.num == 2);
@@ -3686,9 +3801,9 @@ g_tblOPtest_pb(CLUREF p, CLUREF *ret_1)
         }
         g_tblOPtest_pb_own_init = 1;
     }
-    enter_proc(558);
+    enter_proc(573);
 
-  LINE(559);
+  LINE(574);
     { /* qtagcase */
     switch (p.cell->tag) {
     case 6: /* op */ {
@@ -3696,7 +3811,7 @@ g_tblOPtest_pb(CLUREF p, CLUREF *ret_1)
         T_1_1.num = p.cell->value;
         cop.num = T_1_1.num;
 
-  LINE(562);
+  LINE(577);
         { /* return */
         {
         CLUREF T_2_1;
@@ -3716,7 +3831,7 @@ g_tblOPtest_pb(CLUREF p, CLUREF *ret_1)
         T_1_2.num = p.cell->value;
         ct.num = T_1_2.num;
 
-  LINE(565);
+  LINE(580);
         { /* return */
         {
         CLUREF T_2_1;
@@ -3736,7 +3851,7 @@ g_tblOPtest_pb(CLUREF p, CLUREF *ret_1)
         T_1_3.num = p.cell->value;
         a.num = T_1_3.num;
 
-  LINE(568);
+  LINE(583);
         { /* if */
         CLUREF T_2_1;
         err = dbg_infoOPactive(&T_2_1);
@@ -3744,7 +3859,7 @@ g_tblOPtest_pb(CLUREF p, CLUREF *ret_1)
             goto ex_0;
         if (T_2_1.num == true) { /* if */
 
-  LINE(569);
+  LINE(584);
             { /* qtagcase */
             CLUREF T_3_1;
             CLUREF T_3_2;
@@ -3759,7 +3874,7 @@ g_tblOPtest_pb(CLUREF p, CLUREF *ret_1)
                 T_3_3.num = T_3_2.cell->value;
                 ct.num = T_3_3.num;
 
-  LINE(571);
+  LINE(586);
                 { /* if */
                 CLUREF T_4_1;
                 CLUREF T_4_2;
@@ -3769,7 +3884,7 @@ g_tblOPtest_pb(CLUREF p, CLUREF *ret_1)
                     goto ex_0;
                 if (T_4_2.num == true) { /* if */
 
-  LINE(572);
+  LINE(587);
                     { /* return */
                     {
                     ret_1->tf = true;
@@ -3782,7 +3897,7 @@ g_tblOPtest_pb(CLUREF p, CLUREF *ret_1)
             }
             default: {
 
-  LINE(574);
+  LINE(589);
                 {
                 CLUREF T_4_1;
                 T_4_1.num = 707;
@@ -3797,7 +3912,7 @@ g_tblOPtest_pb(CLUREF p, CLUREF *ret_1)
         }
         } /* end if */
 
-  LINE(577);
+  LINE(592);
         { /* return */
         {
         CLUREF T_2_1;
@@ -3817,7 +3932,7 @@ g_tblOPtest_pb(CLUREF p, CLUREF *ret_1)
         T_1_4.num = p.cell->value;
         s.num = T_1_4.num;
 
-  LINE(580);
+  LINE(595);
         { /* return */
         {
         CLUREF T_2_1;
@@ -3837,7 +3952,7 @@ g_tblOPtest_pb(CLUREF p, CLUREF *ret_1)
         T_1_5.num = p.cell->value;
         ex.num = T_1_5.num;
 
-  LINE(582);
+  LINE(597);
         { /* return */
         {
         CLUREF T_2_1;
@@ -3859,7 +3974,7 @@ g_tblOPtest_pb(CLUREF p, CLUREF *ret_1)
         T_1_6.num = p.cell->value;
         ty.num = T_1_6.num;
 
-  LINE(584);
+  LINE(599);
         { /* qtagcase */
         CLUREF T_2_1;
         err = typespecOPget_abs(ty, &T_2_1);
@@ -3868,7 +3983,7 @@ g_tblOPtest_pb(CLUREF p, CLUREF *ret_1)
         switch (T_2_1.cell->tag) {
         case 5: /* idn */ {
 
-  LINE(586);
+  LINE(601);
             { /* return */
             {
             ret_1->tf = true;
@@ -3883,7 +3998,7 @@ g_tblOPtest_pb(CLUREF p, CLUREF *ret_1)
             T_2_2.num = T_2_1.cell->value;
             ct.num = T_2_2.num;
 
-  LINE(588);
+  LINE(603);
             { /* return */
             {
             CLUREF T_3_1;
@@ -3903,7 +4018,7 @@ g_tblOPtest_pb(CLUREF p, CLUREF *ret_1)
             T_2_3.num = T_2_1.cell->value;
             s.num = T_2_3.num;
 
-  LINE(590);
+  LINE(605);
             { /* return */
             {
             CLUREF T_3_1;
@@ -3918,9 +4033,20 @@ g_tblOPtest_pb(CLUREF p, CLUREF *ret_1)
             }
             break;
         }
+        case 1: /* any_ */ {
+
+  LINE(607);
+            { /* return */
+            {
+            ret_1->tf = false;
+            }
+            signal (ERR_ok);
+            }
+            break;
+        }
         default: {
 
-  LINE(592);
+  LINE(609);
             {
             CLUREF T_3_1;
             T_3_1.num = 708;
@@ -3929,14 +4055,14 @@ g_tblOPtest_pb(CLUREF p, CLUREF *ret_1)
                 goto ex_0;
             }
 
-  LINE(593);
+  LINE(610);
             {
             err = typespec_print(ty);
             if (err != ERR_ok)
                 goto ex_0;
             }
 
-  LINE(594);
+  LINE(611);
             { /* return */
             {
             ret_1->tf = false;
@@ -3951,7 +4077,7 @@ g_tblOPtest_pb(CLUREF p, CLUREF *ret_1)
     }
     default: {
 
-  LINE(597);
+  LINE(614);
         {
         CLUREF T_2_1;
         T_2_1.num = 709;
@@ -3960,14 +4086,14 @@ g_tblOPtest_pb(CLUREF p, CLUREF *ret_1)
             goto ex_0;
         }
 
-  LINE(598);
+  LINE(615);
         {
         err = pb_print(p);
         if (err != ERR_ok)
             goto ex_0;
         }
 
-  LINE(599);
+  LINE(616);
         { /* return */
         {
         ret_1->tf = false;
@@ -4017,9 +4143,9 @@ g_tblOPtest_pb_exprs_asst(CLUREF el, CLUREF *ret_1)
         }
         g_tblOPtest_pb_exprs_asst_own_init = 1;
     }
-    enter_proc(607);
+    enter_proc(624);
 
-  LINE(611);
+  LINE(628);
     { /* for sequence$elements */
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -4029,7 +4155,7 @@ g_tblOPtest_pb_exprs_asst(CLUREF el, CLUREF *ret_1)
     for (T_1_1.num = 1; T_1_1.num <= T_1_2.num; T_1_1.num++) {
         each_e.num = T_1_3.vec->data[T_1_1.num - 1];
 
-  LINE(614);
+  LINE(631);
         { /* qtagcase */
         CLUREF T_2_1;
         err = exprOPget_abs(each_e, &T_2_1);
@@ -4041,7 +4167,7 @@ g_tblOPtest_pb_exprs_asst(CLUREF el, CLUREF *ret_1)
             T_2_2.num = T_2_1.cell->value;
             ty.num = T_2_2.num;
 
-  LINE(616);
+  LINE(633);
             { /* if */
             CLUREF T_3_1;
             err = g_tblOPtest_pb_exprs_type_asst(ty, &T_3_1);
@@ -4073,7 +4199,7 @@ g_tblOPtest_pb_exprs_asst(CLUREF el, CLUREF *ret_1)
             T_2_3.num = T_2_1.cell->value;
             i.num = T_2_3.num;
 
-  LINE(624);
+  LINE(641);
             { /* qtagcase */
             CLUREF T_3_1;
             err = idnOPget_kind(i, &T_3_1);
@@ -4083,7 +4209,7 @@ g_tblOPtest_pb_exprs_asst(CLUREF el, CLUREF *ret_1)
             case 6: /* tparm */ /* FALLTHROUGH */
             case 10: /* vparm */ {
 
-  LINE(628);
+  LINE(645);
                 { /* return */
                 {
                 ret_1->tf = true;
@@ -4101,7 +4227,7 @@ g_tblOPtest_pb_exprs_asst(CLUREF el, CLUREF *ret_1)
             T_2_4.num = T_2_1.cell->value;
             sc.num = T_2_4.num;
 
-  LINE(632);
+  LINE(649);
             { /* for sequence$elements */
             CLUREF T_3_1;
             CLUREF T_3_2;
@@ -4113,7 +4239,7 @@ g_tblOPtest_pb_exprs_asst(CLUREF el, CLUREF *ret_1)
             for (T_3_2.num = 1; T_3_2.num <= T_3_3.num; T_3_2.num++) {
                 each_field.num = T_3_4.vec->data[T_3_2.num - 1];
 
-  LINE(633);
+  LINE(650);
                 {
                 CLUREF T_4_1;
                 CLUREF T_4_2;
@@ -4124,7 +4250,7 @@ g_tblOPtest_pb_exprs_asst(CLUREF el, CLUREF *ret_1)
                 new_el.num = T_4_2.num;
                 }
 
-  LINE(634);
+  LINE(651);
                 { /* if */
                 CLUREF T_4_1;
                 err = g_tblOPtest_pb_exprs_asst(new_el, &T_4_1);
@@ -4132,7 +4258,7 @@ g_tblOPtest_pb_exprs_asst(CLUREF el, CLUREF *ret_1)
                     goto ex_0;
                 if (T_4_1.num == true) { /* if */
 
-  LINE(636);
+  LINE(653);
                     { /* return */
                     {
                     ret_1->tf = true;
@@ -4153,7 +4279,7 @@ g_tblOPtest_pb_exprs_asst(CLUREF el, CLUREF *ret_1)
             T_2_5.num = T_2_1.cell->value;
             ex.num = T_2_5.num;
 
-  LINE(639);
+  LINE(656);
             { /* if */
             CLUREF T_3_1;
             CLUREF T_3_2;
@@ -4179,7 +4305,7 @@ g_tblOPtest_pb_exprs_asst(CLUREF el, CLUREF *ret_1)
             T_2_6.num = T_2_1.cell->value;
             inv.num = T_2_6.num;
 
-  LINE(642);
+  LINE(659);
             { /* if */
             CLUREF T_3_1;
             CLUREF T_3_2;
@@ -4197,7 +4323,7 @@ g_tblOPtest_pb_exprs_asst(CLUREF el, CLUREF *ret_1)
             }
             } /* end if */
 
-  LINE(643);
+  LINE(660);
             {
             CLUREF T_3_1;
             CLUREF T_3_2;
@@ -4208,7 +4334,7 @@ g_tblOPtest_pb_exprs_asst(CLUREF el, CLUREF *ret_1)
             new_el.num = T_3_2.num;
             }
 
-  LINE(644);
+  LINE(661);
             { /* return */
             {
             CLUREF T_3_1;
@@ -4227,7 +4353,7 @@ g_tblOPtest_pb_exprs_asst(CLUREF el, CLUREF *ret_1)
         }
         default: {
 
-  LINE(646);
+  LINE(663);
             {
             CLUREF T_3_1;
             T_3_1.num = 710;
@@ -4236,14 +4362,14 @@ g_tblOPtest_pb_exprs_asst(CLUREF el, CLUREF *ret_1)
                 goto ex_0;
             }
 
-  LINE(647);
+  LINE(664);
             {
             err = expr_print(each_e, CLU_40);
             if (err != ERR_ok)
                 goto ex_0;
             }
 
-  LINE(649);
+  LINE(666);
             { /* return */
             {
             ret_1->tf = false;
@@ -4259,7 +4385,7 @@ g_tblOPtest_pb_exprs_asst(CLUREF el, CLUREF *ret_1)
     end_inline_for_1:
     __CLU_END_LABEL;
 
-  LINE(653);
+  LINE(670);
     { /* return */
     {
     ret_1->tf = false;
@@ -4296,9 +4422,9 @@ g_tblOPtest_pb_exprs_type_asst(CLUREF ty, CLUREF *ret_1)
         if (err != ERR_ok)
             goto ex_0;
     }
-    enter_proc(657);
+    enter_proc(674);
 
-  LINE(658);
+  LINE(675);
     { /* qtagcase */
     CLUREF T_1_1;
     err = typespecOPget_abs(ty, &T_1_1);
@@ -4310,7 +4436,7 @@ g_tblOPtest_pb_exprs_type_asst(CLUREF ty, CLUREF *ret_1)
         T_1_2.num = T_1_1.cell->value;
         i.num = T_1_2.num;
 
-  LINE(661);
+  LINE(678);
         { /* return */
         {
         ret_1->tf = true;
@@ -4325,7 +4451,7 @@ g_tblOPtest_pb_exprs_type_asst(CLUREF ty, CLUREF *ret_1)
         T_1_3.num = T_1_1.cell->value;
         ct.num = T_1_3.num;
 
-  LINE(663);
+  LINE(680);
         { /* if */
         CLUREF T_2_1;
         CLUREF T_2_2;
@@ -4335,7 +4461,7 @@ g_tblOPtest_pb_exprs_type_asst(CLUREF ty, CLUREF *ret_1)
             goto ex_0;
         if (T_2_2.num == true) { /* if */
 
-  LINE(665);
+  LINE(682);
             { /* return */
             {
             ret_1->tf = true;
@@ -4351,7 +4477,7 @@ g_tblOPtest_pb_exprs_type_asst(CLUREF ty, CLUREF *ret_1)
         T_1_4.num = T_1_1.cell->value;
         s.num = T_1_4.num;
 
-  LINE(667);
+  LINE(684);
         { /* if */
         CLUREF T_2_1;
         CLUREF T_2_2;
@@ -4361,7 +4487,7 @@ g_tblOPtest_pb_exprs_type_asst(CLUREF ty, CLUREF *ret_1)
             goto ex_0;
         if (T_2_2.num == true) { /* if */
 
-  LINE(669);
+  LINE(686);
             { /* return */
             {
             ret_1->tf = true;
@@ -4375,7 +4501,7 @@ g_tblOPtest_pb_exprs_type_asst(CLUREF ty, CLUREF *ret_1)
     }
     } /* end qtagcase */
 
-  LINE(672);
+  LINE(689);
     { /* return */
     {
     ret_1->tf = false;
@@ -4413,9 +4539,9 @@ g_tblOPbase_cluster_test(CLUREF cop, CLUREF ct, CLUREF *ret_1)
         }
         g_tblOPbase_cluster_test_own_init = 1;
     }
-    enter_proc(677);
+    enter_proc(694);
 
-  LINE(678);
+  LINE(695);
     { /* if */
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -4471,7 +4597,7 @@ g_tblOPbase_cluster_test(CLUREF cop, CLUREF ct, CLUREF *ret_1)
     }
     if (T_1_1.num == true) { /* if */
 
-  LINE(682);
+  LINE(699);
         { /* return */
         {
         ret_1->tf = true;
@@ -4481,7 +4607,7 @@ g_tblOPbase_cluster_test(CLUREF cop, CLUREF ct, CLUREF *ret_1)
     }
     } /* end if */
 
-  LINE(683);
+  LINE(700);
     { /* return */
     {
     ret_1->tf = false;
@@ -4519,9 +4645,9 @@ g_tblOPbase_apply_test(CLUREF ct, CLUREF *ret_1)
         }
         g_tblOPbase_apply_test_own_init = 1;
     }
-    enter_proc(686);
+    enter_proc(703);
 
-  LINE(687);
+  LINE(704);
     { /* if */
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -4534,7 +4660,7 @@ g_tblOPbase_apply_test(CLUREF ct, CLUREF *ret_1)
         !(memcmp(T_1_2.str->data, STR__137cvt.str->data, T_1_2.str->size)));
     if (T_1_3.num == true) { /* if */
 
-  LINE(688);
+  LINE(705);
         { /* return */
         {
         ret_1->tf = true;
@@ -4544,7 +4670,7 @@ g_tblOPbase_apply_test(CLUREF ct, CLUREF *ret_1)
     }
     } /* end if */
 
-  LINE(690);
+  LINE(707);
     { /* return */
     {
     ret_1->tf = false;
@@ -4587,9 +4713,9 @@ g_tblOPtest_pb_fields_asst(CLUREF fl, CLUREF *ret_1)
         }
         g_tblOPtest_pb_fields_asst_own_init = 1;
     }
-    enter_proc(696);
+    enter_proc(713);
 
-  LINE(698);
+  LINE(715);
     { /* for sequence$elements */
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -4599,14 +4725,14 @@ g_tblOPtest_pb_fields_asst(CLUREF fl, CLUREF *ret_1)
     for (T_1_1.num = 1; T_1_1.num <= T_1_2.num; T_1_1.num++) {
         each_f.num = T_1_3.vec->data[T_1_1.num - 1];
 
-  LINE(699);
+  LINE(716);
         {
         CLUREF T_2_1;
         T_2_1.num = each_f.vec->data[1];
         ty.num = T_2_1.num;
         }
 
-  LINE(700);
+  LINE(717);
         { /* qtagcase */
         CLUREF T_2_1;
         err = typespecOPget_abs(ty, &T_2_1);
@@ -4618,7 +4744,7 @@ g_tblOPtest_pb_fields_asst(CLUREF fl, CLUREF *ret_1)
             T_2_2.num = T_2_1.cell->value;
             i.num = T_2_2.num;
 
-  LINE(703);
+  LINE(720);
             { /* return */
             {
             ret_1->tf = true;
@@ -4633,7 +4759,7 @@ g_tblOPtest_pb_fields_asst(CLUREF fl, CLUREF *ret_1)
             T_2_3.num = T_2_1.cell->value;
             ct.num = T_2_3.num;
 
-  LINE(706);
+  LINE(723);
             { /* if */
             CLUREF T_3_1;
             CLUREF T_3_2;
@@ -4657,7 +4783,7 @@ g_tblOPtest_pb_fields_asst(CLUREF fl, CLUREF *ret_1)
             T_2_4.num = T_2_1.cell->value;
             s.num = T_2_4.num;
 
-  LINE(709);
+  LINE(726);
             { /* if */
             CLUREF T_3_1;
             CLUREF T_3_2;
@@ -4684,7 +4810,7 @@ g_tblOPtest_pb_fields_asst(CLUREF fl, CLUREF *ret_1)
         }
         default: {
 
-  LINE(713);
+  LINE(730);
             {
             CLUREF T_3_1;
             T_3_1.num = 711;
@@ -4693,7 +4819,7 @@ g_tblOPtest_pb_fields_asst(CLUREF fl, CLUREF *ret_1)
                 goto ex_0;
             }
 
-  LINE(714);
+  LINE(731);
             {
             CLUREF T_3_1;
             T_3_1.num = each_f.vec->data[1];
@@ -4710,7 +4836,7 @@ g_tblOPtest_pb_fields_asst(CLUREF fl, CLUREF *ret_1)
     end_inline_for_1:
     __CLU_END_LABEL;
 
-  LINE(717);
+  LINE(734);
     { /* return */
     {
     ret_1->tf = false;
@@ -4752,14 +4878,14 @@ g_tblOPbuild_one_selector_table(CLUREF e, CLUREF each_fn, CLUREF each_fl)
         }
         g_tblOPbuild_one_selector_table_own_init = 1;
     }
-    enter_proc(724);
+    enter_proc(741);
 
-  LINE(725);
+  LINE(742);
     {
     ind.num = 0;
     }
 
-  LINE(726);
+  LINE(743);
     { /* for sequence$elements */
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -4769,14 +4895,14 @@ g_tblOPbuild_one_selector_table(CLUREF e, CLUREF each_fn, CLUREF each_fl)
     for (T_1_1.num = 1; T_1_1.num <= T_1_2.num; T_1_1.num++) {
         each_field.num = T_1_3.vec->data[T_1_1.num - 1];
 
-  LINE(727);
+  LINE(744);
         {
         err = g_envOPputs(e, STR_add_137selector_137info_050);
         if (err != ERR_ok)
             goto ex_0;
         }
 
-  LINE(730);
+  LINE(747);
         {
         CLUREF T_2_1;
         CLUREF T_2_2;
@@ -4793,7 +4919,7 @@ g_tblOPbuild_one_selector_table(CLUREF e, CLUREF each_fn, CLUREF each_fl)
             goto ex_0;
         }
 
-  LINE(733);
+  LINE(750);
         {
         CLUREF T_2_1;
         CLUREF T_2_2;
@@ -4808,14 +4934,14 @@ g_tblOPbuild_one_selector_table(CLUREF e, CLUREF each_fn, CLUREF each_fl)
             goto ex_0;
         }
 
-  LINE(736);
+  LINE(753);
         {
         err = g_envOPputs(e, STR__050struct_040OPS_040_052_051);
         if (err != ERR_ok)
             goto ex_0;
         }
 
-  LINE(737);
+  LINE(754);
         {
         CLUREF T_2_1;
         T_2_1.num = each_field.vec->data[1];
@@ -4824,14 +4950,14 @@ g_tblOPbuild_one_selector_table(CLUREF e, CLUREF each_fn, CLUREF each_fl)
             goto ex_0;
         }
 
-  LINE(738);
+  LINE(755);
         {
         err = g_envOPputl(e, STR__137ops_051_073);
         if (err != ERR_ok)
             goto ex_0;
         }
 
-  LINE(740);
+  LINE(757);
         {
         CLUREF T_2_1;
         if (__builtin_add_overflow(ind.num, 1, &T_2_1.num)) {
@@ -4845,7 +4971,7 @@ g_tblOPbuild_one_selector_table(CLUREF e, CLUREF each_fn, CLUREF each_fl)
     end_inline_for_1:
     __CLU_END_LABEL;
 
-  LINE(742);
+  LINE(759);
     {
     CLUREF T_1_1;
     err = s_owns_prefix_fieldlist(each_fl, &T_1_1);
@@ -4854,7 +4980,7 @@ g_tblOPbuild_one_selector_table(CLUREF e, CLUREF each_fn, CLUREF each_fl)
     prefix.num = T_1_1.num;
     }
 
-  LINE(743);
+  LINE(760);
     {
     CLUREF T_1_1;
     err = make_sel_name(each_fl, &T_1_1);
@@ -4863,7 +4989,7 @@ g_tblOPbuild_one_selector_table(CLUREF e, CLUREF each_fn, CLUREF each_fl)
     sel_name.num = T_1_1.num;
     }
 
-  LINE(744);
+  LINE(761);
     {
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -4949,9 +5075,9 @@ g_tblOPprune(void)
         if (err != ERR_ok)
             goto ex_0;
     }
-    enter_proc(751);
+    enter_proc(768);
 
-  LINE(752);
+  LINE(769);
     {
     CLUREF T_1_1;
     err = arrayOPnew(&T_1_1);
@@ -4960,7 +5086,7 @@ g_tblOPprune(void)
     new.num = T_1_1.num;
     }
 
-  LINE(753);
+  LINE(770);
     { /* for array$elements */
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -4975,7 +5101,7 @@ g_tblOPprune(void)
         }
         each_pb.num = T_1_3.array->store->data[T_1_1.num - T_1_3.array->ext_low + T_1_3.array->int_low];
 
-  LINE(755);
+  LINE(772);
         { /* qtagcase */
         switch (each_pb.cell->tag) {
         case 7: /* selinfo */ {
@@ -4983,7 +5109,7 @@ g_tblOPprune(void)
             T_2_1.num = each_pb.cell->value;
             si.num = T_2_1.num;
 
-  LINE(757);
+  LINE(774);
             { /* if */
             CLUREF T_3_1;
             CLUREF T_3_2;
@@ -4996,7 +5122,7 @@ g_tblOPprune(void)
             }
             else { /* else */
 
-  LINE(758);
+  LINE(775);
                 {
                 {
                 if ((new.array->int_low + new.array->ext_size + 1) < new.array->int_size) {
@@ -5019,7 +5145,7 @@ g_tblOPprune(void)
             T_2_2.num = each_pb.cell->value;
             ac.num = T_2_2.num;
 
-  LINE(760);
+  LINE(777);
             { /* if */
             CLUREF T_3_1;
             CLUREF T_3_2;
@@ -5040,12 +5166,12 @@ g_tblOPprune(void)
             }
             if (T_3_1.num == true) { /* if */
 
-  LINE(762);
+  LINE(779);
                 continue;
             }
             else { /* else */
 
-  LINE(763);
+  LINE(780);
                 {
                 {
                 if ((new.array->int_low + new.array->ext_size + 1) < new.array->int_size) {
@@ -5068,7 +5194,7 @@ g_tblOPprune(void)
             T_2_3.num = each_pb.cell->value;
             cop.num = T_2_3.num;
 
-  LINE(765);
+  LINE(782);
             { /* qtagcase */
             CLUREF T_3_1;
             CLUREF T_3_2;
@@ -5082,7 +5208,7 @@ g_tblOPprune(void)
                 T_3_3.num = T_3_2.cell->value;
                 xt.num = T_3_3.num;
 
-  LINE(767);
+  LINE(784);
                 { /* if */
                 CLUREF T_4_1;
                 CLUREF T_4_2;
@@ -5095,7 +5221,7 @@ g_tblOPprune(void)
                 }
                 else { /* else */
 
-  LINE(768);
+  LINE(785);
                     {
                     {
                     if ((new.array->int_low + new.array->ext_size + 1) < new.array->int_size) {
@@ -5118,7 +5244,7 @@ g_tblOPprune(void)
                 T_3_4.num = T_3_2.cell->value;
                 ap.num = T_3_4.num;
 
-  LINE(770);
+  LINE(787);
                 { /* if */
                 CLUREF T_4_1;
                 CLUREF T_4_2;
@@ -5131,7 +5257,7 @@ g_tblOPprune(void)
                 }
                 else { /* else */
 
-  LINE(771);
+  LINE(788);
                     {
                     {
                     if ((new.array->int_low + new.array->ext_size + 1) < new.array->int_size) {
@@ -5155,7 +5281,7 @@ g_tblOPprune(void)
                 T_3_5.num = T_3_2.cell->value;
                 ct.num = T_3_5.num;
 
-  LINE(773);
+  LINE(790);
                 { /* if */
                 CLUREF T_4_1;
                 CLUREF T_4_2;
@@ -5176,12 +5302,12 @@ g_tblOPprune(void)
                 }
                 if (T_4_1.num == true) { /* if */
 
-  LINE(775);
+  LINE(792);
                     continue;
                 }
                 else { /* else */
 
-  LINE(776);
+  LINE(793);
                     {
                     {
                     if ((new.array->int_low + new.array->ext_size + 1) < new.array->int_size) {
@@ -5211,7 +5337,7 @@ g_tblOPprune(void)
             T_2_4.num = each_pb.cell->value;
             ct.num = T_2_4.num;
 
-  LINE(781);
+  LINE(798);
             { /* if */
             CLUREF T_3_1;
             CLUREF T_3_2;
@@ -5221,12 +5347,12 @@ g_tblOPprune(void)
                 goto ex_0;
             if (T_3_2.num == true) { /* if */
 
-  LINE(782);
+  LINE(799);
                 continue;
             }
             else { /* else */
 
-  LINE(783);
+  LINE(800);
                 {
                 {
                 if ((new.array->int_low + new.array->ext_size + 1) < new.array->int_size) {
@@ -5261,7 +5387,7 @@ g_tblOPprune(void)
             T_2_7.num = each_pb.cell->value;
             ex.num = T_2_7.num;
 
-  LINE(789);
+  LINE(806);
             { /* if */
             CLUREF T_3_1;
             CLUREF T_3_2;
@@ -5276,7 +5402,7 @@ g_tblOPprune(void)
             }
             else { /* else */
 
-  LINE(790);
+  LINE(807);
                 {
                 {
                 if ((new.array->int_low + new.array->ext_size + 1) < new.array->int_size) {
@@ -5299,7 +5425,7 @@ g_tblOPprune(void)
             T_2_8.num = each_pb.cell->value;
             ty.num = T_2_8.num;
 
-  LINE(792);
+  LINE(809);
             { /* if */
             CLUREF T_3_1;
             err = type_cont_op_parm(ty, &T_3_1);
@@ -5310,7 +5436,7 @@ g_tblOPprune(void)
             }
             else { /* else */
 
-  LINE(793);
+  LINE(810);
                 {
                 {
                 if ((new.array->int_low + new.array->ext_size + 1) < new.array->int_size) {
@@ -5335,7 +5461,7 @@ g_tblOPprune(void)
     end_inline_for_1:
     __CLU_END_LABEL;
 
-  LINE(796);
+  LINE(813);
     {
     g_tblOPcum_pbl.num = new.num;
     }
@@ -5416,19 +5542,19 @@ make_sel_name(CLUREF fl, CLUREF *ret_1)
         make_sel_nameOPtable.num = T_0_2.num;
         }
     }
-    enter_proc(801);
+    enter_proc(818);
 
-  LINE(806);
+  LINE(823);
     {
     nth.num = 0;
     }
 
-  LINE(807);
+  LINE(824);
     {
     already_here.tf = false;
     }
 
-  LINE(808);
+  LINE(825);
     { /* for array$elements */
     CLUREF T_2_1;
     CLUREF T_2_2;
@@ -5443,7 +5569,7 @@ make_sel_name(CLUREF fl, CLUREF *ret_1)
         }
         ithfl.num = T_2_3.array->store->data[T_2_1.num - T_2_3.array->ext_low + T_2_3.array->int_low];
 
-  LINE(809);
+  LINE(826);
         { /* if */
         CLUREF T_3_1;
         CLUREF T_3_2;
@@ -5455,12 +5581,12 @@ make_sel_name(CLUREF fl, CLUREF *ret_1)
         T_3_4.num = !T_3_3.num;
         if (T_3_4.num == true) { /* if */
 
-  LINE(810);
+  LINE(827);
             continue;
         }
         } /* end if */
 
-  LINE(811);
+  LINE(828);
         { /* if */
         CLUREF T_3_1;
         generic_CLU_proc.type_owns = sequence_of_record_sel_type__ops->type_owns;
@@ -5477,7 +5603,7 @@ make_sel_name(CLUREF fl, CLUREF *ret_1)
         }
         } /* end if */
 
-  LINE(812);
+  LINE(829);
         { /* for sequence$indexes */
         CLUREF T_4_1;
         CLUREF T_4_2;
@@ -5485,7 +5611,7 @@ make_sel_name(CLUREF fl, CLUREF *ret_1)
         for (T_4_1.num = 1; T_4_1.num <= T_4_2.num; T_4_1.num++) {
             i.num = T_4_1.num;
 
-  LINE(813);
+  LINE(830);
             { /* if */
             CLUREF T_5_1;
             CLUREF T_5_2;
@@ -5510,7 +5636,7 @@ make_sel_name(CLUREF fl, CLUREF *ret_1)
             T_5_6.num = !T_5_5.num;
             if (T_5_6.num == true) { /* if */
 
-  LINE(814);
+  LINE(831);
                 { /* exit */
                     err = ERR_cont;
                     goto ex_2;
@@ -5526,7 +5652,7 @@ make_sel_name(CLUREF fl, CLUREF *ret_1)
         __CLU_EX_HANDLER;
         if (err == ERR_cont) {
 
-  LINE(816);
+  LINE(833);
             continue;
         }
         else { /* not handled */
@@ -5534,7 +5660,7 @@ make_sel_name(CLUREF fl, CLUREF *ret_1)
         }
       end_2:;
 
-  LINE(817);
+  LINE(834);
         {
         CLUREF T_3_1;
         if (__builtin_add_overflow(nth.num, 1, &T_3_1.num)) {
@@ -5552,7 +5678,7 @@ make_sel_name(CLUREF fl, CLUREF *ret_1)
     __CLU_EX_HANDLER;
     if (err == ERR_found) {
 
-  LINE(820);
+  LINE(837);
         {
         already_here.tf = true;
         }
@@ -5562,7 +5688,7 @@ make_sel_name(CLUREF fl, CLUREF *ret_1)
     }
   end_1:;
 
-  LINE(822);
+  LINE(839);
     { /* if */
     CLUREF T_1_1;
     T_1_1.num = !already_here.num;
@@ -5584,17 +5710,17 @@ make_sel_name(CLUREF fl, CLUREF *ret_1)
     }
     } /* end if */
 
-  LINE(824);
+  LINE(841);
     {
     nm = CLU_empty_string;
     }
 
-  LINE(825);
+  LINE(842);
     {
     first.tf = true;
     }
 
-  LINE(826);
+  LINE(843);
     { /* for sequence$elements */
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -5604,7 +5730,7 @@ make_sel_name(CLUREF fl, CLUREF *ret_1)
     for (T_1_1.num = 1; T_1_1.num <= T_1_2.num; T_1_1.num++) {
         each_field.num = T_1_3.vec->data[T_1_1.num - 1];
 
-  LINE(827);
+  LINE(844);
         { /* if */
         if (first.num == true) { /* if */
             {
@@ -5613,7 +5739,7 @@ make_sel_name(CLUREF fl, CLUREF *ret_1)
         }
         else { /* else */
 
-  LINE(828);
+  LINE(845);
             {
             CLUREF T_3_1;
             err = stringOPconcat(nm, STR__137, &T_3_1);
@@ -5623,7 +5749,7 @@ make_sel_name(CLUREF fl, CLUREF *ret_1)
             }
         }} /* end if */
 
-  LINE(829);
+  LINE(846);
         {
         CLUREF T_2_1;
         CLUREF T_2_2;
@@ -5638,7 +5764,7 @@ make_sel_name(CLUREF fl, CLUREF *ret_1)
     end_inline_for_3:
     __CLU_END_LABEL;
 
-  LINE(831);
+  LINE(848);
     { /* if */
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -5663,7 +5789,7 @@ make_sel_name(CLUREF fl, CLUREF *ret_1)
     }
     } /* end if */
 
-  LINE(832);
+  LINE(849);
     { /* return */
     {
     ret_1->num = nm.num;
@@ -5758,15 +5884,15 @@ g_own_build_one(CLUREF e, CLUREF each_pb)
         stringOPcons("g_parm_blocks: t/ainfo 4", CLU_1, CLUREF_make_num(24), &STR_g_137parm_137blocks_072_040t_057ainfo_0404);
         g_own_build_one_own_init = 1;
     }
-    enter_proc(839);
+    enter_proc(856);
 
-  LINE(842);
+  LINE(859);
     { /* qtagcase */
     switch (each_pb.cell->tag) {
     case 4: /* apply */ /* FALLTHROUGH */
     case 6: /* op */ {
 
-  LINE(844);
+  LINE(861);
         {
         CLUREF T_2_1;
         err = pb_formals(each_pb, &T_2_1);
@@ -5775,7 +5901,7 @@ g_own_build_one(CLUREF e, CLUREF each_pb)
         formals.num = T_2_1.num;
         }
 
-  LINE(845);
+  LINE(862);
         {
         CLUREF T_2_1;
         err = pb_actuals(each_pb, &T_2_1);
@@ -5784,7 +5910,7 @@ g_own_build_one(CLUREF e, CLUREF each_pb)
         actuals.num = T_2_1.num;
         }
 
-  LINE(846);
+  LINE(863);
         {
         CLUREF T_2_1;
         err = pb_gen(each_pb, &T_2_1);
@@ -5793,7 +5919,7 @@ g_own_build_one(CLUREF e, CLUREF each_pb)
         gen.num = T_2_1.num;
         }
 
-  LINE(847);
+  LINE(864);
         { /* if */
         CLUREF T_2_1;
         CLUREF T_2_2;
@@ -5803,12 +5929,12 @@ g_own_build_one(CLUREF e, CLUREF each_pb)
         T_2_3.num = (T_2_1.num == T_2_2.num);
         if (T_2_3.num == true) { /* if */
 
-  LINE(848);
+  LINE(865);
             {
             index.num = 1;
             }
 
-  LINE(849);
+  LINE(866);
             { /* for sequence$elements */
             CLUREF T_3_1;
             CLUREF T_3_2;
@@ -5818,18 +5944,18 @@ g_own_build_one(CLUREF e, CLUREF each_pb)
             for (T_3_1.num = 1; T_3_1.num <= T_3_2.num; T_3_1.num++) {
                 each_parm.num = T_3_3.vec->data[T_3_1.num - 1];
 
-  LINE(850);
+  LINE(867);
                 {
                 op_name = CLU_empty_string;
                 }
 
-  LINE(851);
+  LINE(868);
                 { /* if */
                 CLUREF T_4_1;
                 if (each_pb.cell->tag == 6) T_4_1.num = true; else T_4_1.num = false;
                 if (T_4_1.num == true) { /* if */
 
-  LINE(852);
+  LINE(869);
                     { /* if */
                     CLUREF T_5_1;
                     err = is_op_parmd(each_pb, &T_5_1);
@@ -5837,7 +5963,7 @@ g_own_build_one(CLUREF e, CLUREF each_pb)
                         goto ex_0;
                     if (T_5_1.num == true) { /* if */
 
-  LINE(853);
+  LINE(870);
                         {
                         CLUREF T_6_1;
                         CLUREF T_6_2;
@@ -5854,7 +5980,7 @@ g_own_build_one(CLUREF e, CLUREF each_pb)
                         tail.num = T_6_3.num;
                         }
 
-  LINE(854);
+  LINE(871);
                         {
                         CLUREF T_6_1;
                         err = stringOPconcat(STR__137op_137, tail, &T_6_1);
@@ -5867,7 +5993,7 @@ g_own_build_one(CLUREF e, CLUREF each_pb)
                 }
                 } /* end if */
 
-  LINE(856);
+  LINE(873);
                 {
                 CLUREF T_4_1;
                 CLUREF T_4_2;
@@ -5884,7 +6010,7 @@ g_own_build_one(CLUREF e, CLUREF each_pb)
                 inst_table_name.num = T_4_3.num;
                 }
 
-  LINE(857);
+  LINE(874);
                 { /* for sequence$elements */
                 CLUREF T_4_1;
                 CLUREF T_4_2;
@@ -5894,7 +6020,7 @@ g_own_build_one(CLUREF e, CLUREF each_pb)
                 for (T_4_1.num = 1; T_4_1.num <= T_4_2.num; T_4_1.num++) {
                     each_e.num = T_4_3.vec->data[T_4_1.num - 1];
 
-  LINE(858);
+  LINE(875);
                     {
                     CLUREF T_5_1;
                     CLUREF T_5_2;
@@ -5915,7 +6041,7 @@ g_own_build_one(CLUREF e, CLUREF each_pb)
                 end_inline_for_2:
                 __CLU_END_LABEL;
 
-  LINE(862);
+  LINE(879);
                 { /* qtagcase */
                 CLUREF T_4_1;
                 CLUREF T_4_2;
@@ -5930,7 +6056,7 @@ g_own_build_one(CLUREF e, CLUREF each_pb)
                 switch (T_4_2.cell->tag) {
                 case 25: /* type_ */ {
 
-  LINE(865);
+  LINE(882);
                     {
                     CLUREF T_5_1;
                     CLUREF T_5_2;
@@ -5954,14 +6080,14 @@ g_own_build_one(CLUREF e, CLUREF each_pb)
                         goto ex_0;
                     }
 
-  LINE(866);
+  LINE(883);
                     {
                     err = g_envOPputs(e, STR__050const_040struct_040OPS_040_052_051);
                     if (err != ERR_ok)
                         goto ex_0;
                     }
 
-  LINE(867);
+  LINE(884);
                     {
                     CLUREF T_5_1;
                     CLUREF T_5_2;
@@ -5982,7 +6108,7 @@ g_own_build_one(CLUREF e, CLUREF each_pb)
                         goto ex_0;
                     }
 
-  LINE(868);
+  LINE(885);
                     {
                     CLUREF T_5_1;
                     err = duOPget_common(gen, &T_5_1);
@@ -5993,7 +6119,7 @@ g_own_build_one(CLUREF e, CLUREF each_pb)
                         goto ex_0;
                     }
 
-  LINE(869);
+  LINE(886);
                     { /* if */
                     CLUREF T_5_1;
                     CLUREF T_5_2;
@@ -6003,7 +6129,7 @@ g_own_build_one(CLUREF e, CLUREF each_pb)
                     T_5_2.num = (index.num > T_5_1.num);
                     if (T_5_2.num == true) { /* if */
 
-  LINE(870);
+  LINE(887);
                         {
                         err = g_envOPputs(e, op_name);
                         if (err != ERR_ok)
@@ -6012,14 +6138,14 @@ g_own_build_one(CLUREF e, CLUREF each_pb)
                     }
                     } /* end if */
 
-  LINE(872);
+  LINE(889);
                     {
                     err = g_envOPputs(e, STR__137of_137);
                     if (err != ERR_ok)
                         goto ex_0;
                     }
 
-  LINE(873);
+  LINE(890);
                     {
                     CLUREF T_5_1;
                     if (index.num < 1 || index.num > formals.vec->size) {
@@ -6032,7 +6158,7 @@ g_own_build_one(CLUREF e, CLUREF each_pb)
                         goto ex_0;
                     }
 
-  LINE(874);
+  LINE(891);
                     {
                     err = g_envOPputl(e, STR__137reqs_051_073);
                     if (err != ERR_ok)
@@ -6048,7 +6174,7 @@ g_own_build_one(CLUREF e, CLUREF each_pb)
                 case 24: /* str */ /* FALLTHROUGH */
                 case 13: /* idn */ {
 
-  LINE(876);
+  LINE(893);
                     {
                     CLUREF T_5_1;
                     CLUREF T_5_2;
@@ -6072,7 +6198,7 @@ g_own_build_one(CLUREF e, CLUREF each_pb)
                         goto ex_0;
                     }
 
-  LINE(877);
+  LINE(894);
                     {
                     CLUREF T_5_1;
                     if (index.num < 1 || index.num > actuals.vec->size) {
@@ -6085,7 +6211,7 @@ g_own_build_one(CLUREF e, CLUREF each_pb)
                         goto ex_0;
                     }
 
-  LINE(878);
+  LINE(895);
                     {
                     err = g_envOPputl(e, STR__051_073);
                     if (err != ERR_ok)
@@ -6095,7 +6221,7 @@ g_own_build_one(CLUREF e, CLUREF each_pb)
                 }
                 default: {
 
-  LINE(880);
+  LINE(897);
                     {
                     CLUREF T_5_1;
                     T_5_1.num = 712;
@@ -6108,7 +6234,7 @@ g_own_build_one(CLUREF e, CLUREF each_pb)
                 }
                 } /* end qtagcase */
 
-  LINE(882);
+  LINE(899);
                 {
                 CLUREF T_4_1;
                 if (__builtin_add_overflow(index.num, 1, &T_4_1.num)) {
@@ -6130,7 +6256,7 @@ g_own_build_one(CLUREF e, CLUREF each_pb)
         T_1_1.num = each_pb.cell->value;
         a.num = T_1_1.num;
 
-  LINE(886);
+  LINE(903);
         { /* if */
         CLUREF T_2_1;
         err = dbg_infoOPactive(&T_2_1);
@@ -6138,7 +6264,7 @@ g_own_build_one(CLUREF e, CLUREF each_pb)
             goto ex_0;
         if (T_2_1.num == true) { /* if */
 
-  LINE(887);
+  LINE(904);
             { /* qtagcase */
             CLUREF T_3_1;
             CLUREF T_3_2;
@@ -6152,14 +6278,14 @@ g_own_build_one(CLUREF e, CLUREF each_pb)
                 T_3_3.num = T_3_2.cell->value;
                 ct.num = T_3_3.num;
 
-  LINE(891);
+  LINE(908);
                 {
                 err = g_envOPputs(e, STR_add_137parm_137info_137type_0500_054_040);
                 if (err != ERR_ok)
                     goto ex_0;
                 }
 
-  LINE(894);
+  LINE(911);
                 {
                 CLUREF T_4_1;
                 CLUREF T_4_2;
@@ -6174,14 +6300,14 @@ g_own_build_one(CLUREF e, CLUREF each_pb)
                     goto ex_0;
                 }
 
-  LINE(895);
+  LINE(912);
                 {
                 err = g_envOPputs(e, STR__137ops_054_040);
                 if (err != ERR_ok)
                     goto ex_0;
                 }
 
-  LINE(898);
+  LINE(915);
                 {
                 CLUREF T_4_1;
                 T_4_1.num = a.vec->data[2];
@@ -6190,14 +6316,14 @@ g_own_build_one(CLUREF e, CLUREF each_pb)
                     goto ex_0;
                 }
 
-  LINE(899);
+  LINE(916);
                 {
                 err = g_envOPputl(e, STR__137of_137t_137reqs_051_073);
                 if (err != ERR_ok)
                     goto ex_0;
                 }
 
-  LINE(901);
+  LINE(918);
                 {
                 err = g_envOPnewline(e);
                 if (err != ERR_ok)
@@ -6207,7 +6333,7 @@ g_own_build_one(CLUREF e, CLUREF each_pb)
             }
             default: {
 
-  LINE(903);
+  LINE(920);
                 {
                 CLUREF T_4_1;
                 T_4_1.num = 713;
@@ -6216,7 +6342,7 @@ g_own_build_one(CLUREF e, CLUREF each_pb)
                     goto ex_0;
                 }
 
-  LINE(904);
+  LINE(921);
                 {
                 CLUREF T_4_1;
                 T_4_1.num = a.vec->data[2];
@@ -6237,14 +6363,14 @@ g_own_build_one(CLUREF e, CLUREF each_pb)
         T_1_2.num = each_pb.cell->value;
         ex.num = T_1_2.num;
 
-  LINE(910);
+  LINE(927);
         {
         err = g_envOPputs(e, STR_add_137parm_137info_137type_0500_054_040);
         if (err != ERR_ok)
             goto ex_0;
         }
 
-  LINE(913);
+  LINE(930);
         {
         CLUREF T_2_1;
         CLUREF T_2_2;
@@ -6259,7 +6385,7 @@ g_own_build_one(CLUREF e, CLUREF each_pb)
             goto ex_0;
         }
 
-  LINE(914);
+  LINE(931);
         {
         CLUREF T_2_1;
         err = exprOPget_typespec(ex, &T_2_1);
@@ -6270,21 +6396,21 @@ g_own_build_one(CLUREF e, CLUREF each_pb)
             goto ex_0;
         }
 
-  LINE(915);
+  LINE(932);
         {
         err = g_envOPputs(e, STR__137ops_054_040);
         if (err != ERR_ok)
             goto ex_0;
         }
 
-  LINE(918);
+  LINE(935);
         {
         err = g_envOPputl(e, STR__137anyize_137of_137t_137reqs_051_073);
         if (err != ERR_ok)
             goto ex_0;
         }
 
-  LINE(919);
+  LINE(936);
         {
         err = g_envOPnewline(e);
         if (err != ERR_ok)
@@ -6297,14 +6423,14 @@ g_own_build_one(CLUREF e, CLUREF each_pb)
         T_1_3.num = each_pb.cell->value;
         ty.num = T_1_3.num;
 
-  LINE(923);
+  LINE(940);
         {
         err = g_envOPputs(e, STR_add_137parm_137info_137type_0500_054_040);
         if (err != ERR_ok)
             goto ex_0;
         }
 
-  LINE(926);
+  LINE(943);
         {
         CLUREF T_2_1;
         err = s_owns_prefix_type(ty, &T_2_1);
@@ -6315,28 +6441,28 @@ g_own_build_one(CLUREF e, CLUREF each_pb)
             goto ex_0;
         }
 
-  LINE(927);
+  LINE(944);
         {
         err = g_name_typespec(e, ty);
         if (err != ERR_ok)
             goto ex_0;
         }
 
-  LINE(928);
+  LINE(945);
         {
         err = g_envOPputs(e, STR__137ops_054_040);
         if (err != ERR_ok)
             goto ex_0;
         }
 
-  LINE(931);
+  LINE(948);
         {
         err = g_envOPputl(e, STR__137anyize_137of_137t_137reqs_051_073);
         if (err != ERR_ok)
             goto ex_0;
         }
 
-  LINE(932);
+  LINE(949);
         {
         err = g_envOPnewline(e);
         if (err != ERR_ok)
@@ -6346,7 +6472,7 @@ g_own_build_one(CLUREF e, CLUREF each_pb)
     }
     default: {
 
-  LINE(935);
+  LINE(952);
         {
         CLUREF T_2_1;
         T_2_1.num = 714;
@@ -6418,9 +6544,9 @@ own_defnOPstart(void)
         if (err != ERR_ok)
             goto ex_0;
     }
-    enter_proc(946);
+    enter_proc(963);
 
-  LINE(947);
+  LINE(964);
     {
     CLUREF T_1_1;
     err = arrayOPnew(&T_1_1);
@@ -6429,12 +6555,12 @@ own_defnOPstart(void)
     own_defnOPold.num = T_1_1.num;
     }
 
-  LINE(948);
+  LINE(965);
     {
     own_defnOPactive.tf = true;
     }
 
-  LINE(949);
+  LINE(966);
     { /* return */
     signal (ERR_ok);
     }
@@ -6465,9 +6591,9 @@ own_defnOPtest(CLUREF s, CLUREF *ret_1)
         if (err != ERR_ok)
             goto ex_0;
     }
-    enter_proc(952);
+    enter_proc(969);
 
-  LINE(954);
+  LINE(971);
     { /* if */
     CLUREF T_1_1;
     T_1_1.num = !own_defnOPactive.num;
@@ -6481,7 +6607,7 @@ own_defnOPtest(CLUREF s, CLUREF *ret_1)
     }
     } /* end if */
 
-  LINE(955);
+  LINE(972);
     { /* for array$elements */
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -6496,7 +6622,7 @@ own_defnOPtest(CLUREF s, CLUREF *ret_1)
         }
         each_s.num = T_1_3.array->store->data[T_1_1.num - T_1_3.array->ext_low + T_1_3.array->int_low];
 
-  LINE(956);
+  LINE(973);
         { /* if */
         CLUREF T_2_1;
         T_2_1.num = ((each_s.str->size != s.str->size)? false :
@@ -6515,7 +6641,7 @@ own_defnOPtest(CLUREF s, CLUREF *ret_1)
     end_inline_for_1:
     __CLU_END_LABEL;
 
-  LINE(958);
+  LINE(975);
     {
     {
     if ((own_defnOPold.array->int_low + own_defnOPold.array->ext_size + 1) < own_defnOPold.array->int_size) {
@@ -6531,7 +6657,7 @@ own_defnOPtest(CLUREF s, CLUREF *ret_1)
     }
     }
 
-  LINE(959);
+  LINE(976);
     { /* return */
     {
     ret_1->tf = true;
@@ -6565,9 +6691,9 @@ own_defnOPstop(void)
         if (err != ERR_ok)
             goto ex_0;
     }
-    enter_proc(962);
+    enter_proc(979);
 
-  LINE(963);
+  LINE(980);
     {
     own_defnOPactive.tf = false;
     }
@@ -6619,9 +6745,9 @@ base_cluster_test(CLUREF cop, CLUREF ct, CLUREF *ret_1)
         stringOPcons("_vec", CLU_1, CLUREF_make_num(4), &STR__137vec);
         base_cluster_test_own_init = 1;
     }
-    enter_proc(970);
+    enter_proc(987);
 
-  LINE(971);
+  LINE(988);
     { /* if */
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -6677,7 +6803,7 @@ base_cluster_test(CLUREF cop, CLUREF ct, CLUREF *ret_1)
     }
     if (T_1_1.num == true) { /* if */
 
-  LINE(975);
+  LINE(992);
         { /* return */
         {
         ret_1->tf = true;
@@ -6687,7 +6813,7 @@ base_cluster_test(CLUREF cop, CLUREF ct, CLUREF *ret_1)
     }
     } /* end if */
 
-  LINE(976);
+  LINE(993);
     { /* return */
     {
     ret_1->tf = false;
@@ -6722,9 +6848,9 @@ base_apply_test(CLUREF ct, CLUREF *ret_1)
         stringOPcons("_cvt", CLU_1, CLUREF_make_num(4), &STR__137cvt);
         base_apply_test_own_init = 1;
     }
-    enter_proc(979);
+    enter_proc(996);
 
-  LINE(980);
+  LINE(997);
     { /* if */
     CLUREF T_1_1;
     CLUREF T_1_2;
@@ -6737,7 +6863,7 @@ base_apply_test(CLUREF ct, CLUREF *ret_1)
         !(memcmp(T_1_2.str->data, STR__137cvt.str->data, T_1_2.str->size)));
     if (T_1_3.num == true) { /* if */
 
-  LINE(981);
+  LINE(998);
         { /* return */
         {
         ret_1->tf = true;
@@ -6747,7 +6873,7 @@ base_apply_test(CLUREF ct, CLUREF *ret_1)
     }
     } /* end if */
 
-  LINE(983);
+  LINE(1000);
     { /* return */
     {
     ret_1->tf = false;

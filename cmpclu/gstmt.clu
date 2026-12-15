@@ -501,7 +501,6 @@ g_for = proc (e: g_env, stmnt: forstmt)
     g_env$outdent(e)
     g_env$putl(e, "}")
 
-    g_anys(e, stmnt.anys)
     g_env$newline(e)
 
     end g_for

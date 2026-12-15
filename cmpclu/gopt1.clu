@@ -392,6 +392,7 @@ g_inline_iter = proc (e: g_env, fstmt: forstmt) returns (bool)
 	  logit(500, "shouldn't get here: g_inline_iter: " || typ || sep || op)
      end
 
+    g_anys(e, fstmt.anys)
     for s: stmt in stmtlist$elements(fstmt.body.stmts) do
 	g_stmt(e, s)
 	end
