@@ -939,7 +939,7 @@ str_get = proc (sb: sbuf, term: string) returns (string) signals (end_of_file)
 	   end
 	sb.index := last
 	s: string := string$rest(chars, first)
-	if string$indexc('\n', term) = 0
+	if sb.newln = '\n'  cand  string$indexc('\n', term) = 0 % added by create_input
 	   then sb.newln := ' '
 		sb.line := sb.line + 1
 		s := string$append(s, '\n')
