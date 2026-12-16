@@ -39,7 +39,7 @@ symlink_file(CLUREF ofn, CLUREF nfn)
     if (err != ERR_ok)
 	goto ex_0;
 
-    status = symlink(oname.ref, nname.ref);
+    status = symlink(oname.str->data, nname.str->data);
     if (status != 0) {
 	elist[0] = _unix_erstr(errno);
 	signal(ERR_not_possible);
