@@ -1449,7 +1449,14 @@ date_sub(CLUREF d, CLUREF days, CLUREF months, CLUREF years, CLUREF *ret_1)
   LINE(178);
         { /* if */
         CLUREF T_3_1;
-        T_3_1.num = (months.num == 0);
+        CLUREF T_3_2;
+        CLUREF T_3_3;
+        T_3_2.num = (months.num == 0);
+        T_3_1.num = T_3_2.num;
+        if (T_3_2.num) {
+            T_3_3.num = (years.num == 0);
+            T_3_1.num = T_3_3.num;
+        }
         if (T_3_1.num == true) { /* if */
 
   LINE(179);
