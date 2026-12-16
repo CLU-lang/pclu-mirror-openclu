@@ -7,7 +7,9 @@
 /*						*/
 
 /* Include this early b/c of "log" */
+#include <ctype.h>
 #include <math.h>
+#include <stdlib.h>
 #include <stdint.h>
 #include <string.h>
 
@@ -93,6 +95,12 @@ realOPpower(CLUREF r, CLUREF exp, CLUREF *ans)
 
     dr = (double) r.real;
     dexp = (double) exp.real;
+    /* a negative number to a power that is not whole has a complex result */
+    if (dr < 0.0 && dexp != floor(dexp))
+	signal(ERR_complex_result);
+    if (dr == 0.0 && dexp < 0.0)
+	signal(ERR_zero_divide);
+
     temp = pow(dr, dexp);
     if (isnan(temp))
 	signal(ERR_overflow);
@@ -148,6 +156,11 @@ realOPi2r(CLUREF i, CLUREF *ans)
 errcode
 realOPr2i(CLUREF r, CLUREF *ans)
 {
+    /* overflow if the truncated value is not an int (NaN included) */
+    if (!((double)r.real >= (double)intOPleastint
+	  && (double)r.real < -(double)intOPleastint))
+	signal(ERR_overflow);
+
     ans->num = (long)r.real;
     signal(ERR_ok);
 }
@@ -158,7 +171,9 @@ realOPtrunc(CLUREF r, CLUREF *ans)
 {
     long temp;
 
-    if (r.real > intOPmaxint)
+    /* overflow if the truncated value is not an int (NaN included) */
+    if (!((double)r.real >= (double)intOPleastint
+	  && (double)r.real < -(double)intOPleastint))
 	signal(ERR_overflow);
 
     temp = (long) r.real;
@@ -183,7 +198,7 @@ realOPexponent(CLUREF r, CLUREF *ans)
 
     exp.num = 0;
     mant = r.real;
-    for(; mant > 10.0;) {
+    for(; mant >= 10.0;) {
 	mant = mant/10.0;
 	++exp.num;
     }
@@ -219,7 +234,7 @@ realOPmantissa(CLUREF r, CLUREF *ans)
     }
 
     mant = r.real;
-    for(; mant > 10.0;) {
+    for(; mant >= 10.0;) {
 	mant = mant/10.0;
     }
     for(; mant < 1.0;) {
@@ -238,11 +253,45 @@ errcode
 realOPparse(CLUREF s, CLUREF *ans)
 {
     float temp;
-    int cnt;
+    long i, n, digits;
+    bool nonzero;
+    char *p;
 
-    cnt = sscanf(s.str->data, "%f", &temp);
-    if (cnt != 1 /* 0, or EOF for an empty or blank string */)
+    /* the whole string must be a real: [sign] digits [. [digits]] or
+       [sign] . digits, then [e or E [sign] digits]; no blanks, no inf or nan */
+    p = s.str->data;
+    n = s.str->size;
+    i = 0;
+    digits = 0;
+    nonzero = false;
+    if (i < n && (p[i] == '+' || p[i] == '-'))
+	i++;
+    for (; i < n && isdigit((unsigned char) p[i]); i++, digits++)
+	if (p[i] != '0')
+	    nonzero = true;
+    if (i < n && p[i] == '.')
+	for (i++; i < n && isdigit((unsigned char) p[i]); i++, digits++)
+	    if (p[i] != '0')
+		nonzero = true;
+    if (digits == 0)
 	signal(ERR_bad_format);
+    if (i < n && (p[i] == 'e' || p[i] == 'E')) {
+	i++;
+	if (i < n && (p[i] == '+' || p[i] == '-'))
+	    i++;
+	if (i == n || !isdigit((unsigned char) p[i]))
+	    signal(ERR_bad_format);
+	while (i < n && isdigit((unsigned char) p[i]))
+	    i++;
+    }
+    if (i != n)
+	signal(ERR_bad_format);
+
+    temp = strtof(p, NULL);
+    if (isinf(temp))
+	signal(ERR_overflow);
+    if (temp == 0.0 && nonzero)
+	signal(ERR_underflow);
 
     ans->real = temp;
     signal(ERR_ok);
