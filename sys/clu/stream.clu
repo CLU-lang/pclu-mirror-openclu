@@ -772,11 +772,11 @@ getl = proc (st: cvt) returns (string)
 	   tag istr (sb: sbuf):
 		index: int := sb.index
 		if index > string$size(sb.chars)
-		   then sb.newln := ' '
-			return(line)
+		   then % the newline that create_input added: scripts get it too
+			sb.newln := ' '
+		   else sb.index := index + 1
+			sb.line := sb.line + 1
 		   end
-		sb.index := index + 1
-		sb.line := sb.line + 1
 	   others:
 	   end
 	if st.scripting
