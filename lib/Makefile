@@ -52,7 +52,7 @@ NOT_LOW = \
 	_file_owner 		_get_pname 		\
 	_get_runtime 		_get_version 		\
 	_get_xjname 		_host_name 		\
-	_local_time 		_real_time 		\
+	_real_time 					\
 	_sleep 			_stop 			\
 	_system_root 		create_directory	\
 	connected_dir		delete_directory	\
