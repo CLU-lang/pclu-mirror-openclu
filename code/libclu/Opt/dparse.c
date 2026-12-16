@@ -124,9 +124,7 @@ date_parse(CLUREF s, CLUREF *ret_1)
   LINE(29);
             {
             CLUREF T_4_1;
-            T_4_1.num = pos.num + 1;
-            if ((T_4_1.num > 0 && pos.num < 0 && 1 < 0) ||
-                (T_4_1.num < 0 && pos.num > 0 && 1 > 0)) {
+            if (__builtin_add_overflow(pos.num, 1, &T_4_1.num)) {
                 err = ERR_overflow;
                 goto ex_1;
             }
@@ -177,9 +175,7 @@ date_parse(CLUREF s, CLUREF *ret_1)
   LINE(35);
             {
             CLUREF T_5_1;
-            T_5_1.num = pos.num + 1;
-            if ((T_5_1.num > 0 && pos.num < 0 && 1 < 0) ||
-                (T_5_1.num < 0 && pos.num > 0 && 1 > 0)) {
+            if (__builtin_add_overflow(pos.num, 1, &T_5_1.num)) {
                 err = ERR_overflow;
                 goto ex_2;
             }
@@ -293,9 +289,7 @@ date_parse(CLUREF s, CLUREF *ret_1)
                 CLUREF T_6_2;
                 CLUREF T_6_3;
                 T_6_1.num = (long)(c.ch & 0xff);
-                T_6_2.num = T_6_1.num + 32;
-                if ((T_6_2.num > 0 && T_6_1.num < 0 && 32 < 0) ||
-                    (T_6_2.num < 0 && T_6_1.num > 0 && 32 > 0)) {
+                if (__builtin_add_overflow(T_6_1.num, 32, &T_6_2.num)) {
                     err = ERR_overflow;
                     goto ex_3;
                 }
@@ -319,9 +313,7 @@ date_parse(CLUREF s, CLUREF *ret_1)
   LINE(45);
             {
             CLUREF T_5_1;
-            T_5_1.num = pos.num + 1;
-            if ((T_5_1.num > 0 && pos.num < 0 && 1 < 0) ||
-                (T_5_1.num < 0 && pos.num > 0 && 1 > 0)) {
+            if (__builtin_add_overflow(pos.num, 1, &T_5_1.num)) {
                 err = ERR_overflow;
                 goto ex_3;
             }
@@ -366,9 +358,7 @@ date_parse(CLUREF s, CLUREF *ret_1)
   LINE(50);
             {
             CLUREF T_4_1;
-            T_4_1.num = pos.num + 1;
-            if ((T_4_1.num > 0 && pos.num < 0 && 1 < 0) ||
-                (T_4_1.num < 0 && pos.num > 0 && 1 > 0)) {
+            if (__builtin_add_overflow(pos.num, 1, &T_4_1.num)) {
                 err = ERR_overflow;
                 goto ex_1;
             }
@@ -537,9 +527,7 @@ date_parse(CLUREF s, CLUREF *ret_1)
             err = stringOPindexs(ms, STR_jan_040feb_040mar_040apr_040may_040jun_040jul_040aug_040sep_040oct_040nov_040dec_040, &T_4_1);
             if (err != ERR_ok)
                 goto ex_4;
-            T_4_2.num = T_4_1.num + 3;
-            if ((T_4_2.num > 0 && T_4_1.num < 0 && 3 < 0) ||
-                (T_4_2.num < 0 && T_4_1.num > 0 && 3 > 0)) {
+            if (__builtin_add_overflow(T_4_1.num, 3, &T_4_2.num)) {
                 err = ERR_overflow;
                 goto ex_4;
             }
@@ -682,9 +670,7 @@ date_parse(CLUREF s, CLUREF *ret_1)
             err = stringOPindexs(ms, STR_jan_040feb_040mar_040apr_040may_040jun_040jul_040aug_040sep_040oct_040nov_040dec_040, &T_4_1);
             if (err != ERR_ok)
                 goto ex_4;
-            T_4_2.num = T_4_1.num + 3;
-            if ((T_4_2.num > 0 && T_4_1.num < 0 && 3 < 0) ||
-                (T_4_2.num < 0 && T_4_1.num > 0 && 3 > 0)) {
+            if (__builtin_add_overflow(T_4_1.num, 3, &T_4_2.num)) {
                 err = ERR_overflow;
                 goto ex_4;
             }
@@ -791,9 +777,7 @@ date_parse(CLUREF s, CLUREF *ret_1)
                 CLUREF T_5_3;
                 CLUREF T_5_4;
                 T_5_1.num = as.array->ext_low;
-                T_5_2.num = T_5_1.num + 1;
-                if ((T_5_2.num > 0 && T_5_1.num < 0 && 1 < 0) ||
-                    (T_5_2.num < 0 && T_5_1.num > 0 && 1 > 0)) {
+                if (__builtin_add_overflow(T_5_1.num, 1, &T_5_2.num)) {
                     err = ERR_overflow;
                     goto ex_4;
                 }
@@ -881,9 +865,7 @@ date_parse(CLUREF s, CLUREF *ret_1)
             CLUREF T_4_1;
             CLUREF T_4_2;
             T_4_1.num = 1900;
-            T_4_2.num = year.num + T_4_1.num;
-            if ((T_4_2.num > 0 && year.num < 0 && T_4_1.num < 0) ||
-                (T_4_2.num < 0 && year.num > 0 && T_4_1.num > 0)) {
+            if (__builtin_add_overflow(year.num, T_4_1.num, &T_4_2.num)) {
                 err = ERR_overflow;
                 goto ex_4;
             }
@@ -1209,9 +1191,7 @@ date_sub(CLUREF d, CLUREF days, CLUREF months, CLUREF years, CLUREF *ret_1)
   LINE(148);
     {
     CLUREF T_2_1;
-    T_2_1.num = day.num - days.num;
-    if ((T_2_1.num >= 0 && day.num < 0 && (-days.num) < 0) ||
-        (T_2_1.num <= 0 && day.num > 0 && (-days.num) > 0)) {
+    if (__builtin_sub_overflow(day.num, days.num, &T_2_1.num)) {
         err = ERR_overflow;
         goto ex_1;
     }
@@ -1246,9 +1226,7 @@ date_sub(CLUREF d, CLUREF days, CLUREF months, CLUREF years, CLUREF *ret_1)
   LINE(152);
             {
             CLUREF T_4_1;
-            T_4_1.num = month.num - 1;
-            if ((T_4_1.num >= 0 && month.num < 0 && (-1) < 0) ||
-                (T_4_1.num <= 0 && month.num > 0 && (-1) > 0)) {
+            if (__builtin_sub_overflow(month.num, 1, &T_4_1.num)) {
                 err = ERR_overflow;
                 goto ex_2;
             }
@@ -1269,9 +1247,7 @@ date_sub(CLUREF d, CLUREF days, CLUREF months, CLUREF years, CLUREF *ret_1)
   LINE(155);
                 {
                 CLUREF T_5_1;
-                T_5_1.num = year.num - 1;
-                if ((T_5_1.num >= 0 && year.num < 0 && (-1) < 0) ||
-                    (T_5_1.num <= 0 && year.num > 0 && (-1) > 0)) {
+                if (__builtin_sub_overflow(year.num, 1, &T_5_1.num)) {
                     err = ERR_overflow;
                     goto ex_2;
                 }
@@ -1297,20 +1273,31 @@ date_sub(CLUREF d, CLUREF days, CLUREF months, CLUREF years, CLUREF *ret_1)
         CLUREF T_3_6;
         CLUREF T_3_7;
         CLUREF T_3_8;
+        CLUREF T_3_9;
+        CLUREF T_3_10;
+        CLUREF T_3_11;
         err = intOPmod(year, CLU_4, &T_3_2);
         if (err != ERR_ok)
             goto ex_2;
         T_3_3.num = (T_3_2.num == 0);
-        T_3_4.num = !T_3_3.num;
-        T_3_1.num = T_3_4.num;
-        if (!T_3_4.num) {
+        T_3_1.num = T_3_3.num;
+        if (T_3_3.num) {
             T_3_5.num = 100;
             err = intOPmod(year, T_3_5, &T_3_6);
             if (err != ERR_ok)
                 goto ex_2;
             T_3_7.num = (T_3_6.num == 0);
             T_3_8.num = !T_3_7.num;
-            T_3_1.num = T_3_8.num;
+            T_3_4.num = T_3_8.num;
+            if (!T_3_8.num) {
+                T_3_9.num = 400;
+                err = intOPmod(year, T_3_9, &T_3_10);
+                if (err != ERR_ok)
+                    goto ex_2;
+                T_3_11.num = (T_3_10.num == 0);
+                T_3_4.num = T_3_11.num;
+            }
+            T_3_1.num = T_3_4.num;
         }
         if (T_3_1.num == true) { /* if */
             {
@@ -1339,9 +1326,7 @@ date_sub(CLUREF d, CLUREF days, CLUREF months, CLUREF years, CLUREF *ret_1)
   LINE(162);
             {
             CLUREF T_4_1;
-            T_4_1.num = day.num + dim.num;
-            if ((T_4_1.num > 0 && day.num < 0 && dim.num < 0) ||
-                (T_4_1.num < 0 && day.num > 0 && dim.num > 0)) {
+            if (__builtin_add_overflow(day.num, dim.num, &T_4_1.num)) {
                 err = ERR_overflow;
                 goto ex_2;
             }
@@ -1368,9 +1353,7 @@ date_sub(CLUREF d, CLUREF days, CLUREF months, CLUREF years, CLUREF *ret_1)
   LINE(166);
             {
             CLUREF T_4_1;
-            T_4_1.num = day.num - dim.num;
-            if ((T_4_1.num >= 0 && day.num < 0 && (-dim.num) < 0) ||
-                (T_4_1.num <= 0 && day.num > 0 && (-dim.num) > 0)) {
+            if (__builtin_sub_overflow(day.num, dim.num, &T_4_1.num)) {
                 err = ERR_overflow;
                 goto ex_2;
             }
@@ -1380,9 +1363,7 @@ date_sub(CLUREF d, CLUREF days, CLUREF months, CLUREF years, CLUREF *ret_1)
   LINE(167);
             {
             CLUREF T_4_1;
-            T_4_1.num = month.num + 1;
-            if ((T_4_1.num > 0 && month.num < 0 && 1 < 0) ||
-                (T_4_1.num < 0 && month.num > 0 && 1 > 0)) {
+            if (__builtin_add_overflow(month.num, 1, &T_4_1.num)) {
                 err = ERR_overflow;
                 goto ex_2;
             }
@@ -1403,9 +1384,7 @@ date_sub(CLUREF d, CLUREF days, CLUREF months, CLUREF years, CLUREF *ret_1)
   LINE(170);
                 {
                 CLUREF T_5_1;
-                T_5_1.num = year.num + 1;
-                if ((T_5_1.num > 0 && year.num < 0 && 1 < 0) ||
-                    (T_5_1.num < 0 && year.num > 0 && 1 > 0)) {
+                if (__builtin_add_overflow(year.num, 1, &T_5_1.num)) {
                     err = ERR_overflow;
                     goto ex_2;
                 }
@@ -1423,15 +1402,11 @@ date_sub(CLUREF d, CLUREF days, CLUREF months, CLUREF years, CLUREF *ret_1)
         {
         CLUREF T_3_1;
         CLUREF T_3_2;
-        T_3_1.num = month.num - 1;
-        if ((T_3_1.num >= 0 && month.num < 0 && (-1) < 0) ||
-            (T_3_1.num <= 0 && month.num > 0 && (-1) > 0)) {
+        if (__builtin_sub_overflow(month.num, 1, &T_3_1.num)) {
             err = ERR_overflow;
             goto ex_2;
         }
-        T_3_2.num = T_3_1.num - months.num;
-        if ((T_3_2.num >= 0 && T_3_1.num < 0 && (-months.num) < 0) ||
-            (T_3_2.num <= 0 && T_3_1.num > 0 && (-months.num) > 0)) {
+        if (__builtin_sub_overflow(T_3_1.num, months.num, &T_3_2.num)) {
             err = ERR_overflow;
             goto ex_2;
         }
@@ -1443,18 +1418,14 @@ date_sub(CLUREF d, CLUREF days, CLUREF months, CLUREF years, CLUREF *ret_1)
         CLUREF T_3_1;
         CLUREF T_3_2;
         CLUREF T_3_3;
-        T_3_1.num = year.num - years.num;
-        if ((T_3_1.num >= 0 && year.num < 0 && (-years.num) < 0) ||
-            (T_3_1.num <= 0 && year.num > 0 && (-years.num) > 0)) {
+        if (__builtin_sub_overflow(year.num, years.num, &T_3_1.num)) {
             err = ERR_overflow;
             goto ex_2;
         }
         err = intOPdiv(month, CLU_12, &T_3_2);
         if (err != ERR_ok)
             goto ex_2;
-        T_3_3.num = T_3_1.num + T_3_2.num;
-        if ((T_3_3.num > 0 && T_3_1.num < 0 && T_3_2.num < 0) ||
-            (T_3_3.num < 0 && T_3_1.num > 0 && T_3_2.num > 0)) {
+        if (__builtin_add_overflow(T_3_1.num, T_3_2.num, &T_3_3.num)) {
             err = ERR_overflow;
             goto ex_2;
         }
@@ -1468,9 +1439,7 @@ date_sub(CLUREF d, CLUREF days, CLUREF months, CLUREF years, CLUREF *ret_1)
         err = intOPmod(month, CLU_12, &T_3_1);
         if (err != ERR_ok)
             goto ex_2;
-        T_3_2.num = T_3_1.num + 1;
-        if ((T_3_2.num > 0 && T_3_1.num < 0 && 1 < 0) ||
-            (T_3_2.num < 0 && T_3_1.num > 0 && 1 > 0)) {
+        if (__builtin_add_overflow(T_3_1.num, 1, &T_3_2.num)) {
             err = ERR_overflow;
             goto ex_2;
         }
